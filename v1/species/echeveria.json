@@ -1,0 +1,178 @@
+{
+  "$schema": "../schema.json",
+  "api_version": "v1",
+  "name": "Nagi no Niwa Plant Open API",
+  "name_ja": "凪の庭 植物オープンデータ API",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "Data by Nagi no Niwa Plant Open API (CC BY 4.0)",
+  "updated_at": "2026-12-10",
+  "region": {
+    "country": "JP",
+    "area": "Honshu (indoor / balcony)",
+    "timezone": "Asia/Tokyo",
+    "note": "季節の月区分および育成基準は、営農・露地農家向けではなく、日本の本州における室内およびマンションのベランダ（鉢・プランター）での観葉植物・草花・ハーブ・家庭菜園管理を前提としています。各植物の推奨環境は species[].environment を参照してください。"
+  },
+  "seasons": {
+    "summer": [
+      6,
+      7,
+      8,
+      9
+    ],
+    "winter": [
+      12,
+      1,
+      2
+    ],
+    "default": [
+      3,
+      4,
+      5,
+      10,
+      11
+    ]
+  },
+  "basis_definitions": {
+    "measured_in_house": "実測ベース（M5Stack Unit Earth U019＋砂ポケット運用での実測値を基準に設定）",
+    "literature_and_tuning": "園芸資料＋運用調整（一般的な公開園芸情報と室内運用上の通知頻度調整に基づく暫定値）"
+  },
+  "sensor_calibration": {
+    "soil_moisture": {
+      "reference_sensor": "M5Stack Unit Earth (U019, resistive) with sand-pocket placement",
+      "adc_resolution_bits": 12,
+      "formula": "percent = clamp((raw - raw_dry) / (raw_wet - raw_dry) * 100, 0, 100)",
+      "reference_points": {
+        "raw_dry": 3745,
+        "raw_wet": 2020,
+        "note": "上記はESP32(GPIO32接続)＋砂ポケット構成時の参考値です。土壌水分%はセンサー機種・配線・用土に強く依存するため、他のセンサーや培養土で利用する場合は必ず乾燥時(0%)と湿潤時(100%)の2点校正を行ってください。"
+      }
+    }
+  },
+  "species": {
+    "key": "echeveria",
+    "category": "succulent",
+    "environment": "indoor_or_outdoor",
+    "difficulty": "beginner",
+    "traits": [
+      "drought_tolerant",
+      "bright_light"
+    ],
+    "name": "エケベリア",
+    "name_en": "Echeveria",
+    "aliases": [
+      "月影",
+      "エレガンス",
+      "メキシカンスノーボール",
+      "エケベリア・エレガンス"
+    ],
+    "scientific_name": "Echeveria elegans",
+    "genus": "Echeveria",
+    "family": "Crassulaceae",
+    "taxonomy_ja": "ベンケイソウ科エケベリア属",
+    "family_name": "ベンケイソウ科",
+    "description": "バラの花のように整ったロゼット葉が大人気の多肉植物の女王。日当たりと風通しを好み、春秋型で冬は可愛らしく紅葉する",
+    "care_tips": [
+      "春・秋は日当たりと風通しの良いベランダや南向きの窓辺で育てると、葉がぎゅっと締まって美しく紅葉します（光不足は徒長の原因）。",
+      "過湿と蒸れが最大の失敗原因のため、水はけの良い多肉植物用土を使い、土が完全に乾いてから数日おいて水やりしましょう。",
+      "水やり時にロゼットの中心（生長点）へ水が溜まると夏に蒸れやすいため、株元へ静かに注ぐか水滴を吹き飛ばすと安心です。",
+      "真夏は強い直射日光を避けた風通しの良い半日陰へ移し、冬は霜の当たらない明るい室内で水やりを月1回程度に控えます。"
+    ],
+    "thresholds": {
+      "temperature": {
+        "healthy_min": 10,
+        "healthy_max": 26,
+        "danger_min": 0,
+        "danger_max": 34,
+        "unit": "celsius",
+        "basis": "literature_and_tuning",
+        "evaluation": {
+          "mode": "realtime",
+          "caution_delay_minutes": 30,
+          "needs_care_delay_minutes": 120,
+          "danger_immediate": true,
+          "reminder_after_hours": 6
+        }
+      },
+      "humidity": {
+        "healthy_min": 30,
+        "healthy_max": 55,
+        "needs_care_min": 15,
+        "needs_care_max": 75,
+        "unit": "percent",
+        "basis": "literature_and_tuning",
+        "evaluation": {
+          "mode": "daily",
+          "evaluate_at_jst": "15:00",
+          "window": "24h",
+          "aggregate": "mean",
+          "notify_on": [
+            "needs_care"
+          ]
+        }
+      },
+      "illuminance": {
+        "healthy_min": 3000,
+        "healthy_max": 40000,
+        "caution_min": 1500,
+        "unit": "lux",
+        "basis": "literature_and_tuning",
+        "evaluation": {
+          "mode": "daily",
+          "evaluate_at_jst": "15:00",
+          "window": "24h",
+          "daytime_hours_jst": [
+            6,
+            18
+          ],
+          "aggregate": "mean",
+          "notify_on": [
+            "needs_care"
+          ]
+        }
+      },
+      "soil": {
+        "summer": {
+          "healthy": 16,
+          "needs_care": 8
+        },
+        "winter": {
+          "healthy": 12,
+          "needs_care": 5
+        },
+        "default": {
+          "healthy": 22,
+          "needs_care": 10
+        },
+        "unit": "percent",
+        "basis": "literature_and_tuning",
+        "evaluation": {
+          "mode": "realtime",
+          "seasonal": true,
+          "caution_delay_hours": 6,
+          "watering_relief_hours": 2,
+          "reminder_after_hours": 6
+        }
+      }
+    },
+    "season_highlights": {
+      "active_months": [
+        3,
+        4,
+        5,
+        6,
+        9,
+        10,
+        11
+      ],
+      "peak_label": "生長期：春（3〜6月）・秋（9〜11月） ／ 夏・冬は控えめ管理",
+      "note": "春と秋が最も元気に育ち、秋〜冬の寒暖差と日光で葉先がほんのりピンク色に紅葉します。葉の表面の白い粉は触らず保ちましょう。"
+    },
+    "pet_safety": {
+      "status": "safe",
+      "dogs": "safe",
+      "cats": "safe",
+      "note": "エケベリア属（Echeveria elegans）はASPCAで犬・猫に対して無毒とされている、ペットと暮らしやすい多肉植物です。"
+    }
+  }
+}

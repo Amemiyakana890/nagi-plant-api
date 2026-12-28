@@ -1,0 +1,1940 @@
+{
+  "$schema": "../schema.json",
+  "api_version": "v1",
+  "name": "Nagi no Niwa Plant Open API",
+  "name_ja": "凪の庭 植物オープンデータ API",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "Data by Nagi no Niwa Plant Open API (CC BY 4.0)",
+  "updated_at": "2026-12-10",
+  "region": {
+    "country": "JP",
+    "area": "Honshu (indoor / balcony)",
+    "timezone": "Asia/Tokyo",
+    "note": "季節の月区分および育成基準は、営農・露地農家向けではなく、日本の本州における室内およびマンションのベランダ（鉢・プランター）での観葉植物・草花・ハーブ・家庭菜園管理を前提としています。各植物の推奨環境は species[].environment を参照してください。"
+  },
+  "category": {
+    "key": "herb",
+    "name": "ハーブ",
+    "name_en": "Herbs",
+    "count": 15
+  },
+  "seasons": {
+    "summer": [
+      6,
+      7,
+      8,
+      9
+    ],
+    "winter": [
+      12,
+      1,
+      2
+    ],
+    "default": [
+      3,
+      4,
+      5,
+      10,
+      11
+    ]
+  },
+  "basis_definitions": {
+    "measured_in_house": "実測ベース（M5Stack Unit Earth U019＋砂ポケット運用での実測値を基準に設定）",
+    "literature_and_tuning": "園芸資料＋運用調整（一般的な公開園芸情報と室内運用上の通知頻度調整に基づく暫定値）"
+  },
+  "sensor_calibration": {
+    "soil_moisture": {
+      "reference_sensor": "M5Stack Unit Earth (U019, resistive) with sand-pocket placement",
+      "adc_resolution_bits": 12,
+      "formula": "percent = clamp((raw - raw_dry) / (raw_wet - raw_dry) * 100, 0, 100)",
+      "reference_points": {
+        "raw_dry": 3745,
+        "raw_wet": 2020,
+        "note": "上記はESP32(GPIO32接続)＋砂ポケット構成時の参考値です。土壌水分%はセンサー機種・配線・用土に強く依存するため、他のセンサーや培養土で利用する場合は必ず乾燥時(0%)と湿潤時(100%)の2点校正を行ってください。"
+      }
+    }
+  },
+  "species": [
+    {
+      "key": "lavender",
+      "category": "herb",
+      "environment": "outdoor",
+      "difficulty": "intermediate",
+      "traits": [
+        "drought_tolerant",
+        "cold_tolerant",
+        "bright_light"
+      ],
+      "name": "ラベンダー",
+      "name_en": "English Lavender",
+      "aliases": [
+        "イングリッシュラベンダー",
+        "コモンラベンダー",
+        "真正ラベンダー"
+      ],
+      "scientific_name": "Lavandula angustifolia",
+      "genus": "Lavandula",
+      "family": "Lamiaceae",
+      "taxonomy_ja": "シソ科ラベンダー属",
+      "family_name": "シソ科",
+      "description": "豊かな香りで人気のハーブの女王。強い光・乾燥・冷涼な気候を好み、日本の真夏の高温多湿（蒸れ）に要注意",
+      "care_tips": [
+        "日当たりと風通しの非常に良い屋外・ベランダで管理し、梅雨〜真夏は雨を避けて蒸れを防ぎましょう。",
+        "過湿に非常に弱いため、土が中までしっかり乾いてから水やりをする乾かし気味管理が基本です。",
+        "花後や梅雨前に株全体の1/3〜半分ほど切り戻すと、株元の風通しが良くなり夏越ししやすくなります。",
+        "耐寒性が高いため冬越しは容易ですが、冬は水やりをさらに控えめにします。"
+      ],
+      "thresholds": {
+        "temperature": {
+          "healthy_min": 10,
+          "healthy_max": 25,
+          "danger_min": -5,
+          "danger_max": 32,
+          "unit": "celsius",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "realtime",
+            "caution_delay_minutes": 30,
+            "needs_care_delay_minutes": 120,
+            "danger_immediate": true,
+            "reminder_after_hours": 6
+          }
+        },
+        "humidity": {
+          "healthy_min": 30,
+          "healthy_max": 60,
+          "needs_care_min": 15,
+          "needs_care_max": 65,
+          "unit": "percent",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "daily",
+            "evaluate_at_jst": "15:00",
+            "window": "24h",
+            "aggregate": "mean",
+            "notify_on": [
+              "needs_care"
+            ]
+          }
+        },
+        "illuminance": {
+          "healthy_min": 3000,
+          "healthy_max": 35000,
+          "caution_min": 1500,
+          "unit": "lux",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "daily",
+            "evaluate_at_jst": "15:00",
+            "window": "24h",
+            "daytime_hours_jst": [
+              6,
+              18
+            ],
+            "aggregate": "mean",
+            "notify_on": [
+              "needs_care"
+            ]
+          }
+        },
+        "soil": {
+          "summer": {
+            "healthy": 25,
+            "needs_care": 12
+          },
+          "winter": {
+            "healthy": 18,
+            "needs_care": 9
+          },
+          "default": {
+            "healthy": 30,
+            "needs_care": 15
+          },
+          "unit": "percent",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "realtime",
+            "seasonal": true,
+            "caution_delay_hours": 6,
+            "watering_relief_hours": 2,
+            "reminder_after_hours": 6
+          }
+        }
+      },
+      "season_highlights": {
+        "active_months": [
+          4,
+          5,
+          6,
+          7,
+          9,
+          10
+        ],
+        "peak_label": "開花期：5〜7月 ／ 夏越し注意：7〜9月",
+        "note": "初夏に香り高い花穂を咲かせます。日本の梅雨〜真夏の高温多湿が最大の難関なので、梅雨前の切り戻しと雨よけが効果的です。"
+      },
+      "pet_safety": {
+        "status": "toxic",
+        "dogs": "toxic",
+        "cats": "toxic",
+        "note": "リナロールやリナリルアセテートを含み、特に猫は代謝しにくいため誤食や接触で嘔吐・食欲不振を起こすことがあります。"
+      }
+    },
+    {
+      "key": "chamomile",
+      "category": "herb",
+      "environment": "outdoor",
+      "difficulty": "beginner",
+      "traits": [
+        "cold_tolerant",
+        "bright_light"
+      ],
+      "name": "カモミール",
+      "name_en": "German Chamomile",
+      "aliases": [
+        "ジャーマンカモミール",
+        "カミツレ",
+        "カモマイル"
+      ],
+      "scientific_name": "Matricaria chamomilla",
+      "genus": "Matricaria",
+      "family": "Asteraceae",
+      "taxonomy_ja": "キク科シカギク属",
+      "family_name": "キク科",
+      "description": "リンゴのような甘い香りの花をつける定番ハーブティー素材。日当たりと涼しい気候を好み、真夏の高温は苦手",
+      "care_tips": [
+        "日当たりと風通しの良い屋外・ベランダで育てると、茎が丈夫に育ち花つきが良くなります。",
+        "土の表面が乾いたら株元にたっぷり水やりし、過湿による蒸れを防ぎましょう。",
+        "花の中心の黄色い部分が盛り上がってきた頃が収穫の適期。こまめに摘み取ると次々に咲きます。",
+        "アブラムシがつきやすいため、風通しを確保しつつ葉や蕾の裏をこまめに観察しましょう。"
+      ],
+      "thresholds": {
+        "temperature": {
+          "healthy_min": 10,
+          "healthy_max": 24,
+          "danger_min": -3,
+          "danger_max": 30,
+          "unit": "celsius",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "realtime",
+            "caution_delay_minutes": 30,
+            "needs_care_delay_minutes": 120,
+            "danger_immediate": true,
+            "reminder_after_hours": 6
+          }
+        },
+        "humidity": {
+          "healthy_min": 35,
+          "healthy_max": 65,
+          "needs_care_min": 20,
+          "needs_care_max": 70,
+          "unit": "percent",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "daily",
+            "evaluate_at_jst": "15:00",
+            "window": "24h",
+            "aggregate": "mean",
+            "notify_on": [
+              "needs_care"
+            ]
+          }
+        },
+        "illuminance": {
+          "healthy_min": 3000,
+          "healthy_max": 35000,
+          "caution_min": 1500,
+          "unit": "lux",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "daily",
+            "evaluate_at_jst": "15:00",
+            "window": "24h",
+            "daytime_hours_jst": [
+              6,
+              18
+            ],
+            "aggregate": "mean",
+            "notify_on": [
+              "needs_care"
+            ]
+          }
+        },
+        "soil": {
+          "summer": {
+            "healthy": 35,
+            "needs_care": 18
+          },
+          "winter": {
+            "healthy": 25,
+            "needs_care": 12
+          },
+          "default": {
+            "healthy": 40,
+            "needs_care": 20
+          },
+          "unit": "percent",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "realtime",
+            "seasonal": true,
+            "caution_delay_hours": 6,
+            "watering_relief_hours": 2,
+            "reminder_after_hours": 6
+          }
+        }
+      },
+      "season_highlights": {
+        "active_months": [
+          3,
+          4,
+          5,
+          6
+        ],
+        "peak_label": "開花・収穫期：4〜6月",
+        "note": "春にぐんぐん育ち、4〜6月に可憐な白い花を次々と咲かせます。真夏の暑さで一生を終える一年草ですが、こぼれ種でもよく育ちます。"
+      },
+      "pet_safety": {
+        "status": "toxic",
+        "dogs": "toxic",
+        "cats": "toxic",
+        "note": "キク科の精油成分（ビサボロール・カマズレン等）を含み、ASPCAでは犬・猫に対して接触皮膚炎や嘔吐・下痢を起こす有毒区分とされています。"
+      }
+    },
+    {
+      "key": "rosemary",
+      "category": "herb",
+      "environment": "outdoor",
+      "difficulty": "beginner",
+      "traits": [
+        "drought_tolerant",
+        "cold_tolerant",
+        "bright_light"
+      ],
+      "name": "ローズマリー",
+      "name_en": "Rosemary",
+      "aliases": [
+        "マンネンロウ",
+        "Rosmarinus officinalis"
+      ],
+      "scientific_name": "Salvia rosmarinus",
+      "genus": "Salvia",
+      "family": "Lamiaceae",
+      "taxonomy_ja": "シソ科アキギリ属",
+      "family_name": "シソ科",
+      "description": "清涼感のある香りで料理にも園芸にも人気の常緑木本ハーブ。乾燥・強光・寒さに強く丈夫で育てやすい",
+      "care_tips": [
+        "日光と風通しを非常に好むため、屋外・ベランダのよく日の当たる場所で管理しましょう。",
+        "乾燥には強い反面、過湿で根腐れしやすいため、土がしっかり乾いてからたっぷり水やりします。",
+        "枝が混み合ってきたら春や秋に収穫を兼ねて剪定すると、蒸れを防ぎ新芽が増えます。",
+        "肥料は控えめでよく育ち、与えすぎると香りが弱くなったり軟弱に育ったりします。"
+      ],
+      "thresholds": {
+        "temperature": {
+          "healthy_min": 10,
+          "healthy_max": 28,
+          "danger_min": -3,
+          "danger_max": 35,
+          "unit": "celsius",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "realtime",
+            "caution_delay_minutes": 30,
+            "needs_care_delay_minutes": 120,
+            "danger_immediate": true,
+            "reminder_after_hours": 6
+          }
+        },
+        "humidity": {
+          "healthy_min": 30,
+          "healthy_max": 60,
+          "needs_care_min": 15,
+          "needs_care_max": 68,
+          "unit": "percent",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "daily",
+            "evaluate_at_jst": "15:00",
+            "window": "24h",
+            "aggregate": "mean",
+            "notify_on": [
+              "needs_care"
+            ]
+          }
+        },
+        "illuminance": {
+          "healthy_min": 3000,
+          "healthy_max": 35000,
+          "caution_min": 1500,
+          "unit": "lux",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "daily",
+            "evaluate_at_jst": "15:00",
+            "window": "24h",
+            "daytime_hours_jst": [
+              6,
+              18
+            ],
+            "aggregate": "mean",
+            "notify_on": [
+              "needs_care"
+            ]
+          }
+        },
+        "soil": {
+          "summer": {
+            "healthy": 28,
+            "needs_care": 14
+          },
+          "winter": {
+            "healthy": 15,
+            "needs_care": 8
+          },
+          "default": {
+            "healthy": 25,
+            "needs_care": 12
+          },
+          "unit": "percent",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "realtime",
+            "seasonal": true,
+            "caution_delay_hours": 6,
+            "watering_relief_hours": 2,
+            "reminder_after_hours": 6
+          }
+        }
+      },
+      "season_highlights": {
+        "active_months": [
+          3,
+          4,
+          5,
+          6,
+          9,
+          10,
+          11
+        ],
+        "peak_label": "収穫期：通年 ／ 開花期：11〜5月",
+        "note": "常緑で一年中キッチンで収穫を楽しめます。春と秋が生長ピークで、晩秋〜春には淡い紫や青の小さな花を咲かせます。"
+      },
+      "pet_safety": {
+        "status": "safe",
+        "dogs": "safe",
+        "cats": "safe",
+        "note": "一般的な生葉・株自体は犬・猫に無毒とされています（※ただし高濃度のローズマリー精油・エッセンシャルオイルは犬猫に危険なため厳禁です）。"
+      }
+    },
+    {
+      "key": "basil",
+      "category": "herb",
+      "environment": "indoor_or_outdoor",
+      "difficulty": "beginner",
+      "traits": [
+        "bright_light",
+        "humidity_loving"
+      ],
+      "name": "バジル",
+      "name_en": "Sweet Basil",
+      "aliases": [
+        "スイートバジル",
+        "メボウキ",
+        "バジリコ"
+      ],
+      "scientific_name": "Ocimum basilicum",
+      "genus": "Ocimum",
+      "family": "Lamiaceae",
+      "taxonomy_ja": "シソ科メボウキ属",
+      "family_name": "シソ科",
+      "description": "家庭菜園やキッチン窓辺の超定番ハーブ。夏の高温と水を好み、10℃を下回る寒さには非常に弱い",
+      "care_tips": [
+        "日当たりが良いほど香りが強く育つため、日当たりの良いベランダまたは南向きの明るい窓辺で育てましょう。",
+        "夏は水をよく吸い水切れするとすぐしおれるため、土の表面が乾いたら朝のうちにたっぷり水やりします。",
+        "草丈が20cmほどになったら先端を摘心（収穫）すると脇芽が増えて長くたくさん収穫できます。",
+        "花穂が上がると葉が硬くなりやすいため、早めに花芽を摘み取るのがコツです。寒さに弱く冬は暖かい室内管理が必要です。"
+      ],
+      "thresholds": {
+        "temperature": {
+          "healthy_min": 20,
+          "healthy_max": 30,
+          "danger_min": 10,
+          "danger_max": 36,
+          "unit": "celsius",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "realtime",
+            "caution_delay_minutes": 30,
+            "needs_care_delay_minutes": 120,
+            "danger_immediate": true,
+            "reminder_after_hours": 6
+          }
+        },
+        "humidity": {
+          "healthy_min": 45,
+          "healthy_max": 75,
+          "needs_care_min": 25,
+          "needs_care_max": 80,
+          "unit": "percent",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "daily",
+            "evaluate_at_jst": "15:00",
+            "window": "24h",
+            "aggregate": "mean",
+            "notify_on": [
+              "needs_care"
+            ]
+          }
+        },
+        "illuminance": {
+          "healthy_min": 2500,
+          "healthy_max": 30000,
+          "caution_min": 1200,
+          "unit": "lux",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "daily",
+            "evaluate_at_jst": "15:00",
+            "window": "24h",
+            "daytime_hours_jst": [
+              6,
+              18
+            ],
+            "aggregate": "mean",
+            "notify_on": [
+              "needs_care"
+            ]
+          }
+        },
+        "soil": {
+          "summer": {
+            "healthy": 50,
+            "needs_care": 25
+          },
+          "winter": {
+            "healthy": 30,
+            "needs_care": 15
+          },
+          "default": {
+            "healthy": 42,
+            "needs_care": 20
+          },
+          "unit": "percent",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "realtime",
+            "seasonal": true,
+            "caution_delay_hours": 6,
+            "watering_relief_hours": 2,
+            "reminder_after_hours": 6
+          }
+        }
+      },
+      "season_highlights": {
+        "active_months": [
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "peak_label": "収穫期：5〜10月（夏が最盛期）",
+        "note": "暖かくなる5月以降に急成長し、摘心しながら夏の間ずっと収穫できます。秋の冷え込み（10℃前後）で枯れるため、室内管理で少し延命できます。"
+      },
+      "pet_safety": {
+        "status": "safe",
+        "dogs": "safe",
+        "cats": "safe",
+        "note": "スイートバジルは犬・猫に対して一般的に無毒とされています。キッチンの窓辺でも比較的安心して育てやすいハーブです。"
+      }
+    },
+    {
+      "key": "mint",
+      "category": "herb",
+      "environment": "outdoor",
+      "difficulty": "beginner",
+      "traits": [
+        "cold_tolerant",
+        "humidity_loving",
+        "shade_tolerant"
+      ],
+      "name": "ミント",
+      "name_en": "Spearmint",
+      "aliases": [
+        "スペアミント",
+        "ハッカ",
+        "オランダハッカ"
+      ],
+      "scientific_name": "Mentha spicata",
+      "genus": "Mentha",
+      "family": "Lamiaceae",
+      "taxonomy_ja": "シソ科ハッカ属",
+      "family_name": "シソ科",
+      "description": "爽やかな香りと強健な性質で人気の定番ハーブ。水切れに弱く多湿寄りを好み、耐寒性も非常に高い",
+      "care_tips": [
+        "日向〜明るい半日陰の屋外・ベランダで元気に育ちます。真夏の強い西日は避けると葉が柔らかく保てます。",
+        "乾燥を嫌い水切れしやすい性質のため、春〜秋は土の表面が乾いたらたっぷり水やりしましょう。",
+        "繁殖力が非常に旺盛なため鉢植え管理がおすすめ。混み合ったら収穫を兼ねてこまめに切り戻します。",
+        "冬は地上部が枯れて地下茎で休眠越冬するため、完全に乾かさない程度に水やりを控えて春を待ちます。"
+      ],
+      "thresholds": {
+        "temperature": {
+          "healthy_min": 10,
+          "healthy_max": 28,
+          "danger_min": -5,
+          "danger_max": 34,
+          "unit": "celsius",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "realtime",
+            "caution_delay_minutes": 30,
+            "needs_care_delay_minutes": 120,
+            "danger_immediate": true,
+            "reminder_after_hours": 6
+          }
+        },
+        "humidity": {
+          "healthy_min": 45,
+          "healthy_max": 75,
+          "needs_care_min": 25,
+          "needs_care_max": 80,
+          "unit": "percent",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "daily",
+            "evaluate_at_jst": "15:00",
+            "window": "24h",
+            "aggregate": "mean",
+            "notify_on": [
+              "needs_care"
+            ]
+          }
+        },
+        "illuminance": {
+          "healthy_min": 2000,
+          "healthy_max": 25000,
+          "caution_min": 1000,
+          "unit": "lux",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "daily",
+            "evaluate_at_jst": "15:00",
+            "window": "24h",
+            "daytime_hours_jst": [
+              6,
+              18
+            ],
+            "aggregate": "mean",
+            "notify_on": [
+              "needs_care"
+            ]
+          }
+        },
+        "soil": {
+          "summer": {
+            "healthy": 50,
+            "needs_care": 25
+          },
+          "winter": {
+            "healthy": 25,
+            "needs_care": 12
+          },
+          "default": {
+            "healthy": 45,
+            "needs_care": 22
+          },
+          "unit": "percent",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "realtime",
+            "seasonal": true,
+            "caution_delay_hours": 6,
+            "watering_relief_hours": 2,
+            "reminder_after_hours": 6
+          }
+        }
+      },
+      "season_highlights": {
+        "active_months": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "peak_label": "収穫期：4〜10月 ／ 地上部休眠：12〜2月",
+        "note": "春から秋まで旺盛に葉が茂り何度も収穫できます。冬は地上部が枯れて地下茎で越冬し、春になると再び勢いよく芽吹きます。"
+      },
+      "pet_safety": {
+        "status": "toxic",
+        "dogs": "toxic",
+        "cats": "toxic",
+        "note": "メントール等の精油成分を含み、ASPCAではミント属（Mentha）は犬・猫が大量摂取すると嘔吐・下痢の原因になる有毒区分とされています。"
+      }
+    },
+    {
+      "key": "jasmine",
+      "category": "herb",
+      "environment": "indoor_or_outdoor",
+      "difficulty": "intermediate",
+      "traits": [
+        "bright_light",
+        "humidity_loving"
+      ],
+      "name": "ジャスミン（マツリカ）",
+      "name_en": "Arabian Jasmine",
+      "aliases": [
+        "マツリカ",
+        "茉莉花",
+        "アラビアンジャスミン",
+        "ジャスミン"
+      ],
+      "scientific_name": "Jasminum sambac",
+      "genus": "Jasminum",
+      "family": "Oleaceae",
+      "taxonomy_ja": "モクセイ科ソケイ属",
+      "family_name": "モクセイ科",
+      "description": "ジャスミン茶の香り付けに使われる芳香ハーブ。初夏から秋に白い花を繰り返し咲かせ、冬は明るい室内で越冬させる",
+      "care_tips": [
+        "春〜秋は日当たりと風通しの良いベランダで育てると花つきが良くなります（真夏の西日は軽く遮光すると安心）。",
+        "生長期（5〜10月）は水切れすると蕾が落ちやすいため、土の表面が乾いたら鉢底から流れるまでたっぷり水やりしましょう。",
+        "寒さに弱いため、最低気温が10℃を下回る前に日当たりの良い室内へ取り込み、冬は乾かし気味に管理します。",
+        "つぼみや花をハーブティー等に使う際は、無農薬管理の本種（Jasminum sambac）であることを確認し、有毒な別種（カロライナジャスミン等）と混同しないよう注意してください。"
+      ],
+      "thresholds": {
+        "temperature": {
+          "healthy_min": 18,
+          "healthy_max": 30,
+          "danger_min": 5,
+          "danger_max": 36,
+          "unit": "celsius",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "realtime",
+            "caution_delay_minutes": 30,
+            "needs_care_delay_minutes": 120,
+            "danger_immediate": true,
+            "reminder_after_hours": 6
+          }
+        },
+        "humidity": {
+          "healthy_min": 45,
+          "healthy_max": 75,
+          "needs_care_min": 25,
+          "needs_care_max": 85,
+          "unit": "percent",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "daily",
+            "evaluate_at_jst": "15:00",
+            "window": "24h",
+            "aggregate": "mean",
+            "notify_on": [
+              "needs_care"
+            ]
+          }
+        },
+        "illuminance": {
+          "healthy_min": 3000,
+          "healthy_max": 35000,
+          "caution_min": 1500,
+          "unit": "lux",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "daily",
+            "evaluate_at_jst": "15:00",
+            "window": "24h",
+            "daytime_hours_jst": [
+              6,
+              18
+            ],
+            "aggregate": "mean",
+            "notify_on": [
+              "needs_care"
+            ]
+          }
+        },
+        "soil": {
+          "summer": {
+            "healthy": 45,
+            "needs_care": 22
+          },
+          "winter": {
+            "healthy": 25,
+            "needs_care": 12
+          },
+          "default": {
+            "healthy": 38,
+            "needs_care": 18
+          },
+          "unit": "percent",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "realtime",
+            "seasonal": true,
+            "caution_delay_hours": 6,
+            "watering_relief_hours": 2,
+            "reminder_after_hours": 6
+          }
+        }
+      },
+      "season_highlights": {
+        "active_months": [
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "peak_label": "開花期：6〜10月（夏咲き） ／ 冬越し室内管理：11〜3月",
+        "note": "暖かい時期に新梢の先端へ次々と香り高い白花を咲かせます。花後に軽く切り戻すと株姿が整い次の花芽がつきやすくなります。"
+      },
+      "pet_safety": {
+        "status": "safe",
+        "dogs": "safe",
+        "cats": "safe",
+        "note": "モクセイ科の真正ジャスミン（Jasminum sambac）はASPCAでは犬・猫に無毒とされています。ただし名前にジャスミンが付く別科のカロライナジャスミンやナイトジャスミンは有毒のため混同に注意してください。"
+      }
+    },
+    {
+      "key": "thyme",
+      "category": "herb",
+      "environment": "outdoor",
+      "difficulty": "beginner",
+      "traits": [
+        "drought_tolerant",
+        "cold_tolerant",
+        "bright_light"
+      ],
+      "name": "タイム",
+      "name_en": "Common Thyme",
+      "aliases": [
+        "コモンタイム",
+        "タチジャコウソウ",
+        "立麝香草"
+      ],
+      "scientific_name": "Thymus vulgaris",
+      "genus": "Thymus",
+      "family": "Lamiaceae",
+      "taxonomy_ja": "シソ科イブキジャコウソウ属",
+      "family_name": "シソ科",
+      "description": "肉・魚料理の風味付けに欠かせない地中海原産の定番ハーブ。日当たりと水はけを好み、高温多湿の蒸れ対策が重要",
+      "care_tips": [
+        "日当たりと風通しの良い屋外・ベランダで育てると、株が締まって香りも強くなります。",
+        "乾燥に強く過湿・蒸れを嫌うため、土がしっかり乾いてから朝の涼しい時間帯に水やりしましょう。",
+        "梅雨前と花後に全体の1/3ほど切り戻して株元の風通しを良くすると、夏の蒸れ枯れを防げます。",
+        "耐寒性が高く本州の平地なら屋外で冬越しできます。冬は水やりを控えめに管理しましょう。"
+      ],
+      "thresholds": {
+        "temperature": {
+          "healthy_min": 8,
+          "healthy_max": 26,
+          "danger_min": -5,
+          "danger_max": 35,
+          "unit": "celsius",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "realtime",
+            "caution_delay_minutes": 30,
+            "needs_care_delay_minutes": 120,
+            "danger_immediate": true,
+            "reminder_after_hours": 6
+          }
+        },
+        "humidity": {
+          "healthy_min": 35,
+          "healthy_max": 60,
+          "needs_care_min": 20,
+          "needs_care_max": 75,
+          "unit": "percent",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "daily",
+            "evaluate_at_jst": "15:00",
+            "window": "24h",
+            "aggregate": "mean",
+            "notify_on": [
+              "needs_care"
+            ]
+          }
+        },
+        "illuminance": {
+          "healthy_min": 3500,
+          "healthy_max": 45000,
+          "caution_min": 1500,
+          "unit": "lux",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "daily",
+            "evaluate_at_jst": "15:00",
+            "window": "24h",
+            "daytime_hours_jst": [
+              6,
+              18
+            ],
+            "aggregate": "mean",
+            "notify_on": [
+              "needs_care"
+            ]
+          }
+        },
+        "soil": {
+          "summer": {
+            "healthy": 32,
+            "needs_care": 16
+          },
+          "winter": {
+            "healthy": 20,
+            "needs_care": 10
+          },
+          "default": {
+            "healthy": 28,
+            "needs_care": 14
+          },
+          "unit": "percent",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "realtime",
+            "seasonal": true,
+            "caution_delay_hours": 6,
+            "watering_relief_hours": 2,
+            "reminder_after_hours": 6
+          }
+        }
+      },
+      "season_highlights": {
+        "active_months": [
+          3,
+          4,
+          5,
+          6,
+          9,
+          10,
+          11
+        ],
+        "peak_label": "収穫期：通年（春・秋が最盛期） ／ 開花期：4〜6月",
+        "note": "常緑のため一年中少しずつ収穫できます。春に可愛らしい薄ピンクや白の小花が咲き、梅雨前の剪定で夏越しが安定します。"
+      },
+      "pet_safety": {
+        "status": "safe",
+        "dogs": "safe",
+        "cats": "safe",
+        "note": "コモンタイム（Thymus vulgaris）はASPCAでは犬・猫に対して無毒とされています（ただし精油や大量摂取には注意）。"
+      }
+    },
+    {
+      "key": "italian_parsley",
+      "category": "herb",
+      "environment": "indoor_or_outdoor",
+      "difficulty": "beginner",
+      "traits": [
+        "cold_tolerant",
+        "shade_tolerant",
+        "humidity_loving"
+      ],
+      "name": "イタリアンパセリ",
+      "name_en": "Italian Flat-Leaf Parsley",
+      "aliases": [
+        "イタパセ",
+        "フラットリーフパセリ",
+        "オランダゼリ"
+      ],
+      "scientific_name": "Petroselinum crispum",
+      "genus": "Petroselinum",
+      "family": "Apiaceae",
+      "taxonomy_ja": "セリ科オランダゼリ属",
+      "family_name": "セリ科",
+      "description": "葉が柔らかく苦味が少ないキッチン定番ハーブ。半日陰や明るい窓辺でも育ち、外側の葉から長く摘み取って使える",
+      "care_tips": [
+        "明るい窓辺や午前中に日が当たるベランダが最適です。真夏の強い直射日光は葉焼けや硬葉の原因になるため避けましょう。",
+        "乾燥に弱く水切れすると葉が硬くなりやすいため、土の表面が乾いたらたっぷり水やりして適湿を保ちます。",
+        "収穫は外側のよく育った葉から株元近くで切り取ると、中心の新芽が次々に伸びて長く楽しめます。",
+        "2年目の春に花茎（トウ）が立つと葉の風味が落ちるため、花芽は早めに摘み取るのがコツです。"
+      ],
+      "thresholds": {
+        "temperature": {
+          "healthy_min": 12,
+          "healthy_max": 24,
+          "danger_min": 0,
+          "danger_max": 32,
+          "unit": "celsius",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "realtime",
+            "caution_delay_minutes": 30,
+            "needs_care_delay_minutes": 120,
+            "danger_immediate": true,
+            "reminder_after_hours": 6
+          }
+        },
+        "humidity": {
+          "healthy_min": 45,
+          "healthy_max": 70,
+          "needs_care_min": 25,
+          "needs_care_max": 80,
+          "unit": "percent",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "daily",
+            "evaluate_at_jst": "15:00",
+            "window": "24h",
+            "aggregate": "mean",
+            "notify_on": [
+              "needs_care"
+            ]
+          }
+        },
+        "illuminance": {
+          "healthy_min": 2000,
+          "healthy_max": 25000,
+          "caution_min": 1000,
+          "unit": "lux",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "daily",
+            "evaluate_at_jst": "15:00",
+            "window": "24h",
+            "daytime_hours_jst": [
+              6,
+              18
+            ],
+            "aggregate": "mean",
+            "notify_on": [
+              "needs_care"
+            ]
+          }
+        },
+        "soil": {
+          "summer": {
+            "healthy": 50,
+            "needs_care": 25
+          },
+          "winter": {
+            "healthy": 32,
+            "needs_care": 16
+          },
+          "default": {
+            "healthy": 45,
+            "needs_care": 22
+          },
+          "unit": "percent",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "realtime",
+            "seasonal": true,
+            "caution_delay_hours": 6,
+            "watering_relief_hours": 2,
+            "reminder_after_hours": 6
+          }
+        }
+      },
+      "season_highlights": {
+        "active_months": [
+          3,
+          4,
+          5,
+          6,
+          9,
+          10,
+          11
+        ],
+        "peak_label": "収穫期：春（3〜6月）・秋（9〜11月）／ 窓辺はほぼ通年",
+        "note": "涼しい春と秋に最も柔らかい葉が茂ります。冬も明るい室内や霜の当たらないベランダで少しずつ収穫を続けられます。"
+      },
+      "pet_safety": {
+        "status": "caution",
+        "dogs": "caution",
+        "cats": "caution",
+        "note": "パセリ（Petroselinum crispum）にはフラノクマリン類が含まれ、ASPCAでは犬・猫が大量摂取すると光線過敏症や皮膚炎の原因になりうる注意・有毒対象とされています。ペットの届かない場所での管理が安心です。"
+      }
+    },
+    {
+      "key": "lemon_balm",
+      "category": "herb",
+      "environment": "outdoor",
+      "difficulty": "beginner",
+      "traits": [
+        "cold_tolerant",
+        "shade_tolerant",
+        "humidity_loving"
+      ],
+      "name": "レモンバーム",
+      "name_en": "Lemon Balm",
+      "aliases": [
+        "メリッサ",
+        "コウスイハッカ",
+        "香水薄荷"
+      ],
+      "scientific_name": "Melissa officinalis",
+      "genus": "Melissa",
+      "family": "Lamiaceae",
+      "taxonomy_ja": "シソ科コウスイハッカ属",
+      "family_name": "シソ科",
+      "description": "爽やかなレモンの香りでハーブティーに大人気の多年草。半日陰やベランダでも丈夫に育ち、初心者にも扱いやすい",
+      "care_tips": [
+        "日向〜明るい半日陰のベランダで育てます。真夏の直射日光下では葉焼けしやすいため半日陰へ移すと美しい緑を保てます。",
+        "水切れに弱い性質のため、春〜秋は土の表面が乾いたらたっぷり水やりしましょう。",
+        "茂りすぎると蒸れやハダニの原因になるため、収穫を兼ねてこまめに茎の先を摘心・切り戻しすると脇芽が増えます。",
+        "冬は地上部が枯れて地下茎で休眠越冬します。冬は完全に乾かさない程度に水やりを控えて春の芽吹きを待ちましょう。"
+      ],
+      "thresholds": {
+        "temperature": {
+          "healthy_min": 10,
+          "healthy_max": 26,
+          "danger_min": -5,
+          "danger_max": 34,
+          "unit": "celsius",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "realtime",
+            "caution_delay_minutes": 30,
+            "needs_care_delay_minutes": 120,
+            "danger_immediate": true,
+            "reminder_after_hours": 6
+          }
+        },
+        "humidity": {
+          "healthy_min": 45,
+          "healthy_max": 75,
+          "needs_care_min": 25,
+          "needs_care_max": 85,
+          "unit": "percent",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "daily",
+            "evaluate_at_jst": "15:00",
+            "window": "24h",
+            "aggregate": "mean",
+            "notify_on": [
+              "needs_care"
+            ]
+          }
+        },
+        "illuminance": {
+          "healthy_min": 2000,
+          "healthy_max": 25000,
+          "caution_min": 1000,
+          "unit": "lux",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "daily",
+            "evaluate_at_jst": "15:00",
+            "window": "24h",
+            "daytime_hours_jst": [
+              6,
+              18
+            ],
+            "aggregate": "mean",
+            "notify_on": [
+              "needs_care"
+            ]
+          }
+        },
+        "soil": {
+          "summer": {
+            "healthy": 48,
+            "needs_care": 24
+          },
+          "winter": {
+            "healthy": 25,
+            "needs_care": 12
+          },
+          "default": {
+            "healthy": 42,
+            "needs_care": 20
+          },
+          "unit": "percent",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "realtime",
+            "seasonal": true,
+            "caution_delay_hours": 6,
+            "watering_relief_hours": 2,
+            "reminder_after_hours": 6
+          }
+        }
+      },
+      "season_highlights": {
+        "active_months": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "peak_label": "収穫期：4〜10月 ／ 地上部休眠：12〜2月",
+        "note": "春に勢いよく芽吹き、秋までフレッシュハーブティー用の葉を繰り返し収穫できます。耐寒性が高く毎年楽しめます。"
+      },
+      "pet_safety": {
+        "status": "safe",
+        "dogs": "safe",
+        "cats": "safe",
+        "note": "レモンバーム（Melissa officinalis）はASPCAでは犬・猫に対して無毒とされています（ただし大量摂取には注意）。"
+      }
+    },
+    {
+      "key": "sage",
+      "category": "herb",
+      "environment": "outdoor",
+      "difficulty": "intermediate",
+      "traits": [
+        "drought_tolerant",
+        "cold_tolerant",
+        "bright_light"
+      ],
+      "name": "セージ（コモンセージ）",
+      "name_en": "Common Sage",
+      "aliases": [
+        "セージ",
+        "コモンセージ",
+        "ヤクヨウサルビア",
+        "薬用サルビア"
+      ],
+      "scientific_name": "Salvia officinalis",
+      "genus": "Salvia",
+      "family": "Lamiaceae",
+      "taxonomy_ja": "シソ科アキギリ属",
+      "family_name": "シソ科",
+      "description": "やわらかな銀緑色の葉と清涼感のある香りが魅力の常緑低木ハーブ。肉料理の香り付けに重宝し、乾燥と風通しを好む",
+      "care_tips": [
+        "日当たりと風通しの良いベランダで管理し、雨の当たりにくい軒下に置くと蒸れを防げます。",
+        "加湿に弱いため、水はけの良いハーブ用培養土を使い、土の中までしっかり乾いてから水やりしましょう。",
+        "梅雨入り前に混み合った枝を透かすように切り戻すと、高温多湿の夏越しが安定します。",
+        "耐寒性が高く本州では屋外越冬できます。冬は成長が緩やかになるため水やりを控えめに管理します。"
+      ],
+      "thresholds": {
+        "temperature": {
+          "healthy_min": 10,
+          "healthy_max": 25,
+          "danger_min": -5,
+          "danger_max": 33,
+          "unit": "celsius",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "realtime",
+            "caution_delay_minutes": 30,
+            "needs_care_delay_minutes": 120,
+            "danger_immediate": true,
+            "reminder_after_hours": 6
+          }
+        },
+        "humidity": {
+          "healthy_min": 35,
+          "healthy_max": 60,
+          "needs_care_min": 20,
+          "needs_care_max": 75,
+          "unit": "percent",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "daily",
+            "evaluate_at_jst": "15:00",
+            "window": "24h",
+            "aggregate": "mean",
+            "notify_on": [
+              "needs_care"
+            ]
+          }
+        },
+        "illuminance": {
+          "healthy_min": 3500,
+          "healthy_max": 45000,
+          "caution_min": 1500,
+          "unit": "lux",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "daily",
+            "evaluate_at_jst": "15:00",
+            "window": "24h",
+            "daytime_hours_jst": [
+              6,
+              18
+            ],
+            "aggregate": "mean",
+            "notify_on": [
+              "needs_care"
+            ]
+          }
+        },
+        "soil": {
+          "summer": {
+            "healthy": 32,
+            "needs_care": 16
+          },
+          "winter": {
+            "healthy": 20,
+            "needs_care": 10
+          },
+          "default": {
+            "healthy": 28,
+            "needs_care": 14
+          },
+          "unit": "percent",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "realtime",
+            "seasonal": true,
+            "caution_delay_hours": 6,
+            "watering_relief_hours": 2,
+            "reminder_after_hours": 6
+          }
+        }
+      },
+      "season_highlights": {
+        "active_months": [
+          3,
+          4,
+          5,
+          6,
+          9,
+          10,
+          11
+        ],
+        "peak_label": "収穫期：通年（春・秋が最盛期） ／ 開花期：5〜6月",
+        "note": "春に新芽が勢いよく伸び、初夏に薄紫の花を咲かせます。真夏の多湿だけ注意すれば常緑で長く収穫できます。"
+      },
+      "pet_safety": {
+        "status": "safe",
+        "dogs": "safe",
+        "cats": "safe",
+        "note": "コモンセージ（Salvia officinalis）はASPCAでは犬・猫に対して無毒とされています（ただし精油や大量摂取には注意）。"
+      }
+    },
+    {
+      "key": "oregano",
+      "category": "herb",
+      "environment": "outdoor",
+      "difficulty": "beginner",
+      "traits": [
+        "drought_tolerant",
+        "cold_tolerant",
+        "bright_light"
+      ],
+      "name": "オレガノ",
+      "name_en": "Oregano",
+      "aliases": [
+        "ワイルドマジョラム",
+        "ハナハッカ",
+        "花薄荷"
+      ],
+      "scientific_name": "Origanum vulgare",
+      "genus": "Origanum",
+      "family": "Lamiaceae",
+      "taxonomy_ja": "シソ科ハナハッカ属",
+      "family_name": "シソ科",
+      "description": "ピザやトマト料理に欠かせない地中海原産の定番ハーブ。日当たりと乾燥気味を好み、鉢植えでも丈夫に育つ",
+      "care_tips": [
+        "日当たりと風通しの良い屋外・ベランダで育てると、スパイシーな香りが強く育ちます。",
+        "乾燥に強く過湿を嫌うため、土の表面がしっかり乾いてから株元へ水やりしましょう。",
+        "梅雨前や伸びすぎたタイミングで半分ほど切り戻すと、株元の蒸れを防いで新しい柔らかい葉が再生します。",
+        "耐寒性が高く屋外で冬越しできます。冬は地上部が傷みやすいですが春に新芽が吹くので水やりを控えめに保ちます。"
+      ],
+      "thresholds": {
+        "temperature": {
+          "healthy_min": 10,
+          "healthy_max": 26,
+          "danger_min": -5,
+          "danger_max": 35,
+          "unit": "celsius",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "realtime",
+            "caution_delay_minutes": 30,
+            "needs_care_delay_minutes": 120,
+            "danger_immediate": true,
+            "reminder_after_hours": 6
+          }
+        },
+        "humidity": {
+          "healthy_min": 35,
+          "healthy_max": 60,
+          "needs_care_min": 20,
+          "needs_care_max": 75,
+          "unit": "percent",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "daily",
+            "evaluate_at_jst": "15:00",
+            "window": "24h",
+            "aggregate": "mean",
+            "notify_on": [
+              "needs_care"
+            ]
+          }
+        },
+        "illuminance": {
+          "healthy_min": 3500,
+          "healthy_max": 45000,
+          "caution_min": 1500,
+          "unit": "lux",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "daily",
+            "evaluate_at_jst": "15:00",
+            "window": "24h",
+            "daytime_hours_jst": [
+              6,
+              18
+            ],
+            "aggregate": "mean",
+            "notify_on": [
+              "needs_care"
+            ]
+          }
+        },
+        "soil": {
+          "summer": {
+            "healthy": 35,
+            "needs_care": 18
+          },
+          "winter": {
+            "healthy": 22,
+            "needs_care": 10
+          },
+          "default": {
+            "healthy": 30,
+            "needs_care": 15
+          },
+          "unit": "percent",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "realtime",
+            "seasonal": true,
+            "caution_delay_hours": 6,
+            "watering_relief_hours": 2,
+            "reminder_after_hours": 6
+          }
+        }
+      },
+      "season_highlights": {
+        "active_months": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "peak_label": "収穫期：4〜10月 ／ 開花期：6〜9月",
+        "note": "生葉でも乾燥させても香りが引き立ちます。開花直前の蕾がつく頃が最も香りが高くなります。"
+      },
+      "pet_safety": {
+        "status": "toxic",
+        "dogs": "toxic",
+        "cats": "toxic",
+        "note": "精油成分を含み、ASPCAではオレガノ（Origanum vulgare）は犬・猫が摂取すると嘔吐・下痢等の消化器症状を起こす有毒区分とされています。"
+      }
+    },
+    {
+      "key": "coriander",
+      "category": "herb",
+      "environment": "indoor_or_outdoor",
+      "difficulty": "beginner",
+      "traits": [
+        "cold_tolerant",
+        "humidity_loving"
+      ],
+      "name": "パクチー（コリアンダー）",
+      "name_en": "Coriander",
+      "aliases": [
+        "パクチー",
+        "コリアンダー",
+        "シャンツァイ",
+        "香菜",
+        "コエンドロ"
+      ],
+      "scientific_name": "Coriandrum sativum",
+      "genus": "Coriandrum",
+      "family": "Apiaceae",
+      "taxonomy_ja": "セリ科コエンドロ属",
+      "family_name": "セリ科",
+      "description": "エスニック料理に欠かせない独特の香りの一年草ハーブ。涼しい春・秋が適期で、鉢植えやキッチン窓辺でも手軽に収穫できる",
+      "care_tips": [
+        "春・秋は日当たりの良いベランダや明るい窓辺で育てます。高温に弱く25℃を超えるとトウ立ち（花芽形成）しやすくなります。",
+        "土が極端に乾くとストレスで急にトウ立ちするため、土の表面が乾いたらたっぷり水やりして適湿を保ちましょう。",
+        "直根性で移植を嫌うため、種から育てる場合は最初から鉢やプランターへ直接まくのが成功のコツです。",
+        "草丈が15〜20cmになったら外側の葉からハサミで切り取ると、新しい葉が次々伸びて長く収穫できます。"
+      ],
+      "thresholds": {
+        "temperature": {
+          "healthy_min": 12,
+          "healthy_max": 24,
+          "danger_min": 0,
+          "danger_max": 31,
+          "unit": "celsius",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "realtime",
+            "caution_delay_minutes": 30,
+            "needs_care_delay_minutes": 120,
+            "danger_immediate": true,
+            "reminder_after_hours": 6
+          }
+        },
+        "humidity": {
+          "healthy_min": 45,
+          "healthy_max": 70,
+          "needs_care_min": 25,
+          "needs_care_max": 80,
+          "unit": "percent",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "daily",
+            "evaluate_at_jst": "15:00",
+            "window": "24h",
+            "aggregate": "mean",
+            "notify_on": [
+              "needs_care"
+            ]
+          }
+        },
+        "illuminance": {
+          "healthy_min": 2500,
+          "healthy_max": 30000,
+          "caution_min": 1200,
+          "unit": "lux",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "daily",
+            "evaluate_at_jst": "15:00",
+            "window": "24h",
+            "daytime_hours_jst": [
+              6,
+              18
+            ],
+            "aggregate": "mean",
+            "notify_on": [
+              "needs_care"
+            ]
+          }
+        },
+        "soil": {
+          "summer": {
+            "healthy": 48,
+            "needs_care": 24
+          },
+          "winter": {
+            "healthy": 32,
+            "needs_care": 16
+          },
+          "default": {
+            "healthy": 45,
+            "needs_care": 22
+          },
+          "unit": "percent",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "realtime",
+            "seasonal": true,
+            "caution_delay_hours": 6,
+            "watering_relief_hours": 2,
+            "reminder_after_hours": 6
+          }
+        }
+      },
+      "season_highlights": {
+        "active_months": [
+          3,
+          4,
+          5,
+          6,
+          9,
+          10,
+          11
+        ],
+        "peak_label": "収穫期：春（3〜6月）・秋（9〜11月）※真夏はトウ立ち注意",
+        "note": "涼しい春まき・秋まきが最も柔らかく香り豊かな葉が育ちます。秋まき株は防寒すれば冬越しして早春にも収穫できます。"
+      },
+      "pet_safety": {
+        "status": "safe",
+        "dogs": "safe",
+        "cats": "safe",
+        "note": "パクチー（Coriandrum sativum）はASPCAでは犬・猫に対して無毒とされています（ただし大量摂取による軽度の胃腸不調には注意）。"
+      }
+    },
+    {
+      "key": "lemongrass",
+      "category": "herb",
+      "environment": "indoor_or_outdoor",
+      "difficulty": "intermediate",
+      "traits": [
+        "bright_light"
+      ],
+      "name": "レモングラス",
+      "name_en": "Lemongrass",
+      "aliases": [
+        "ウェストインディアンレモングラス",
+        "檸檬草"
+      ],
+      "scientific_name": "Cymbopogon citratus",
+      "genus": "Cymbopogon",
+      "family": "Poaceae",
+      "taxonomy_ja": "イネ科オガルカヤ属",
+      "family_name": "イネ科",
+      "description": "鮮やかなレモンの香りでハーブティーやアジア料理に大人気の多年草。夏の直射日光と暑さに強く、冬は室内取り込みが必要",
+      "care_tips": [
+        "春〜秋は日当たりの良いベランダで管理すると株がぐんぐん大きくなり、香りも豊かになります。",
+        "夏は旺盛に生育して水をよく吸うため、土の表面が乾いたら鉢底から流れるまでたっぷり水やりしましょう。",
+        "収穫は株元から10〜15cmほど残して葉を切り取ります。葉先が鋭いため作業時は手を切らないよう注意してください。",
+        "寒さに非常に弱いため、最低気温が10℃を下回る前に葉を短く刈り込んで明るい室内へ取り込み、冬は乾かし気味に管理します。"
+      ],
+      "thresholds": {
+        "temperature": {
+          "healthy_min": 18,
+          "healthy_max": 32,
+          "danger_min": 6,
+          "danger_max": 38,
+          "unit": "celsius",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "realtime",
+            "caution_delay_minutes": 30,
+            "needs_care_delay_minutes": 120,
+            "danger_immediate": true,
+            "reminder_after_hours": 6
+          }
+        },
+        "humidity": {
+          "healthy_min": 45,
+          "healthy_max": 75,
+          "needs_care_min": 25,
+          "needs_care_max": 85,
+          "unit": "percent",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "daily",
+            "evaluate_at_jst": "15:00",
+            "window": "24h",
+            "aggregate": "mean",
+            "notify_on": [
+              "needs_care"
+            ]
+          }
+        },
+        "illuminance": {
+          "healthy_min": 4000,
+          "healthy_max": 50000,
+          "caution_min": 1500,
+          "unit": "lux",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "daily",
+            "evaluate_at_jst": "15:00",
+            "window": "24h",
+            "daytime_hours_jst": [
+              6,
+              18
+            ],
+            "aggregate": "mean",
+            "notify_on": [
+              "needs_care"
+            ]
+          }
+        },
+        "soil": {
+          "summer": {
+            "healthy": 48,
+            "needs_care": 24
+          },
+          "winter": {
+            "healthy": 25,
+            "needs_care": 12
+          },
+          "default": {
+            "healthy": 40,
+            "needs_care": 20
+          },
+          "unit": "percent",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "realtime",
+            "seasonal": true,
+            "caution_delay_hours": 6,
+            "watering_relief_hours": 2,
+            "reminder_after_hours": 6
+          }
+        }
+      },
+      "season_highlights": {
+        "active_months": [
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "peak_label": "収穫期：6〜10月（夏が最盛期） ／ 冬越し室内管理：11〜3月",
+        "note": "気温が上がる夏に急成長し、フレッシュでも乾燥させても香り高いハーブティーを楽しめます。冬は10℃以上の室内で越冬させます。"
+      },
+      "pet_safety": {
+        "status": "toxic",
+        "dogs": "toxic",
+        "cats": "toxic",
+        "note": "シアン配糖体や精油成分を含み、ASPCAでは犬・猫に有毒（嘔吐や消化器不調の原因）とされています。細長い葉は猫がかじりやすいため室内管理時は特に注意してください。"
+      }
+    },
+    {
+      "key": "dill",
+      "category": "herb",
+      "environment": "outdoor",
+      "difficulty": "beginner",
+      "traits": [
+        "bright_light",
+        "cold_tolerant"
+      ],
+      "name": "ディル",
+      "name_en": "Dill",
+      "aliases": [
+        "イノンド",
+        "蒔蘿",
+        "ディルウィード"
+      ],
+      "scientific_name": "Anethum graveolens",
+      "genus": "Anethum",
+      "family": "Apiaceae",
+      "taxonomy_ja": "セリ科イノンド属",
+      "family_name": "セリ科",
+      "description": "繊細な羽状の葉と爽やかな甘い香りを持つ料理ハーブ。サーモンやピクルスと相性抜群で、春・秋の鉢植え栽培に向く",
+      "care_tips": [
+        "日当たりと風通しの良いベランダで育てます。草丈が伸びやすいため強風で倒れないよう早めに支柱を添えると安心です。",
+        "土の表面が乾いたらたっぷり水やりしましょう。極端な乾燥が続くと早く花芽が立って葉が硬くなりやすくなります。",
+        "直根性で根を傷める移植を嫌うため、深めの鉢へ種を直まきして育てるのがおすすめです。",
+        "草丈が20cmほどになったら外側の柔らかい葉から摘み取り、花を咲かせればディルシードとしても収穫できます。"
+      ],
+      "thresholds": {
+        "temperature": {
+          "healthy_min": 12,
+          "healthy_max": 25,
+          "danger_min": 0,
+          "danger_max": 32,
+          "unit": "celsius",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "realtime",
+            "caution_delay_minutes": 30,
+            "needs_care_delay_minutes": 120,
+            "danger_immediate": true,
+            "reminder_after_hours": 6
+          }
+        },
+        "humidity": {
+          "healthy_min": 40,
+          "healthy_max": 65,
+          "needs_care_min": 20,
+          "needs_care_max": 80,
+          "unit": "percent",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "daily",
+            "evaluate_at_jst": "15:00",
+            "window": "24h",
+            "aggregate": "mean",
+            "notify_on": [
+              "needs_care"
+            ]
+          }
+        },
+        "illuminance": {
+          "healthy_min": 3000,
+          "healthy_max": 35000,
+          "caution_min": 1500,
+          "unit": "lux",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "daily",
+            "evaluate_at_jst": "15:00",
+            "window": "24h",
+            "daytime_hours_jst": [
+              6,
+              18
+            ],
+            "aggregate": "mean",
+            "notify_on": [
+              "needs_care"
+            ]
+          }
+        },
+        "soil": {
+          "summer": {
+            "healthy": 42,
+            "needs_care": 20
+          },
+          "winter": {
+            "healthy": 28,
+            "needs_care": 14
+          },
+          "default": {
+            "healthy": 38,
+            "needs_care": 18
+          },
+          "unit": "percent",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "realtime",
+            "seasonal": true,
+            "caution_delay_hours": 6,
+            "watering_relief_hours": 2,
+            "reminder_after_hours": 6
+          }
+        }
+      },
+      "season_highlights": {
+        "active_months": [
+          3,
+          4,
+          5,
+          6,
+          9,
+          10,
+          11
+        ],
+        "peak_label": "収穫期：春（4〜6月）・秋（9〜11月） ／ 開花期：6〜7月",
+        "note": "涼しい春と秋が最も柔らかい葉を収穫できる時期です。初夏に咲く黄色い傘状の花も見ごたえがあります。"
+      },
+      "pet_safety": {
+        "status": "safe",
+        "dogs": "safe",
+        "cats": "safe",
+        "note": "ディル（Anethum graveolens）はASPCAでは犬・猫に対して無毒とされています（ただし大量摂取には注意）。"
+      }
+    },
+    {
+      "key": "laurel",
+      "category": "herb",
+      "environment": "outdoor",
+      "difficulty": "beginner",
+      "traits": [
+        "drought_tolerant",
+        "cold_tolerant",
+        "bright_light"
+      ],
+      "name": "ローリエ（月桂樹）",
+      "name_en": "Bay Laurel",
+      "aliases": [
+        "ローリエ",
+        "月桂樹",
+        "ゲッケイジュ",
+        "ベイリーフ",
+        "ローレル"
+      ],
+      "scientific_name": "Laurus nobilis",
+      "genus": "Laurus",
+      "family": "Lauraceae",
+      "taxonomy_ja": "クスノキ科ゲッケイジュ属",
+      "family_name": "クスノキ科",
+      "description": "カレーやシチューなど煮込み料理の香り付けに大活躍する常緑ハーブツリー。剪定に強くベランダの鉢植えでもコンパクトに維持できる",
+      "care_tips": [
+        "日当たりと風通しの良い屋外・ベランダで育てます。やや半日陰でも耐えますが、日が当たる方が葉の香りが濃くなります。",
+        "やや乾燥気味を好みますが、鉢植えの夏場は水切れに注意し、土の表面が乾いたらたっぷり水やりしましょう。",
+        "樹形をコンパクトに保つため、春（3〜4月）や秋（10〜11月）に伸びた枝を切り戻すと収穫も兼ねられます。",
+        "生葉は苦味が出やすいため、風通しの良い日陰で1〜2週間ほど乾燥させてから密閉保存すると香りが引き立ちます。"
+      ],
+      "thresholds": {
+        "temperature": {
+          "healthy_min": 8,
+          "healthy_max": 28,
+          "danger_min": -3,
+          "danger_max": 36,
+          "unit": "celsius",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "realtime",
+            "caution_delay_minutes": 30,
+            "needs_care_delay_minutes": 120,
+            "danger_immediate": true,
+            "reminder_after_hours": 6
+          }
+        },
+        "humidity": {
+          "healthy_min": 40,
+          "healthy_max": 65,
+          "needs_care_min": 20,
+          "needs_care_max": 80,
+          "unit": "percent",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "daily",
+            "evaluate_at_jst": "15:00",
+            "window": "24h",
+            "aggregate": "mean",
+            "notify_on": [
+              "needs_care"
+            ]
+          }
+        },
+        "illuminance": {
+          "healthy_min": 3500,
+          "healthy_max": 45000,
+          "caution_min": 1500,
+          "unit": "lux",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "daily",
+            "evaluate_at_jst": "15:00",
+            "window": "24h",
+            "daytime_hours_jst": [
+              6,
+              18
+            ],
+            "aggregate": "mean",
+            "notify_on": [
+              "needs_care"
+            ]
+          }
+        },
+        "soil": {
+          "summer": {
+            "healthy": 40,
+            "needs_care": 20
+          },
+          "winter": {
+            "healthy": 22,
+            "needs_care": 10
+          },
+          "default": {
+            "healthy": 34,
+            "needs_care": 16
+          },
+          "unit": "percent",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "realtime",
+            "seasonal": true,
+            "caution_delay_hours": 6,
+            "watering_relief_hours": 2,
+            "reminder_after_hours": 6
+          }
+        }
+      },
+      "season_highlights": {
+        "active_months": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "peak_label": "収穫期：通年（新葉が固まる夏〜秋が香り豊か） ／ 剪定期：春・秋",
+        "note": "常緑のため一年中葉を収穫できます。春に出た新葉がしっかり固まった秋口に剪定を兼ねて収穫し乾燥させると最も良い香りになります。"
+      },
+      "pet_safety": {
+        "status": "toxic",
+        "dogs": "toxic",
+        "cats": "toxic",
+        "note": "オイゲノール等の精油成分を含み、ASPCAではローリエ（Laurus nobilis）は犬・猫に有毒（嘔吐・下痢、硬い葉による消化管障害の恐れ）と区分されています。"
+      }
+    }
+  ]
+}

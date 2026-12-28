@@ -1,0 +1,176 @@
+{
+  "$schema": "../schema.json",
+  "api_version": "v1",
+  "name": "Nagi no Niwa Plant Open API",
+  "name_ja": "凪の庭 植物オープンデータ API",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "Data by Nagi no Niwa Plant Open API (CC BY 4.0)",
+  "updated_at": "2026-12-10",
+  "region": {
+    "country": "JP",
+    "area": "Honshu (indoor / balcony)",
+    "timezone": "Asia/Tokyo",
+    "note": "季節の月区分および育成基準は、営農・露地農家向けではなく、日本の本州における室内およびマンションのベランダ（鉢・プランター）での観葉植物・草花・ハーブ・家庭菜園管理を前提としています。各植物の推奨環境は species[].environment を参照してください。"
+  },
+  "seasons": {
+    "summer": [
+      6,
+      7,
+      8,
+      9
+    ],
+    "winter": [
+      12,
+      1,
+      2
+    ],
+    "default": [
+      3,
+      4,
+      5,
+      10,
+      11
+    ]
+  },
+  "basis_definitions": {
+    "measured_in_house": "実測ベース（M5Stack Unit Earth U019＋砂ポケット運用での実測値を基準に設定）",
+    "literature_and_tuning": "園芸資料＋運用調整（一般的な公開園芸情報と室内運用上の通知頻度調整に基づく暫定値）"
+  },
+  "sensor_calibration": {
+    "soil_moisture": {
+      "reference_sensor": "M5Stack Unit Earth (U019, resistive) with sand-pocket placement",
+      "adc_resolution_bits": 12,
+      "formula": "percent = clamp((raw - raw_dry) / (raw_wet - raw_dry) * 100, 0, 100)",
+      "reference_points": {
+        "raw_dry": 3745,
+        "raw_wet": 2020,
+        "note": "上記はESP32(GPIO32接続)＋砂ポケット構成時の参考値です。土壌水分%はセンサー機種・配線・用土に強く依存するため、他のセンサーや培養土で利用する場合は必ず乾燥時(0%)と湿潤時(100%)の2点校正を行ってください。"
+      }
+    }
+  },
+  "species": {
+    "key": "okra",
+    "category": "vegetable",
+    "environment": "outdoor",
+    "difficulty": "beginner",
+    "traits": [
+      "bright_light",
+      "drought_tolerant"
+    ],
+    "name": "オクラ",
+    "name_en": "Okra",
+    "aliases": [
+      "秋葵",
+      "アメリカネリ",
+      "陸蓮根",
+      "オクラ（鉢植え）"
+    ],
+    "scientific_name": "Abelmoschus esculentus",
+    "genus": "Abelmoschus",
+    "family": "Malvaceae",
+    "taxonomy_ja": "アオイ科トロロアオイ属",
+    "family_name": "アオイ科",
+    "description": "真夏の暑さと乾燥に強く、縦にスマートに育つためマンションベランダでも省スペースで収穫できる人気夏野菜",
+    "care_tips": [
+      "日当たりの非常に良い屋外・ベランダで管理し、深さ25〜30cm以上の深型鉢やプランターで育てましょう。",
+      "暑さに強く比較的乾燥に耐えますが、開花・結実期は水切れするとさやが硬くなりやすいため、土の表面が乾いたらたっぷり水やりします。",
+      "花が咲いてから4〜6日後、さやの長さが6〜8cmほどのうちにこまめに若採りすると柔らかく、次の実も次々とつきます。",
+      "生育適温が高いため、種まき・苗の植え付けは最低気温が安定して15℃以上になる5月以降が安全です。"
+    ],
+    "thresholds": {
+      "temperature": {
+        "healthy_min": 20,
+        "healthy_max": 32,
+        "danger_min": 10,
+        "danger_max": 38,
+        "unit": "celsius",
+        "basis": "literature_and_tuning",
+        "evaluation": {
+          "mode": "realtime",
+          "caution_delay_minutes": 30,
+          "needs_care_delay_minutes": 120,
+          "danger_immediate": true,
+          "reminder_after_hours": 6
+        }
+      },
+      "humidity": {
+        "healthy_min": 45,
+        "healthy_max": 70,
+        "needs_care_min": 25,
+        "needs_care_max": 85,
+        "unit": "percent",
+        "basis": "literature_and_tuning",
+        "evaluation": {
+          "mode": "daily",
+          "evaluate_at_jst": "15:00",
+          "window": "24h",
+          "aggregate": "mean",
+          "notify_on": [
+            "needs_care"
+          ]
+        }
+      },
+      "illuminance": {
+        "healthy_min": 5000,
+        "healthy_max": 55000,
+        "caution_min": 2000,
+        "unit": "lux",
+        "basis": "literature_and_tuning",
+        "evaluation": {
+          "mode": "daily",
+          "evaluate_at_jst": "15:00",
+          "window": "24h",
+          "daytime_hours_jst": [
+            6,
+            18
+          ],
+          "aggregate": "mean",
+          "notify_on": [
+            "needs_care"
+          ]
+        }
+      },
+      "soil": {
+        "summer": {
+          "healthy": 40,
+          "needs_care": 20
+        },
+        "winter": {
+          "healthy": 20,
+          "needs_care": 10
+        },
+        "default": {
+          "healthy": 35,
+          "needs_care": 18
+        },
+        "unit": "percent",
+        "basis": "literature_and_tuning",
+        "evaluation": {
+          "mode": "realtime",
+          "seasonal": true,
+          "caution_delay_hours": 6,
+          "watering_relief_hours": 2,
+          "reminder_after_hours": 6
+        }
+      }
+    },
+    "season_highlights": {
+      "active_months": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "peak_label": "栽培・収穫期：5〜9月（真夏の強健野菜）",
+      "note": "夏にクリーム色の美しい花を咲かせ、その数日後に上向きに伸びるさやを収穫できます。取り遅れると筋張るため早めの収穫がコツです。"
+    },
+    "pet_safety": {
+      "status": "safe",
+      "dogs": "safe",
+      "cats": "safe",
+      "note": "オクラのさや・葉は犬・猫に対して一般的に無毒とされています（ただし生さやのうぶ毛や大量摂取による胃腸刺激・農薬には注意）。"
+    }
+  }
+}

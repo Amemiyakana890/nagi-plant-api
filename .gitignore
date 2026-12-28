@@ -1,0 +1,32 @@
+# 環境変数・機密ファイル（公開リポジトリへ誤って追加しないための保護）
+.env
+.env.*
+*.pem
+*.key
+id_rsa*
+
+# ビルド・デプロイ一時出力
+_site/
+dist/
+build/
+
+# ローカルDB・ログ・一時ファイル
+*.db
+*.sqlite
+*.sqlite3
+*.log
+tmp/
+
+# Node.js / Python キャッシュ
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# OS・エディタ固有ファイル
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

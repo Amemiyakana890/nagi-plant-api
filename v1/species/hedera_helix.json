@@ -1,0 +1,177 @@
+{
+  "$schema": "../schema.json",
+  "api_version": "v1",
+  "name": "Nagi no Niwa Plant Open API",
+  "name_ja": "凪の庭 植物オープンデータ API",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "Data by Nagi no Niwa Plant Open API (CC BY 4.0)",
+  "updated_at": "2026-12-10",
+  "region": {
+    "country": "JP",
+    "area": "Honshu (indoor / balcony)",
+    "timezone": "Asia/Tokyo",
+    "note": "季節の月区分および育成基準は、営農・露地農家向けではなく、日本の本州における室内およびマンションのベランダ（鉢・プランター）での観葉植物・草花・ハーブ・家庭菜園管理を前提としています。各植物の推奨環境は species[].environment を参照してください。"
+  },
+  "seasons": {
+    "summer": [
+      6,
+      7,
+      8,
+      9
+    ],
+    "winter": [
+      12,
+      1,
+      2
+    ],
+    "default": [
+      3,
+      4,
+      5,
+      10,
+      11
+    ]
+  },
+  "basis_definitions": {
+    "measured_in_house": "実測ベース（M5Stack Unit Earth U019＋砂ポケット運用での実測値を基準に設定）",
+    "literature_and_tuning": "園芸資料＋運用調整（一般的な公開園芸情報と室内運用上の通知頻度調整に基づく暫定値）"
+  },
+  "sensor_calibration": {
+    "soil_moisture": {
+      "reference_sensor": "M5Stack Unit Earth (U019, resistive) with sand-pocket placement",
+      "adc_resolution_bits": 12,
+      "formula": "percent = clamp((raw - raw_dry) / (raw_wet - raw_dry) * 100, 0, 100)",
+      "reference_points": {
+        "raw_dry": 3745,
+        "raw_wet": 2020,
+        "note": "上記はESP32(GPIO32接続)＋砂ポケット構成時の参考値です。土壌水分%はセンサー機種・配線・用土に強く依存するため、他のセンサーや培養土で利用する場合は必ず乾燥時(0%)と湿潤時(100%)の2点校正を行ってください。"
+      }
+    }
+  },
+  "species": {
+    "key": "hedera_helix",
+    "category": "foliage",
+    "environment": "indoor",
+    "difficulty": "beginner",
+    "traits": [
+      "shade_tolerant",
+      "cold_tolerant"
+    ],
+    "name": "アイビー",
+    "name_en": "English Ivy",
+    "aliases": [
+      "ヘデラ",
+      "ヘデラ・ヘリックス",
+      "セイヨウキヅタ"
+    ],
+    "scientific_name": "Hedera helix",
+    "genus": "Hedera",
+    "family": "Araliaceae",
+    "taxonomy_ja": "ウコギ科キヅタ属",
+    "family_name": "ウコギ科",
+    "description": "耐寒性・耐陰性ともに非常に高く、初心者にも扱いやすいつる性観葉植物。夏の高温多湿に注意",
+    "care_tips": [
+      "耐陰性が高く室内のやや暗い場所でも育ちますが、斑入り品種は明るい場所の方が模様が綺麗に出ます。",
+      "耐寒性が非常に高く冬越しが容易な一方、真夏の高温多湿による蒸れは苦手なため風通しを確保しましょう。",
+      "土の表面が乾いたらたっぷり水やりし、受け皿に水を溜めっぱなしにしないようにします。",
+      "つるが伸びすぎたら節の少し上でカットすると、脇芽が増えてこんもり整います。"
+    ],
+    "thresholds": {
+      "temperature": {
+        "healthy_min": 10,
+        "healthy_max": 26,
+        "danger_min": 0,
+        "danger_max": 32,
+        "unit": "celsius",
+        "basis": "literature_and_tuning",
+        "evaluation": {
+          "mode": "realtime",
+          "caution_delay_minutes": 30,
+          "needs_care_delay_minutes": 120,
+          "danger_immediate": true,
+          "reminder_after_hours": 6
+        }
+      },
+      "humidity": {
+        "healthy_min": 40,
+        "healthy_max": 70,
+        "needs_care_min": 20,
+        "needs_care_max": 75,
+        "unit": "percent",
+        "basis": "literature_and_tuning",
+        "evaluation": {
+          "mode": "daily",
+          "evaluate_at_jst": "15:00",
+          "window": "24h",
+          "aggregate": "mean",
+          "notify_on": [
+            "needs_care"
+          ]
+        }
+      },
+      "illuminance": {
+        "healthy_min": 600,
+        "healthy_max": 10000,
+        "caution_min": 300,
+        "unit": "lux",
+        "basis": "literature_and_tuning",
+        "evaluation": {
+          "mode": "daily",
+          "evaluate_at_jst": "15:00",
+          "window": "24h",
+          "daytime_hours_jst": [
+            6,
+            18
+          ],
+          "aggregate": "mean",
+          "notify_on": [
+            "needs_care"
+          ]
+        }
+      },
+      "soil": {
+        "summer": {
+          "healthy": 40,
+          "needs_care": 20
+        },
+        "winter": {
+          "healthy": 22,
+          "needs_care": 10
+        },
+        "default": {
+          "healthy": 35,
+          "needs_care": 18
+        },
+        "unit": "percent",
+        "basis": "literature_and_tuning",
+        "evaluation": {
+          "mode": "realtime",
+          "seasonal": true,
+          "caution_delay_hours": 6,
+          "watering_relief_hours": 2,
+          "reminder_after_hours": 6
+        }
+      }
+    },
+    "season_highlights": {
+      "active_months": [
+        3,
+        4,
+        5,
+        6,
+        9,
+        10,
+        11
+      ],
+      "peak_label": "生長期：春（3〜6月）・秋（9〜11月）",
+      "note": "春と秋が最も勢いよく伸びる季節です。耐寒性が高く冬越しは容易な一方、真夏の蒸れとハダニ対策に注意します。"
+    },
+    "pet_safety": {
+      "status": "toxic",
+      "dogs": "toxic",
+      "cats": "toxic",
+      "note": "トリテルペノイドサポニンを含み、犬・猫が葉を誤食すると嘔吐・腹痛・下痢・よだれの原因になります。垂れ下がるつるに注意してください。"
+    }
+  }
+}

@@ -1,0 +1,65 @@
+name: Deploy Nagi no Niwa Plant Open API to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'species.html'
+      - '404.html'
+      - 'favicon.svg'
+      - '.nojekyll'
+      - 'LICENSE'
+      - 'CHANGELOG.md'
+      - 'robots.txt'
+      - 'sitemap.xml'
+      - 'assets/**'
+      - 'v1/**'
+      - '.github/workflows/deploy-pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: リポジトリをチェックアウト
+        uses: actions/checkout@v4
+
+      - name: Node.js 環境をセットアップ
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: 正本データ整合性チェック（読み取り監査）
+        run: |
+          node -e "import('./scripts/build_api.mjs').then(async ({ auditSpeciesDataset }) => { const fs = await import('node:fs'); const data = JSON.parse(fs.readFileSync('./v1/species.json', 'utf8')); auditSpeciesDataset(data); console.log('Audit PASS:', data.species.length, 'species'); });"
+
+      - name: GitHub Pages の設定を初期化
+        uses: actions/configure-pages@v5
+
+      - name: 公開用ファイルのみを _site/ へホワイトリスト収集
+        run: |
+          mkdir -p _site
+          cp .nojekyll 404.html CHANGELOG.md LICENSE favicon.svg index.html robots.txt sitemap.xml species.html _site/
+          cp -a assets v1 _site/
+
+      - name: GitHub Pages アーティファクトを登録
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: '_site'
+
+      - name: GitHub Pages へデプロイ
+        id: deployment
+        uses: actions/deploy-pages@v4

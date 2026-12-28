@@ -1,0 +1,179 @@
+{
+  "$schema": "../schema.json",
+  "api_version": "v1",
+  "name": "Nagi no Niwa Plant Open API",
+  "name_ja": "凪の庭 植物オープンデータ API",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "Data by Nagi no Niwa Plant Open API (CC BY 4.0)",
+  "updated_at": "2026-12-10",
+  "region": {
+    "country": "JP",
+    "area": "Honshu (indoor / balcony)",
+    "timezone": "Asia/Tokyo",
+    "note": "季節の月区分および育成基準は、営農・露地農家向けではなく、日本の本州における室内およびマンションのベランダ（鉢・プランター）での観葉植物・草花・ハーブ・家庭菜園管理を前提としています。各植物の推奨環境は species[].environment を参照してください。"
+  },
+  "seasons": {
+    "summer": [
+      6,
+      7,
+      8,
+      9
+    ],
+    "winter": [
+      12,
+      1,
+      2
+    ],
+    "default": [
+      3,
+      4,
+      5,
+      10,
+      11
+    ]
+  },
+  "basis_definitions": {
+    "measured_in_house": "実測ベース（M5Stack Unit Earth U019＋砂ポケット運用での実測値を基準に設定）",
+    "literature_and_tuning": "園芸資料＋運用調整（一般的な公開園芸情報と室内運用上の通知頻度調整に基づく暫定値）"
+  },
+  "sensor_calibration": {
+    "soil_moisture": {
+      "reference_sensor": "M5Stack Unit Earth (U019, resistive) with sand-pocket placement",
+      "adc_resolution_bits": 12,
+      "formula": "percent = clamp((raw - raw_dry) / (raw_wet - raw_dry) * 100, 0, 100)",
+      "reference_points": {
+        "raw_dry": 3745,
+        "raw_wet": 2020,
+        "note": "上記はESP32(GPIO32接続)＋砂ポケット構成時の参考値です。土壌水分%はセンサー機種・配線・用土に強く依存するため、他のセンサーや培養土で利用する場合は必ず乾燥時(0%)と湿潤時(100%)の2点校正を行ってください。"
+      }
+    }
+  },
+  "species": {
+    "key": "moon_cactus",
+    "category": "succulent",
+    "environment": "indoor",
+    "difficulty": "beginner",
+    "traits": [
+      "drought_tolerant",
+      "bright_light"
+    ],
+    "name": "緋牡丹（ヒボタン／カラーサボテン）",
+    "name_en": "Moon Cactus",
+    "aliases": [
+      "緋牡丹",
+      "ヒボタン",
+      "カラーサボテン",
+      "ギムノカリキウム",
+      "接ぎ木サボテン"
+    ],
+    "scientific_name": "Gymnocalycium mihanovichii",
+    "genus": "Gymnocalycium",
+    "family": "Cactaceae",
+    "taxonomy_ja": "サボテン科ギムノカリキウム属",
+    "family_name": "サボテン科",
+    "description": "赤や黄の鮮やかな球体を緑の台木（三角柱）へ接ぎ木した卓上定番サボテン。強直射を避けた明るい窓辺と冬の保温がコツ",
+    "care_tips": [
+      "上部の赤い球体は葉緑素を持たないため真夏の強い直射日光で日焼けしやすいです。レースカーテン越しの明るい窓辺が最適です。",
+      "春〜秋の生長期は土が中まで完全に乾いてからたっぷり水やりし、緑の台木がしぼまないよう適度に水分を補います。",
+      "台木（三角柱）は寒さにやや弱いため、冬は一般的な砂漠サボテンより暖かめの10℃以上の室内で管理しましょう。",
+      "冬は完全断水にすると台木が傷みやすいため、暖かい日の午前中に月1回ほど鉢土を軽く湿らせる程度に水やりします。"
+    ],
+    "thresholds": {
+      "temperature": {
+        "healthy_min": 15,
+        "healthy_max": 30,
+        "danger_min": 8,
+        "danger_max": 36,
+        "unit": "celsius",
+        "basis": "literature_and_tuning",
+        "evaluation": {
+          "mode": "realtime",
+          "caution_delay_minutes": 30,
+          "needs_care_delay_minutes": 120,
+          "danger_immediate": true,
+          "reminder_after_hours": 6
+        }
+      },
+      "humidity": {
+        "healthy_min": 30,
+        "healthy_max": 55,
+        "needs_care_min": 15,
+        "needs_care_max": 75,
+        "unit": "percent",
+        "basis": "literature_and_tuning",
+        "evaluation": {
+          "mode": "daily",
+          "evaluate_at_jst": "15:00",
+          "window": "24h",
+          "aggregate": "mean",
+          "notify_on": [
+            "needs_care"
+          ]
+        }
+      },
+      "illuminance": {
+        "healthy_min": 1500,
+        "healthy_max": 25000,
+        "caution_min": 700,
+        "unit": "lux",
+        "basis": "literature_and_tuning",
+        "evaluation": {
+          "mode": "daily",
+          "evaluate_at_jst": "15:00",
+          "window": "24h",
+          "daytime_hours_jst": [
+            6,
+            18
+          ],
+          "aggregate": "mean",
+          "notify_on": [
+            "needs_care"
+          ]
+        }
+      },
+      "soil": {
+        "summer": {
+          "healthy": 24,
+          "needs_care": 12
+        },
+        "winter": {
+          "healthy": 12,
+          "needs_care": 5
+        },
+        "default": {
+          "healthy": 20,
+          "needs_care": 10
+        },
+        "unit": "percent",
+        "basis": "literature_and_tuning",
+        "evaluation": {
+          "mode": "realtime",
+          "seasonal": true,
+          "caution_delay_hours": 6,
+          "watering_relief_hours": 2,
+          "reminder_after_hours": 6
+        }
+      }
+    },
+    "season_highlights": {
+      "active_months": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "peak_label": "生長期：4〜10月 ／ 冬越し室内管理（10℃以上）：12〜2月",
+      "note": "鮮やかなカラーが一年中デスクや窓辺を彩ります。台木から脇芽が出てきたら栄養を奪われないよう早めに摘み取ります。"
+    },
+    "pet_safety": {
+      "status": "caution",
+      "dogs": "caution",
+      "cats": "caution",
+      "note": "植物自体に強い毒性は報告されていませんが、上部と台木のトゲが犬・猫の口・目・鼻を傷つける物理的危険があるため注意区分としています。"
+    }
+  }
+}

@@ -1,0 +1,1605 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>収録植物と育成基準カタログ（全100種） — 凪の庭 植物オープンデータ API</title>
+  <meta
+    name="description"
+    content="凪の庭 植物オープンデータ API（CC BY 4.0）に収録している観葉植物30種・草花/鉢花/花木20種・ハーブ15種・家庭菜園/野菜15種・多肉植物/サボテン20種（全100種）の育成基準、栽培環境区分、難易度、季節メモ、ペット安全性を一覧・検索・比較できる公式カタログページ。"
+  />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="凪の庭 植物オープンデータ API" />
+  <meta property="og:title" content="収録植物と育成基準カタログ（全100種） — 凪の庭 植物オープンデータ API" />
+  <meta
+    property="og:description"
+    content="観葉植物・草花/花木・ハーブ・家庭菜園・多肉植物/サボテンの全100種を、季節別土壌水分・温度・湿度・照度・ペット安全性で検索・比較できる公式カタログ。"
+  />
+  <meta property="og:url" content="https://amemiyakana890.github.io/nagi-plant-api/species.html" />
+  <meta property="og:image" content="https://amemiyakana890.github.io/nagi-plant-api/assets/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://amemiyakana890.github.io/nagi-plant-api/assets/og-image.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg: #f6f8f4;
+      --surface: #ffffff;
+      --surface-soft: #eef4ea;
+      --border: #dae5d2;
+      --primary: #29492f;
+      --primary-light: #3b6642;
+      --primary-soft: #e5f0e1;
+      --text: #1c281e;
+      --text-muted: #58695b;
+      --accent: #477846;
+      --measured-bg: #def2e3;
+      --measured-fg: #1b5929;
+      --lit-bg: #f4efe0;
+      --lit-fg: #6b5524;
+      --indoor-bg: #29492f;
+      --indoor-fg: #ffffff;
+      --outdoor-bg: #7a5422;
+      --outdoor-fg: #ffffff;
+      --flower-bg: #7b3f61;
+      --flower-fg: #ffffff;
+      --herb-bg: #2e6b62;
+      --herb-fg: #ffffff;
+      --veg-bg: #b4532a;
+      --veg-fg: #ffffff;
+      --succulent-bg: #8a6434;
+      --succulent-fg: #ffffff;
+      --both-bg: #355e7d;
+      --both-fg: #ffffff;
+      --safe-bg: #e1f4e6;
+      --safe-fg: #195b2a;
+      --caution-bg: #fff3da;
+      --caution-fg: #8c5308;
+      --toxic-bg: #fdeaea;
+      --toxic-fg: #9c2424;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --shadow-sm: 0 4px 20px rgba(28, 40, 30, 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Noto Sans JP", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .hero {
+      background: radial-gradient(circle at 85% 20%, #3d6945 0%, #244029 62%, #1b311f 100%);
+      color: #ffffff;
+      padding: 40px 24px 48px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #d7ecd4;
+      font-size: 13.5px;
+      font-weight: 700;
+      margin-bottom: 18px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      transition: background-color 0.15s ease;
+    }
+
+    .back-link:hover {
+      background: rgba(255, 255, 255, 0.2);
+      text-decoration: none;
+    }
+
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      background: rgba(255, 255, 255, 0.14);
+      color: #edf7eb;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+    }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: clamp(26px, 3.2vw, 36px);
+      line-height: 1.25;
+    }
+
+    .hero-desc {
+      margin: 0;
+      max-width: 720px;
+      font-size: 14.5px;
+      color: #e6f1e4;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+      font-family: inherit;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-white {
+      background: #ffffff;
+      color: var(--primary);
+    }
+
+    .btn-white:hover {
+      background: #eaf3e6;
+      text-decoration: none;
+    }
+
+    .btn-outline-light {
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.34);
+    }
+
+    .btn-outline-light:hover {
+      background: rgba(255, 255, 255, 0.18);
+      text-decoration: none;
+    }
+
+    .btn-soft {
+      background: var(--primary-soft);
+      color: var(--primary);
+      padding: 7px 13px;
+      font-size: 12.5px;
+      border-radius: 10px;
+    }
+
+    .btn-soft:hover {
+      background: #d6e9d0;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-light);
+      text-decoration: none;
+    }
+
+    main {
+      padding: 36px 24px 80px;
+    }
+
+    .filter-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .filter-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-right: 2px;
+    }
+
+    .tab-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .search-wrap {
+      flex: 1 1 300px;
+      max-width: 420px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 14px;
+      font-family: inherit;
+    }
+
+    .search-input:focus {
+      outline: 2px solid rgba(41, 73, 47, 0.24);
+      border-color: var(--primary);
+    }
+
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .legend-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .result-count {
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .basis-pill {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 700;
+      margin-left: 4px;
+      vertical-align: middle;
+    }
+
+    .basis-measured { background: var(--measured-bg); color: var(--measured-fg); }
+    .basis-literature { background: var(--lit-bg); color: var(--lit-fg); }
+
+    .species-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .species-card {
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .species-photo-wrap {
+      position: relative;
+      height: 214px;
+      background: var(--surface-soft);
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .species-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .species-photo-top-badges {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .photo-badge-left {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .diff-badge {
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
+    }
+
+    .diff-beginner { background: #e8f5e9; color: #1b5e20; }
+    .diff-intermediate { background: #fef3dc; color: #7c4d08; }
+
+    .cat-badge,
+    .env-badge {
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
+    }
+
+    .cat-foliage { background: var(--indoor-bg); color: var(--indoor-fg); }
+    .cat-flowering { background: var(--flower-bg); color: var(--flower-fg); }
+    .cat-herb { background: var(--herb-bg); color: var(--herb-fg); }
+    .cat-vegetable { background: var(--veg-bg); color: var(--veg-fg); }
+    .cat-succulent { background: var(--succulent-bg); color: var(--succulent-fg); }
+    .env-indoor { background: rgba(255, 255, 255, 0.94); color: var(--primary); }
+    .env-outdoor { background: var(--outdoor-bg); color: var(--outdoor-fg); }
+    .env-both { background: var(--both-bg); color: var(--both-fg); }
+
+    .species-photo-tags {
+      position: absolute;
+      left: 12px;
+      bottom: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .trait-chip {
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--primary);
+      border: 1px solid rgba(41, 73, 47, 0.16);
+      backdrop-filter: blur(4px);
+    }
+
+    .species-body {
+      padding: 20px 22px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      flex: 1;
+    }
+
+    .species-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+
+    .species-name {
+      margin: 0;
+      font-size: 19px;
+      color: var(--primary);
+    }
+
+    .species-en {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-left: 6px;
+    }
+
+    .species-key {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--surface-soft);
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    .species-sub {
+      margin: -6px 0 0;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .species-latin {
+      font-style: italic;
+      color: var(--text);
+    }
+
+    .metric-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .metric-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    .metric-title {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .metric-val {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .metric-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .meta-info-stack {
+      display: grid;
+      gap: 8px;
+    }
+
+    .season-box,
+    .pet-box {
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      line-height: 1.55;
+      border: 1px solid var(--border);
+    }
+
+    .season-box {
+      background: #f4f8f1;
+      color: var(--text);
+    }
+
+    .season-peak {
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 2px;
+    }
+
+    .season-note {
+      color: var(--text-muted);
+      font-size: 12px;
+    }
+
+    .pet-box-safe { background: var(--safe-bg); border-color: #c2e6cb; color: var(--safe-fg); }
+    .pet-box-caution { background: var(--caution-bg); border-color: #f0d7a1; color: var(--caution-fg); }
+    .pet-box-toxic { background: var(--toxic-bg); border-color: #f3c6c6; color: var(--toxic-fg); }
+
+    .pet-title {
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .pet-note {
+      font-size: 12px;
+      opacity: 0.94;
+    }
+
+    .pet-disclaimer {
+      margin-top: 26px;
+      padding: 14px 18px;
+      background: #faf7ef;
+      border: 1px solid #e7dec8;
+      border-radius: var(--radius-md);
+      font-size: 13px;
+      color: #5c533e;
+    }
+
+    .toolbar-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sort-select {
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .view-toggle {
+      display: inline-flex;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .view-btn {
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+
+    .view-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .compare-table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      overflow-x: auto;
+    }
+
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 920px;
+      font-size: 13px;
+    }
+
+    .compare-table th {
+      text-align: left;
+      padding: 12px 14px;
+      background: var(--surface-soft);
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 700;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    .compare-table td {
+      padding: 11px 14px;
+      border-bottom: 1px solid #edf2ea;
+      vertical-align: middle;
+    }
+
+    .compare-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .compare-table tbody tr:hover {
+      background: #f8fbf6;
+    }
+
+    .table-plant-cell {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .table-thumb {
+      width: 48px;
+      height: 36px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .table-plant-name {
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1.3;
+    }
+
+    .table-plant-latin {
+      font-size: 11px;
+      font-style: italic;
+      color: var(--text-muted);
+    }
+
+    .inline-pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .pet-pill-safe { background: var(--safe-bg); color: var(--safe-fg); }
+    .pet-pill-caution { background: var(--caution-bg); color: var(--caution-fg); }
+    .pet-pill-toxic { background: var(--toxic-bg); color: var(--toxic-fg); }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .tips-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .tips-list li + li {
+      margin-top: 4px;
+    }
+
+    .species-footer {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .species-endpoint {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .species-footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .bottom-cta {
+      margin-top: 40px;
+      padding: 26px;
+      background: linear-gradient(135deg, #edf5ea 0%, #e1eedc 100%);
+      border: 1px solid #c9dec2;
+      border-radius: var(--radius-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .bottom-cta h2 {
+      margin: 0 0 4px;
+      font-size: 18px;
+      color: var(--primary);
+    }
+
+    .bottom-cta p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 30px 24px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 900px) {
+      .species-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .metric-grid {
+        grid-template-columns: 1fr;
+      }
+      .filter-panel {
+        padding: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <a class="back-link" href="./index.html">← API トップページへ戻る</a>
+      <div class="hero-top">
+        <div>
+          <div class="hero-badges">
+            <span class="badge">API v1.9</span>
+            <span class="badge" id="hero-count-badge">全100種収録（5カテゴリ）</span>
+            <span class="badge">難易度・季節・ペット安全性付き</span>
+            <span class="badge">CC BY 4.0</span>
+          </div>
+          <h1>収録植物と育成基準カタログ</h1>
+          <p class="hero-desc">
+            「凪の庭 植物オープンデータ API」に収録している観葉植物・草花/鉢花/花木・ハーブ・家庭菜園（野菜）・多肉植物/サボテンの育成基準・推奨環境・ケアポイント一覧です。
+            営農向けではなく、日本の本州における室内やマンションのベランダで鉢・プランター管理できる身近な植物を対象としています。
+          </p>
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn-white" href="./index.html#simulator">2点校正シミュレーターを試す</a>
+          <a class="btn btn-outline-light" href="./v1/species.json" target="_blank" rel="noopener">
+            species.json を開く
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="filter-panel" aria-label="カタログ検索と絞り込み">
+      <div class="filter-row">
+        <div class="filter-group" role="group" aria-label="カテゴリ切り替え">
+          <span class="filter-label">カテゴリ：</span>
+          <button class="tab-btn active" type="button" data-category="all" id="cat-btn-all">すべて</button>
+          <button class="tab-btn" type="button" data-category="foliage" id="cat-btn-foliage">観葉植物</button>
+          <button class="tab-btn" type="button" data-category="flowering" id="cat-btn-flowering">草花・鉢花・花木</button>
+          <button class="tab-btn" type="button" data-category="herb" id="cat-btn-herb">ハーブ</button>
+          <button class="tab-btn" type="button" data-category="vegetable" id="cat-btn-vegetable">家庭菜園・野菜</button>
+          <button class="tab-btn" type="button" data-category="succulent" id="cat-btn-succulent" style="display: none;">多肉植物・サボテン</button>
+        </div>
+
+        <div class="search-wrap">
+          <input
+            id="species-search"
+            class="search-input"
+            type="search"
+            placeholder="和名・英名・学名・別表記で検索（例: ミニトマト, 大葉, ラベンダー, ハボタン）"
+            aria-label="植物種を検索"
+          />
+        </div>
+      </div>
+
+      <div class="filter-row">
+        <div class="filter-group" role="group" aria-label="栽培環境フィルター">
+          <span class="filter-label">栽培環境：</span>
+          <button class="tab-btn active" type="button" data-env="all">すべて</button>
+          <button class="tab-btn" type="button" data-env="indoor">室内</button>
+          <button class="tab-btn" type="button" data-env="outdoor">屋外・ベランダ</button>
+        </div>
+
+        <div class="filter-group" role="group" aria-label="季節表示の切り替え">
+          <span class="filter-label">季節表示：</span>
+          <button class="tab-btn active" type="button" data-season="summer">夏（6〜9月）</button>
+          <button class="tab-btn" type="button" data-season="default">春秋（3〜5・10〜11月）</button>
+          <button class="tab-btn" type="button" data-season="winter">冬（12〜2月）</button>
+        </div>
+      </div>
+
+      <div class="filter-group" role="group" aria-label="特徴フィルター">
+        <span class="filter-label">特徴で絞る：</span>
+        <button class="tab-btn active" type="button" data-trait="all">すべて</button>
+        <button class="tab-btn" type="button" data-trait="beginner">初心者向け</button>
+        <button class="tab-btn" type="button" data-trait="pet_safe">ペット安心目安</button>
+        <button class="tab-btn" type="button" data-trait="measured">実測ベース</button>
+        <button class="tab-btn" type="button" data-trait="drought_tolerant">乾燥に強い</button>
+        <button class="tab-btn" type="button" data-trait="shade_tolerant">耐陰性あり</button>
+        <button class="tab-btn" type="button" data-trait="cold_tolerant">寒さに強い</button>
+        <button class="tab-btn" type="button" data-trait="humidity_loving">湿度が好き</button>
+        <button class="tab-btn" type="button" data-trait="bright_light">明るい光が好き</button>
+      </div>
+
+      <div class="meta-strip">
+        <div class="legend-items">
+          <span>根拠区分（<code>basis</code>）：</span>
+          <span><span class="basis-pill basis-measured">実測ベース</span> M5Stack U019＋砂ポケットでの実測値基準</span>
+          <span><span class="basis-pill basis-literature">資料＋運用調整</span> 一般園芸資料と運用調整に基づく暫定値</span>
+        </div>
+        <div class="toolbar-controls">
+          <select id="sort-select" class="sort-select" aria-label="並び替え">
+            <option value="default">並び替え：収録順</option>
+            <option value="name_asc">名前順（あいうえお）</option>
+            <option value="cold_tolerant">耐寒性が高い順</option>
+            <option value="drought_tolerant">乾燥に強い順（土壌水分低）</option>
+            <option value="water_loving">水を好む順（土壌水分高）</option>
+          </select>
+          <div class="view-toggle" role="group" aria-label="表示形式切替">
+            <button class="view-btn active" type="button" data-view="cards">写真カード</button>
+            <button class="view-btn" type="button" data-view="table">比較テーブル</button>
+          </div>
+          <button id="download-csv-btn" class="btn btn-soft" type="button">CSV出力</button>
+          <button id="reset-filters-btn" class="btn btn-soft" type="button">条件をリセット</button>
+          <div id="result-count" class="result-count">読み込み中...</div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-label="収録植物一覧">
+      <div id="species-grid" class="species-grid">
+        <div class="card" style="padding: 24px;">JSONデータから収録植物を読み込んでいます...</div>
+      </div>
+      <div id="species-table-wrap" class="compare-table-wrap hidden"></div>
+
+      <div class="pet-disclaimer">
+        <strong>ペット安全性・育成基準・プライバシーについての免責：</strong>
+        ペット安全性（<code>pet_safety</code>）は、ASPCA（米国動物虐待防止協会）等の一般公開園芸・獣医情報を参考にした目安です。
+        植物の個体差・ペットの体質・園芸用農薬や肥料の付着によってもリスクが異なるため、万が一ペットが誤食した場合は本データの区分にかかわらず速やかに獣医師へご相談ください。
+        また、本サイトは <strong>Cookie・アクセス解析・個人情報の収集を一切行っていません</strong>。
+      </div>
+    </section>
+
+    <section class="bottom-cta" aria-label="API利用への案内">
+      <div>
+        <h2>この全100種データをそのままあなたの開発へ</h2>
+        <p>
+          APIキー不要・無料で利用できます。トップページでは JavaScript / Python / Dart / curl のサンプルコードとライブJSON試用を用意しています。
+        </p>
+      </div>
+      <div class="species-footer-actions">
+        <a class="btn btn-primary" href="./index.html#quickstart">3行クイックスタートを見る</a>
+        <a
+          class="btn btn-soft"
+          href="https://github.com/Amemiyakana890/nagi-plant-api/issues/new?template=plant-data-request.md"
+          target="_blank"
+          rel="noopener"
+        >
+          新種リクエスト・データ改善を提案
+        </a>
+        <a class="btn btn-soft" href="./index.html">← APIトップへ戻る</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div>凪の庭 植物オープンデータ API（Nagi no Niwa Plant Open API）</div>
+      <div style="margin-top: 6px;">
+        <a href="./index.html">API トップページ</a>
+        ・
+        <a href="https://github.com/Amemiyakana890/nagi-plant-api" target="_blank" rel="noopener">
+          GitHub リポジトリ
+        </a>
+        ・
+        <a href="./v1/schema.json" target="_blank" rel="noopener">JSON Schema</a>
+        ・
+        <a href="./v1/openapi.yaml" target="_blank" rel="noopener">OpenAPI 3.1</a>
+        ・
+        <a
+          href="https://github.com/Amemiyakana890/nagi-plant-api/issues/new?template=plant-data-request.md"
+          target="_blank"
+          rel="noopener"
+        >
+          新種リクエスト・改善提案
+        </a>
+        ・
+        <a href="./CHANGELOG.md" target="_blank" rel="noopener">CHANGELOG</a>
+        ・
+        <a href="./LICENSE" target="_blank" rel="noopener">CC BY 4.0 LICENSE</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const FALLBACK_PUBLIC_BASE = 'https://amemiyakana890.github.io/nagi-plant-api/';
+    const CATEGORY_META = {
+      foliage: { label: '観葉植物', cls: 'cat-foliage' },
+      flowering: { label: '草花・鉢花・花木', cls: 'cat-flowering' },
+      herb: { label: 'ハーブ', cls: 'cat-herb' },
+      vegetable: { label: '家庭菜園・野菜', cls: 'cat-vegetable' },
+      succulent: { label: '多肉植物・サボテン', cls: 'cat-succulent' },
+    };
+    const ENV_META = {
+      indoor: { label: '室内向け', cls: 'env-indoor' },
+      outdoor: { label: '屋外・ベランダ', cls: 'env-outdoor' },
+      indoor_or_outdoor: { label: '室内・屋外両用', cls: 'env-both' },
+    };
+    const DIFF_META = {
+      beginner: { label: '初心者向け', cls: 'diff-beginner' },
+      intermediate: { label: '中級者向け', cls: 'diff-intermediate' },
+      advanced: { label: '上級者向け', cls: 'diff-intermediate' },
+    };
+    const PET_META = {
+      safe: { label: 'ペット安心目安（犬・猫に無毒とされる）', cls: 'pet-box-safe' },
+      caution: { label: 'ペット注意（一部部位・大量摂取に注意）', cls: 'pet-box-caution' },
+      toxic: { label: 'ペット誤食注意（犬・猫に有毒とされる）', cls: 'pet-box-toxic' },
+    };
+    const TRAIT_LABELS = {
+      drought_tolerant: '乾燥に強い',
+      shade_tolerant: '耐陰性あり',
+      cold_tolerant: '寒さに強い',
+      humidity_loving: '湿度が好き',
+      bright_light: '明るい光が好き',
+    };
+
+    const speciesGrid = document.getElementById('species-grid');
+    const speciesTableWrap = document.getElementById('species-table-wrap');
+    const searchInput = document.getElementById('species-search');
+    const sortSelect = document.getElementById('sort-select');
+    const resultCountEl = document.getElementById('result-count');
+    const heroCountBadge = document.getElementById('hero-count-badge');
+
+    let cachedSpeciesList = [];
+    let lastFilteredSpecies = [];
+    let currentCategory = 'all';
+    let currentEnv = 'all';
+    let currentSeason = 'summer';
+    let currentTrait = 'all';
+    let currentSort = 'default';
+    let currentView = 'cards';
+
+    function getSpeciesImageUrl(key) {
+      return `./assets/images/${encodeURIComponent(key)}.jpg`;
+    }
+
+    function resolvePublicUrl(relativePath) {
+      if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+        return new URL(relativePath, window.location.href).href;
+      }
+      return FALLBACK_PUBLIC_BASE + relativePath;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    async function copyText(text, buttonEl) {
+      try {
+        await navigator.clipboard.writeText(text);
+        const original = buttonEl.textContent;
+        buttonEl.textContent = 'コピーしました！';
+        setTimeout(() => {
+          buttonEl.textContent = original;
+        }, 1600);
+      } catch {
+        window.prompt('以下をコピーしてください:', text);
+      }
+    }
+
+    function basisBadge(basis) {
+      if (basis === 'measured_in_house') {
+        return '<span class="basis-pill basis-measured">実測ベース</span>';
+      }
+      return '<span class="basis-pill basis-literature">資料＋運用調整</span>';
+    }
+
+    function sortSpeciesList(list) {
+      const copied = [...list];
+      if (currentSort === 'name_asc') {
+        copied.sort((a, b) => a.name.localeCompare(b.name, 'ja'));
+      } else if (currentSort === 'cold_tolerant') {
+        copied.sort(
+          (a, b) => a.thresholds.temperature.danger_min - b.thresholds.temperature.danger_min,
+        );
+      } else if (currentSort === 'drought_tolerant') {
+        copied.sort(
+          (a, b) =>
+            a.thresholds.soil[currentSeason].healthy - b.thresholds.soil[currentSeason].healthy,
+        );
+      } else if (currentSort === 'water_loving') {
+        copied.sort(
+          (a, b) =>
+            b.thresholds.soil[currentSeason].healthy - a.thresholds.soil[currentSeason].healthy,
+        );
+      }
+      return copied;
+    }
+
+    function csvCell(val) {
+      const str = String(val ?? '');
+      if (/[",\r\n]/.test(str)) {
+        return `"${str.replace(/"/g, '""')}"`;
+      }
+      return str;
+    }
+
+    function downloadFilteredCsv(buttonEl) {
+      if (!lastFilteredSpecies.length) {
+        alert('出力対象の植物がありません。絞り込み条件をリセットしてください。');
+        return;
+      }
+      const headers = [
+        'key',
+        '和名',
+        '英名',
+        'ラテン学名',
+        '科名',
+        'カテゴリ',
+        '推奨環境',
+        '難易度',
+        'ペット安全性',
+        '土壌水分_夏_健康(%)',
+        '土壌水分_夏_要ケア(%)',
+        '土壌水分_春秋_健康(%)',
+        '土壌水分_春秋_要ケア(%)',
+        '土壌水分_冬_健康(%)',
+        '土壌水分_冬_要ケア(%)',
+        '土壌水分根拠',
+        '温度_適正下限(℃)',
+        '温度_適正上限(℃)',
+        '温度_危険下限(℃)',
+        '温度_危険上限(℃)',
+        '湿度_適正下限(%)',
+        '湿度_適正上限(%)',
+        '照度_注意下限(lux)',
+        '照度_適正下限(lux)',
+        '照度_適正上限(lux)',
+        '季節メモ',
+        'ペット安全性メモ',
+      ];
+
+      const rows = lastFilteredSpecies.map((sp) => {
+        const s = sp.thresholds.soil;
+        const t = sp.thresholds.temperature;
+        const h = sp.thresholds.humidity;
+        const l = sp.thresholds.illuminance;
+        return [
+          sp.key,
+          sp.name,
+          sp.name_en,
+          sp.scientific_name,
+          sp.family_name,
+          CATEGORY_META[sp.category]?.label || sp.category,
+          ENV_META[sp.environment]?.label || sp.environment,
+          DIFF_META[sp.difficulty]?.label || sp.difficulty,
+          sp.pet_safety?.status || '',
+          s.summer.healthy,
+          s.summer.needs_care,
+          s.default.healthy,
+          s.default.needs_care,
+          s.winter.healthy,
+          s.winter.needs_care,
+          s.basis,
+          t.healthy_min,
+          t.healthy_max,
+          t.danger_min,
+          t.danger_max,
+          h.healthy_min,
+          h.healthy_max,
+          l.caution_min,
+          l.healthy_min,
+          l.healthy_max,
+          sp.season_highlights?.peak_label || '',
+          sp.pet_safety?.note || '',
+        ]
+          .map(csvCell)
+          .join(',');
+      });
+
+      const csvContent = `\uFEFF${headers.map(csvCell).join(',')}\r\n${rows.join('\r\n')}\r\n`;
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `nagi-no-niwa-plant-api-${lastFilteredSpecies.length}species.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+
+      const original = buttonEl.textContent;
+      buttonEl.textContent = `CSV保存済 (${lastFilteredSpecies.length}件)`;
+      setTimeout(() => {
+        buttonEl.textContent = original;
+      }, 1800);
+    }
+
+    function resetAllFilters() {
+      currentCategory = 'all';
+      currentEnv = 'all';
+      currentTrait = 'all';
+      currentSort = 'default';
+      searchInput.value = '';
+      sortSelect.value = 'default';
+
+      document.querySelectorAll('[data-category]').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.category === 'all');
+      });
+      document.querySelectorAll('[data-env]').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.env === 'all');
+      });
+      document.querySelectorAll('[data-trait]').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.trait === 'all');
+      });
+      renderSpeciesCards();
+    }
+
+    function renderSpeciesTable(items, seasonLabel) {
+      const petShort = {
+        safe: { label: '安心目安', cls: 'pet-pill-safe' },
+        caution: { label: '一部注意', cls: 'pet-pill-caution' },
+        toxic: { label: '誤食注意', cls: 'pet-pill-toxic' },
+      };
+
+      const rowsHtml = items
+        .map((sp) => {
+          const soil = sp.thresholds.soil[currentSeason];
+          const temp = sp.thresholds.temperature;
+          const hum = sp.thresholds.humidity;
+          const lux = sp.thresholds.illuminance;
+          const catInfo = CATEGORY_META[sp.category] || { label: sp.category, cls: 'cat-foliage' };
+          const envInfo = ENV_META[sp.environment] || { label: '室内向け', cls: 'env-indoor' };
+          const diffInfo = DIFF_META[sp.difficulty] || { label: '初心者向け', cls: 'diff-beginner' };
+          const pet = petShort[sp.pet_safety?.status] || petShort.caution;
+          const endpointPath = `v1/species/${sp.key}.json`;
+
+          return `
+            <tr>
+              <td>
+                <div class="table-plant-cell">
+                  <img class="table-thumb" src="${getSpeciesImageUrl(sp.key)}" alt="${escapeHtml(sp.name)}" loading="lazy" />
+                  <div>
+                    <div class="table-plant-name">${escapeHtml(sp.name)}</div>
+                    <div class="table-plant-latin">${escapeHtml(sp.scientific_name)}</div>
+                  </div>
+                </div>
+              </td>
+              <td>
+                <span class="inline-pill ${catInfo.cls}">${escapeHtml(catInfo.label)}</span>
+                <div style="margin-top:4px;font-size:11.5px;color:var(--text-muted);">${escapeHtml(envInfo.label)}</div>
+              </td>
+              <td><span class="inline-pill ${diffInfo.cls}">${escapeHtml(diffInfo.label)}</span></td>
+              <td><span class="inline-pill ${pet.cls}">${escapeHtml(pet.label)}</span></td>
+              <td>
+                <strong>${soil.healthy}%以上</strong>
+                <div style="font-size:11px;color:var(--text-muted);">要ケア &lt;${soil.needs_care}%</div>
+              </td>
+              <td>
+                <strong>${temp.healthy_min}〜${temp.healthy_max}℃</strong>
+                <div style="font-size:11px;color:var(--text-muted);">危険 &lt;${temp.danger_min} / ≥${temp.danger_max}℃</div>
+              </td>
+              <td>${hum.healthy_min}〜${hum.healthy_max}%</td>
+              <td>${lux.healthy_min.toLocaleString()}〜${lux.healthy_max.toLocaleString()} lux</td>
+              <td>
+                <a class="btn btn-soft" href="./${encodeURI(endpointPath)}" target="_blank" rel="noopener">JSON</a>
+              </td>
+            </tr>
+          `;
+        })
+        .join('');
+
+      speciesTableWrap.innerHTML = `
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>植物名 / 学名</th>
+              <th>カテゴリ / 環境</th>
+              <th>難易度</th>
+              <th>ペット</th>
+              <th>土壌水分（${escapeHtml(seasonLabel)}）</th>
+              <th>温度</th>
+              <th>湿度</th>
+              <th>照度</th>
+              <th>API</th>
+            </tr>
+          </thead>
+          <tbody>${rowsHtml}</tbody>
+        </table>
+      `;
+    }
+
+    function renderSpeciesCards() {
+      if (!cachedSpeciesList.length) return;
+      const seasonNames = { summer: '夏', default: '春秋', winter: '冬' };
+      const seasonLabel = seasonNames[currentSeason] || '夏';
+      const query = (searchInput.value || '').trim().toLowerCase();
+
+      const filtered = sortSpeciesList(
+        cachedSpeciesList.filter((sp) => {
+          if (currentCategory !== 'all' && sp.category !== currentCategory) {
+            return false;
+          }
+          if (currentEnv !== 'all') {
+            const matchesEnv =
+              sp.environment === currentEnv || sp.environment === 'indoor_or_outdoor';
+            if (!matchesEnv) return false;
+          }
+          if (currentTrait === 'measured') {
+            if (sp.thresholds.soil.basis !== 'measured_in_house') return false;
+          } else if (currentTrait === 'beginner') {
+            if (sp.difficulty !== 'beginner') return false;
+          } else if (currentTrait === 'pet_safe') {
+            if (!sp.pet_safety || sp.pet_safety.status !== 'safe') return false;
+          } else if (currentTrait !== 'all') {
+            if (!Array.isArray(sp.traits) || !sp.traits.includes(currentTrait)) return false;
+          }
+
+          if (!query) return true;
+          const haystack = [
+            sp.key,
+            sp.name,
+            sp.name_en,
+            sp.scientific_name,
+            sp.genus,
+            sp.family,
+            sp.family_name,
+            sp.taxonomy_ja,
+            sp.description,
+            ...(sp.aliases || []),
+          ]
+            .join(' ')
+            .toLowerCase();
+          return haystack.includes(query);
+        }),
+      );
+
+      lastFilteredSpecies = filtered;
+      resultCountEl.textContent = `${filtered.length} / ${cachedSpeciesList.length} 種を表示中`;
+
+      if (!filtered.length) {
+        speciesGrid.classList.remove('hidden');
+        speciesTableWrap.classList.add('hidden');
+        speciesGrid.innerHTML =
+          '<div class="card" style="padding: 24px; grid-column: 1 / -1; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">' +
+          '<span>条件に一致する植物が見つかりませんでした。条件をリセットしてお試しください。</span>' +
+          '<button class="btn btn-primary" type="button" id="empty-reset-btn">すべての条件をリセット</button>' +
+          '</div>';
+        document.getElementById('empty-reset-btn').addEventListener('click', resetAllFilters);
+        return;
+      }
+
+      if (currentView === 'table') {
+        speciesGrid.classList.add('hidden');
+        speciesTableWrap.classList.remove('hidden');
+        renderSpeciesTable(filtered, seasonLabel);
+        return;
+      }
+
+      speciesGrid.classList.remove('hidden');
+      speciesTableWrap.classList.add('hidden');
+
+      speciesGrid.innerHTML = filtered
+        .map((sp) => {
+          const soil = sp.thresholds.soil[currentSeason];
+          const soilMeta = sp.thresholds.soil;
+          const temp = sp.thresholds.temperature;
+          const hum = sp.thresholds.humidity;
+          const lux = sp.thresholds.illuminance;
+          const catInfo = CATEGORY_META[sp.category] || { label: sp.category || '植物', cls: 'cat-foliage' };
+          const envInfo = ENV_META[sp.environment] || { label: '室内向け', cls: 'env-indoor' };
+          const diffInfo = DIFF_META[sp.difficulty] || { label: '初心者向け', cls: 'diff-beginner' };
+          const petInfo = sp.pet_safety
+            ? PET_META[sp.pet_safety.status] || PET_META.caution
+            : null;
+          const seasonHtml = sp.season_highlights
+            ? `
+              <div class="season-box">
+                <div class="season-peak">季節メモ：${escapeHtml(sp.season_highlights.peak_label)}</div>
+                <div class="season-note">${escapeHtml(sp.season_highlights.note)}</div>
+              </div>
+            `
+            : '';
+          const petHtml = sp.pet_safety && petInfo
+            ? `
+              <div class="pet-box ${petInfo.cls}">
+                <div class="pet-title">${escapeHtml(petInfo.label)}</div>
+                <div class="pet-note">${escapeHtml(sp.pet_safety.note)}</div>
+              </div>
+            `
+            : '';
+          const aliasesText =
+            sp.aliases && sp.aliases.length
+              ? `（別表記: ${sp.aliases.map(escapeHtml).join(' / ')}）`
+              : '';
+          const tipsHtml = sp.care_tips
+            .map((tip) => `<li>${escapeHtml(tip)}</li>`)
+            .join('');
+          const traitsHtml = (sp.traits || [])
+            .map((t) => `<span class="trait-chip">${escapeHtml(TRAIT_LABELS[t] || t)}</span>`)
+            .join('');
+          const endpointPath = `v1/species/${sp.key}.json`;
+
+          return `
+            <article class="card species-card" id="species-${escapeHtml(sp.key)}">
+              <div class="species-photo-wrap">
+                <img
+                  class="species-photo"
+                  src="${getSpeciesImageUrl(sp.key)}"
+                  alt="${escapeHtml(sp.name)}の写真"
+                  loading="lazy"
+                />
+                <div class="species-photo-top-badges">
+                  <div class="photo-badge-left">
+                    <span class="cat-badge ${catInfo.cls}">${escapeHtml(catInfo.label)}</span>
+                    <span class="env-badge ${envInfo.cls}">${escapeHtml(envInfo.label)}</span>
+                  </div>
+                  <span class="diff-badge ${diffInfo.cls}">${escapeHtml(diffInfo.label)}</span>
+                </div>
+                <div class="species-photo-tags">${traitsHtml}</div>
+              </div>
+              <div class="species-body">
+                <div class="species-header">
+                  <h2 class="species-name">
+                    ${escapeHtml(sp.name)}<span class="species-en">${escapeHtml(sp.name_en)}</span>
+                  </h2>
+                  <span class="species-key">${escapeHtml(sp.key)}</span>
+                </div>
+                <p class="species-sub">
+                  <span class="species-latin">${escapeHtml(sp.scientific_name)}</span>
+                  （${escapeHtml(sp.family_name)} / ${escapeHtml(sp.family)}）${aliasesText}<br />
+                  ${escapeHtml(sp.description)}
+                </p>
+                <div class="metric-grid">
+                  <div class="metric-box">
+                    <div class="metric-title">土壌水分（${seasonLabel}）${basisBadge(soilMeta.basis)}</div>
+                    <div class="metric-val">${soil.healthy}% 以上</div>
+                    <div class="metric-sub">${soil.needs_care}%未満で要ケア（注意6h継続・水やり緩和2h）</div>
+                  </div>
+                  <div class="metric-box">
+                    <div class="metric-title">温度${basisBadge(temp.basis)}</div>
+                    <div class="metric-val">${temp.healthy_min}〜${temp.healthy_max}℃</div>
+                    <div class="metric-sub">${temp.danger_min}℃未満/${temp.danger_max}℃以上で即時要ケア</div>
+                  </div>
+                  <div class="metric-box">
+                    <div class="metric-title">湿度${basisBadge(hum.basis)}</div>
+                    <div class="metric-val">${hum.healthy_min}〜${hum.healthy_max}%</div>
+                    <div class="metric-sub">24h平均: ${hum.needs_care_min}%未満/${hum.needs_care_max}%超で15時通知</div>
+                  </div>
+                  <div class="metric-box">
+                    <div class="metric-title">照度${basisBadge(lux.basis)}</div>
+                    <div class="metric-val">${lux.healthy_min.toLocaleString()}〜${lux.healthy_max.toLocaleString()} lux</div>
+                    <div class="metric-sub">昼間(6〜18時)平均: ${lux.caution_min.toLocaleString()}未満/${lux.healthy_max.toLocaleString()}超</div>
+                  </div>
+                </div>
+                <div class="meta-info-stack">
+                  ${seasonHtml}
+                  ${petHtml}
+                </div>
+                <ul class="tips-list">${tipsHtml}</ul>
+                <div class="species-footer">
+                  <span class="species-endpoint">GET ${escapeHtml(endpointPath)}</span>
+                  <div class="species-footer-actions">
+                    <button
+                      class="btn btn-soft copy-endpoint-btn"
+                      type="button"
+                      data-endpoint="${escapeHtml(endpointPath)}"
+                    >
+                      curlをコピー
+                    </button>
+                    <a
+                      class="btn btn-soft"
+                      href="./${encodeURI(endpointPath)}"
+                      target="_blank"
+                      rel="noopener"
+                    >
+                      JSONを開く
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+
+      speciesGrid.querySelectorAll('.copy-endpoint-btn').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          const path = e.currentTarget.dataset.endpoint;
+          copyText(`curl -s ${resolvePublicUrl(path)}`, e.currentTarget);
+        });
+      });
+    }
+
+    async function initCatalogPage() {
+      const month = new Date().getMonth() + 1;
+      if ([6, 7, 8, 9].includes(month)) currentSeason = 'summer';
+      else if ([12, 1, 2].includes(month)) currentSeason = 'winter';
+      else currentSeason = 'default';
+
+      document.querySelectorAll('[data-season]').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.season === currentSeason);
+      });
+
+      const params = new URLSearchParams(window.location.search);
+      const initialQuery = params.get('q');
+      const initialCategory = params.get('category');
+      if (initialQuery) {
+        searchInput.value = initialQuery;
+      }
+      if (
+        initialCategory &&
+        ['all', 'foliage', 'flowering', 'herb', 'vegetable', 'succulent'].includes(initialCategory)
+      ) {
+        currentCategory = initialCategory;
+        document.querySelectorAll('[data-category]').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.category === currentCategory);
+        });
+      }
+
+      try {
+        const res = await fetch('./v1/species.json');
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        cachedSpeciesList = data.species || [];
+        const foliageCount = cachedSpeciesList.filter((s) => s.category === 'foliage').length;
+        const floweringCount = cachedSpeciesList.filter((s) => s.category === 'flowering').length;
+        const herbCount = cachedSpeciesList.filter((s) => s.category === 'herb').length;
+        const vegCount = cachedSpeciesList.filter((s) => s.category === 'vegetable').length;
+        const succulentCount = cachedSpeciesList.filter((s) => s.category === 'succulent').length;
+        const badgeParts = [
+          `観葉${foliageCount}`,
+          `草花/花木${floweringCount}`,
+          `ハーブ${herbCount}`,
+          `家庭菜園${vegCount}`,
+        ];
+        if (succulentCount > 0) {
+          badgeParts.push(`多肉/サボテン${succulentCount}`);
+        }
+        heroCountBadge.textContent = `全${cachedSpeciesList.length}種収録（${badgeParts.join('・')}）`;
+        document.getElementById('cat-btn-all').textContent = `すべて (${cachedSpeciesList.length})`;
+        document.getElementById('cat-btn-foliage').textContent = `観葉植物 (${foliageCount})`;
+        document.getElementById('cat-btn-flowering').textContent = `草花・鉢花・花木 (${floweringCount})`;
+        document.getElementById('cat-btn-herb').textContent = `ハーブ (${herbCount})`;
+        document.getElementById('cat-btn-vegetable').textContent = `家庭菜園・野菜 (${vegCount})`;
+        const succulentBtn = document.getElementById('cat-btn-succulent');
+        if (succulentBtn) {
+          succulentBtn.textContent = `多肉植物・サボテン (${succulentCount})`;
+          succulentBtn.style.display = succulentCount > 0 ? '' : 'none';
+        }
+        renderSpeciesCards();
+      } catch {
+        resultCountEl.textContent = '読み込みエラー';
+        speciesGrid.innerHTML =
+          '<div class="card" style="padding: 24px;">収録植物一覧は GitHub Pages またはローカルHTTPサーバー上で表示されます。</div>';
+      }
+    }
+
+    document.querySelectorAll('[data-category]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-category]').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentCategory = btn.dataset.category;
+        renderSpeciesCards();
+      });
+    });
+
+    document.querySelectorAll('[data-env]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-env]').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentEnv = btn.dataset.env;
+        renderSpeciesCards();
+      });
+    });
+
+    document.querySelectorAll('[data-season]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-season]').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentSeason = btn.dataset.season;
+        renderSpeciesCards();
+      });
+    });
+
+    document.querySelectorAll('[data-trait]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-trait]').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentTrait = btn.dataset.trait;
+        renderSpeciesCards();
+      });
+    });
+
+    document.querySelectorAll('[data-view]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-view]').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentView = btn.dataset.view;
+        renderSpeciesCards();
+      });
+    });
+
+    sortSelect.addEventListener('change', () => {
+      currentSort = sortSelect.value;
+      renderSpeciesCards();
+    });
+
+    document.getElementById('download-csv-btn').addEventListener('click', (e) => {
+      downloadFilteredCsv(e.currentTarget);
+    });
+
+    document.getElementById('reset-filters-btn').addEventListener('click', resetAllFilters);
+
+    searchInput.addEventListener('input', renderSpeciesCards);
+
+    initCatalogPage();
+  </script>
+</body>
+</html>

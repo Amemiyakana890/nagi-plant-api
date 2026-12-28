@@ -1,0 +1,178 @@
+{
+  "$schema": "../schema.json",
+  "api_version": "v1",
+  "name": "Nagi no Niwa Plant Open API",
+  "name_ja": "凪の庭 植物オープンデータ API",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "Data by Nagi no Niwa Plant Open API (CC BY 4.0)",
+  "updated_at": "2026-12-10",
+  "region": {
+    "country": "JP",
+    "area": "Honshu (indoor / balcony)",
+    "timezone": "Asia/Tokyo",
+    "note": "季節の月区分および育成基準は、営農・露地農家向けではなく、日本の本州における室内およびマンションのベランダ（鉢・プランター）での観葉植物・草花・ハーブ・家庭菜園管理を前提としています。各植物の推奨環境は species[].environment を参照してください。"
+  },
+  "seasons": {
+    "summer": [
+      6,
+      7,
+      8,
+      9
+    ],
+    "winter": [
+      12,
+      1,
+      2
+    ],
+    "default": [
+      3,
+      4,
+      5,
+      10,
+      11
+    ]
+  },
+  "basis_definitions": {
+    "measured_in_house": "実測ベース（M5Stack Unit Earth U019＋砂ポケット運用での実測値を基準に設定）",
+    "literature_and_tuning": "園芸資料＋運用調整（一般的な公開園芸情報と室内運用上の通知頻度調整に基づく暫定値）"
+  },
+  "sensor_calibration": {
+    "soil_moisture": {
+      "reference_sensor": "M5Stack Unit Earth (U019, resistive) with sand-pocket placement",
+      "adc_resolution_bits": 12,
+      "formula": "percent = clamp((raw - raw_dry) / (raw_wet - raw_dry) * 100, 0, 100)",
+      "reference_points": {
+        "raw_dry": 3745,
+        "raw_wet": 2020,
+        "note": "上記はESP32(GPIO32接続)＋砂ポケット構成時の参考値です。土壌水分%はセンサー機種・配線・用土に強く依存するため、他のセンサーや培養土で利用する場合は必ず乾燥時(0%)と湿潤時(100%)の2点校正を行ってください。"
+      }
+    }
+  },
+  "species": {
+    "key": "everfresh",
+    "category": "foliage",
+    "environment": "indoor",
+    "difficulty": "intermediate",
+    "traits": [
+      "bright_light",
+      "humidity_loving"
+    ],
+    "name": "エバーフレッシュ",
+    "name_en": "Everfresh",
+    "aliases": [
+      "アカサヤネムノキ",
+      "ネムノキ",
+      "コジョバ",
+      "Pithecellobium confertum"
+    ],
+    "scientific_name": "Cojoba arborea",
+    "genus": "Cojoba",
+    "family": "Fabaceae",
+    "taxonomy_ja": "マメ科コジョバ属（旧ピテケロビウム属）",
+    "family_name": "マメ科",
+    "description": "涼しげな細かい葉が夜になると閉じる就眠運動で大人気の観葉植物。水切れに非常に敏感で土壌水分管理との相性が抜群",
+    "care_tips": [
+      "レースカーテン越しの明るい室内で育てます。光が不足すると枝が間延びし、葉がパラパラ落ちやすくなります。",
+      "水切れに非常に敏感で、日中に葉が閉じてきたら水不足のサインです。春〜秋は土の表面が乾いたらたっぷり水やりしましょう。",
+      "エアコンの乾燥風を嫌うため直接風が当たらない場所に置き、こまめに霧吹きで葉水すると繊細な葉を美しく保てます。",
+      "寒さにはやや弱いため、冬は10℃以上の暖かい部屋に置き、水やりはやや控えめに管理します。"
+    ],
+    "thresholds": {
+      "temperature": {
+        "healthy_min": 18,
+        "healthy_max": 30,
+        "danger_min": 8,
+        "danger_max": 36,
+        "unit": "celsius",
+        "basis": "literature_and_tuning",
+        "evaluation": {
+          "mode": "realtime",
+          "caution_delay_minutes": 30,
+          "needs_care_delay_minutes": 120,
+          "danger_immediate": true,
+          "reminder_after_hours": 6
+        }
+      },
+      "humidity": {
+        "healthy_min": 45,
+        "healthy_max": 75,
+        "needs_care_min": 25,
+        "needs_care_max": 85,
+        "unit": "percent",
+        "basis": "literature_and_tuning",
+        "evaluation": {
+          "mode": "daily",
+          "evaluate_at_jst": "15:00",
+          "window": "24h",
+          "aggregate": "mean",
+          "notify_on": [
+            "needs_care"
+          ]
+        }
+      },
+      "illuminance": {
+        "healthy_min": 1500,
+        "healthy_max": 20000,
+        "caution_min": 700,
+        "unit": "lux",
+        "basis": "literature_and_tuning",
+        "evaluation": {
+          "mode": "daily",
+          "evaluate_at_jst": "15:00",
+          "window": "24h",
+          "daytime_hours_jst": [
+            6,
+            18
+          ],
+          "aggregate": "mean",
+          "notify_on": [
+            "needs_care"
+          ]
+        }
+      },
+      "soil": {
+        "summer": {
+          "healthy": 48,
+          "needs_care": 24
+        },
+        "winter": {
+          "healthy": 28,
+          "needs_care": 14
+        },
+        "default": {
+          "healthy": 42,
+          "needs_care": 20
+        },
+        "unit": "percent",
+        "basis": "literature_and_tuning",
+        "evaluation": {
+          "mode": "realtime",
+          "seasonal": true,
+          "caution_delay_hours": 6,
+          "watering_relief_hours": 2,
+          "reminder_after_hours": 6
+        }
+      }
+    },
+    "season_highlights": {
+      "active_months": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "peak_label": "生長期：4〜10月 ／ 開花期：5〜9月 ／ 休眠期：12〜2月",
+      "note": "暖かい時期に薄茶色の繊細な新芽が次々伸び、環境が合うと春〜夏に淡黄色の丸い綿毛状の花を咲かせます。"
+    },
+    "pet_safety": {
+      "status": "caution",
+      "dogs": "caution",
+      "cats": "caution",
+      "note": "ASPCA公式リストに明確な掲載がないマメ科植物のため安全側に倒して注意区分としています。特に結実時の赤いさや・種子の誤食には注意してください。"
+    }
+  }
+}

@@ -1,0 +1,177 @@
+{
+  "$schema": "../schema.json",
+  "api_version": "v1",
+  "name": "Nagi no Niwa Plant Open API",
+  "name_ja": "凪の庭 植物オープンデータ API",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "Data by Nagi no Niwa Plant Open API (CC BY 4.0)",
+  "updated_at": "2026-12-10",
+  "region": {
+    "country": "JP",
+    "area": "Honshu (indoor / balcony)",
+    "timezone": "Asia/Tokyo",
+    "note": "季節の月区分および育成基準は、営農・露地農家向けではなく、日本の本州における室内およびマンションのベランダ（鉢・プランター）での観葉植物・草花・ハーブ・家庭菜園管理を前提としています。各植物の推奨環境は species[].environment を参照してください。"
+  },
+  "seasons": {
+    "summer": [
+      6,
+      7,
+      8,
+      9
+    ],
+    "winter": [
+      12,
+      1,
+      2
+    ],
+    "default": [
+      3,
+      4,
+      5,
+      10,
+      11
+    ]
+  },
+  "basis_definitions": {
+    "measured_in_house": "実測ベース（M5Stack Unit Earth U019＋砂ポケット運用での実測値を基準に設定）",
+    "literature_and_tuning": "園芸資料＋運用調整（一般的な公開園芸情報と室内運用上の通知頻度調整に基づく暫定値）"
+  },
+  "sensor_calibration": {
+    "soil_moisture": {
+      "reference_sensor": "M5Stack Unit Earth (U019, resistive) with sand-pocket placement",
+      "adc_resolution_bits": 12,
+      "formula": "percent = clamp((raw - raw_dry) / (raw_wet - raw_dry) * 100, 0, 100)",
+      "reference_points": {
+        "raw_dry": 3745,
+        "raw_wet": 2020,
+        "note": "上記はESP32(GPIO32接続)＋砂ポケット構成時の参考値です。土壌水分%はセンサー機種・配線・用土に強く依存するため、他のセンサーや培養土で利用する場合は必ず乾燥時(0%)と湿潤時(100%)の2点校正を行ってください。"
+      }
+    }
+  },
+  "species": {
+    "key": "alocasia",
+    "category": "foliage",
+    "environment": "indoor",
+    "difficulty": "beginner",
+    "traits": [
+      "humidity_loving",
+      "shade_tolerant"
+    ],
+    "name": "クワズイモ（アロカシア）",
+    "name_en": "Upright Elephant Ear",
+    "aliases": [
+      "クワズイモ",
+      "アロカシア",
+      "アロカシア・オドラ",
+      "出世芋"
+    ],
+    "scientific_name": "Alocasia odora",
+    "genus": "Alocasia",
+    "family": "Araceae",
+    "taxonomy_ja": "サトイモ科クワズイモ属",
+    "family_name": "サトイモ科",
+    "description": "大きくみずみずしいハート形の葉と力強い茎（芋）が人気の定番観葉植物。強い毒性を持つためペット・誤食対策が重要",
+    "care_tips": [
+      "レースカーテン越しの明るい室内で育てます。強い直射日光は葉焼けの原因になるため柔らかい光を心がけましょう。",
+      "春〜秋の生長期は水をよく吸うため土の表面が乾いたらたっぷり水やりし、こまめに葉水をしてハダニを防ぎます。",
+      "冬は根茎（芋）が寒さと過湿で非常に腐りやすいため、10℃以上の暖かい室内で水やりをぐっと控えて乾かし気味に越冬させます。",
+      "樹液や葉先から垂れる水滴（溢液）にもシュウ酸カルシウムが含まれるため、剪定時は手袋を使い、小さなお子様やペットの届かない場所へ置きましょう。"
+    ],
+    "thresholds": {
+      "temperature": {
+        "healthy_min": 18,
+        "healthy_max": 30,
+        "danger_min": 8,
+        "danger_max": 36,
+        "unit": "celsius",
+        "basis": "literature_and_tuning",
+        "evaluation": {
+          "mode": "realtime",
+          "caution_delay_minutes": 30,
+          "needs_care_delay_minutes": 120,
+          "danger_immediate": true,
+          "reminder_after_hours": 6
+        }
+      },
+      "humidity": {
+        "healthy_min": 50,
+        "healthy_max": 75,
+        "needs_care_min": 25,
+        "needs_care_max": 85,
+        "unit": "percent",
+        "basis": "literature_and_tuning",
+        "evaluation": {
+          "mode": "daily",
+          "evaluate_at_jst": "15:00",
+          "window": "24h",
+          "aggregate": "mean",
+          "notify_on": [
+            "needs_care"
+          ]
+        }
+      },
+      "illuminance": {
+        "healthy_min": 1200,
+        "healthy_max": 18000,
+        "caution_min": 500,
+        "unit": "lux",
+        "basis": "literature_and_tuning",
+        "evaluation": {
+          "mode": "daily",
+          "evaluate_at_jst": "15:00",
+          "window": "24h",
+          "daytime_hours_jst": [
+            6,
+            18
+          ],
+          "aggregate": "mean",
+          "notify_on": [
+            "needs_care"
+          ]
+        }
+      },
+      "soil": {
+        "summer": {
+          "healthy": 44,
+          "needs_care": 22
+        },
+        "winter": {
+          "healthy": 20,
+          "needs_care": 10
+        },
+        "default": {
+          "healthy": 36,
+          "needs_care": 18
+        },
+        "unit": "percent",
+        "basis": "literature_and_tuning",
+        "evaluation": {
+          "mode": "realtime",
+          "seasonal": true,
+          "caution_delay_hours": 6,
+          "watering_relief_hours": 2,
+          "reminder_after_hours": 6
+        }
+      }
+    },
+    "season_highlights": {
+      "active_months": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "peak_label": "生長期：5〜10月 ／ 休眠期：12〜2月",
+      "note": "気温が上がる夏に太い茎から次々と大きな新葉が開き、室内に瑞々しいトロピカルな雰囲気をもたらします。"
+    },
+    "pet_safety": {
+      "status": "toxic",
+      "dogs": "toxic",
+      "cats": "toxic",
+      "note": "強い不溶性シュウ酸カルシウム結晶を含み、ASPCAでは犬・猫（および人）に対して有毒（激しい口内痛・よだれ・嘔吐・嚥下困難・皮膚炎の原因）とされています。"
+    }
+  }
+}

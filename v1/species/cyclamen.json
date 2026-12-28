@@ -1,0 +1,176 @@
+{
+  "$schema": "../schema.json",
+  "api_version": "v1",
+  "name": "Nagi no Niwa Plant Open API",
+  "name_ja": "凪の庭 植物オープンデータ API",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "Data by Nagi no Niwa Plant Open API (CC BY 4.0)",
+  "updated_at": "2026-12-10",
+  "region": {
+    "country": "JP",
+    "area": "Honshu (indoor / balcony)",
+    "timezone": "Asia/Tokyo",
+    "note": "季節の月区分および育成基準は、営農・露地農家向けではなく、日本の本州における室内およびマンションのベランダ（鉢・プランター）での観葉植物・草花・ハーブ・家庭菜園管理を前提としています。各植物の推奨環境は species[].environment を参照してください。"
+  },
+  "seasons": {
+    "summer": [
+      6,
+      7,
+      8,
+      9
+    ],
+    "winter": [
+      12,
+      1,
+      2
+    ],
+    "default": [
+      3,
+      4,
+      5,
+      10,
+      11
+    ]
+  },
+  "basis_definitions": {
+    "measured_in_house": "実測ベース（M5Stack Unit Earth U019＋砂ポケット運用での実測値を基準に設定）",
+    "literature_and_tuning": "園芸資料＋運用調整（一般的な公開園芸情報と室内運用上の通知頻度調整に基づく暫定値）"
+  },
+  "sensor_calibration": {
+    "soil_moisture": {
+      "reference_sensor": "M5Stack Unit Earth (U019, resistive) with sand-pocket placement",
+      "adc_resolution_bits": 12,
+      "formula": "percent = clamp((raw - raw_dry) / (raw_wet - raw_dry) * 100, 0, 100)",
+      "reference_points": {
+        "raw_dry": 3745,
+        "raw_wet": 2020,
+        "note": "上記はESP32(GPIO32接続)＋砂ポケット構成時の参考値です。土壌水分%はセンサー機種・配線・用土に強く依存するため、他のセンサーや培養土で利用する場合は必ず乾燥時(0%)と湿潤時(100%)の2点校正を行ってください。"
+      }
+    }
+  },
+  "species": {
+    "key": "cyclamen",
+    "category": "flowering",
+    "environment": "indoor",
+    "difficulty": "intermediate",
+    "traits": [
+      "cold_tolerant",
+      "bright_light"
+    ],
+    "name": "シクラメン",
+    "name_en": "Florist's Cyclamen",
+    "aliases": [
+      "カガリビバナ",
+      "ブタノマンジュウ",
+      "シクラメン・ペルシカム"
+    ],
+    "scientific_name": "Cyclamen persicum",
+    "genus": "Cyclamen",
+    "family": "Primulaceae",
+    "taxonomy_ja": "サクラソウ科シクラメン属",
+    "family_name": "サクラソウ科",
+    "description": "冬から春に咲き続ける定番の室内鉢花。暖房の効きすぎが苦手で、10〜18℃の涼しく明るい窓辺を好む",
+    "care_tips": [
+      "レースカーテン越しの明るい窓辺に置き、暖房の風が直接当たらない涼しい室温（10〜18℃目安）で管理しましょう。",
+      "冬の開花期は水切れに注意し、球根や葉に水がかからないよう鉢の縁から静かに水やり（または底面給水）します。",
+      "咲き終わった花や黄色い葉は、付け根からねじり取るように抜くとカビや病気を防げます。",
+      "夏は高温で休眠気味になるため、風通しの良い涼しい日陰で水やりを控えめに管理します。"
+    ],
+    "thresholds": {
+      "temperature": {
+        "healthy_min": 8,
+        "healthy_max": 18,
+        "danger_min": 3,
+        "danger_max": 25,
+        "unit": "celsius",
+        "basis": "literature_and_tuning",
+        "evaluation": {
+          "mode": "realtime",
+          "caution_delay_minutes": 30,
+          "needs_care_delay_minutes": 120,
+          "danger_immediate": true,
+          "reminder_after_hours": 6
+        }
+      },
+      "humidity": {
+        "healthy_min": 40,
+        "healthy_max": 65,
+        "needs_care_min": 25,
+        "needs_care_max": 75,
+        "unit": "percent",
+        "basis": "literature_and_tuning",
+        "evaluation": {
+          "mode": "daily",
+          "evaluate_at_jst": "15:00",
+          "window": "24h",
+          "aggregate": "mean",
+          "notify_on": [
+            "needs_care"
+          ]
+        }
+      },
+      "illuminance": {
+        "healthy_min": 2000,
+        "healthy_max": 18000,
+        "caution_min": 1000,
+        "unit": "lux",
+        "basis": "literature_and_tuning",
+        "evaluation": {
+          "mode": "daily",
+          "evaluate_at_jst": "15:00",
+          "window": "24h",
+          "daytime_hours_jst": [
+            6,
+            18
+          ],
+          "aggregate": "mean",
+          "notify_on": [
+            "needs_care"
+          ]
+        }
+      },
+      "soil": {
+        "summer": {
+          "healthy": 25,
+          "needs_care": 12
+        },
+        "winter": {
+          "healthy": 42,
+          "needs_care": 22
+        },
+        "default": {
+          "healthy": 40,
+          "needs_care": 20
+        },
+        "unit": "percent",
+        "basis": "literature_and_tuning",
+        "evaluation": {
+          "mode": "realtime",
+          "seasonal": true,
+          "caution_delay_hours": 6,
+          "watering_relief_hours": 2,
+          "reminder_after_hours": 6
+        }
+      }
+    },
+    "season_highlights": {
+      "active_months": [
+        11,
+        12,
+        1,
+        2,
+        3,
+        4
+      ],
+      "peak_label": "開花期：11〜4月 ／ 夏越し休眠：6〜9月",
+      "note": "涼しい室内なら秋遅くから春まで半年近く咲き続けます。夏は高温で弱るため、風通しの良い日陰で休眠管理または涼温維持を行います。"
+    },
+    "pet_safety": {
+      "status": "toxic",
+      "dogs": "toxic",
+      "cats": "toxic",
+      "note": "テルペノイドサポニンを含み、特に球根（塊茎）に強い毒性があります。犬・猫が誤食すると激しい嘔吐・下痢や重篤な症状を招く恐れがあります。"
+    }
+  }
+}

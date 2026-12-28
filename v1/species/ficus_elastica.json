@@ -1,0 +1,178 @@
+{
+  "$schema": "../schema.json",
+  "api_version": "v1",
+  "name": "Nagi no Niwa Plant Open API",
+  "name_ja": "凪の庭 植物オープンデータ API",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "Data by Nagi no Niwa Plant Open API (CC BY 4.0)",
+  "updated_at": "2026-12-10",
+  "region": {
+    "country": "JP",
+    "area": "Honshu (indoor / balcony)",
+    "timezone": "Asia/Tokyo",
+    "note": "季節の月区分および育成基準は、営農・露地農家向けではなく、日本の本州における室内およびマンションのベランダ（鉢・プランター）での観葉植物・草花・ハーブ・家庭菜園管理を前提としています。各植物の推奨環境は species[].environment を参照してください。"
+  },
+  "seasons": {
+    "summer": [
+      6,
+      7,
+      8,
+      9
+    ],
+    "winter": [
+      12,
+      1,
+      2
+    ],
+    "default": [
+      3,
+      4,
+      5,
+      10,
+      11
+    ]
+  },
+  "basis_definitions": {
+    "measured_in_house": "実測ベース（M5Stack Unit Earth U019＋砂ポケット運用での実測値を基準に設定）",
+    "literature_and_tuning": "園芸資料＋運用調整（一般的な公開園芸情報と室内運用上の通知頻度調整に基づく暫定値）"
+  },
+  "sensor_calibration": {
+    "soil_moisture": {
+      "reference_sensor": "M5Stack Unit Earth (U019, resistive) with sand-pocket placement",
+      "adc_resolution_bits": 12,
+      "formula": "percent = clamp((raw - raw_dry) / (raw_wet - raw_dry) * 100, 0, 100)",
+      "reference_points": {
+        "raw_dry": 3745,
+        "raw_wet": 2020,
+        "note": "上記はESP32(GPIO32接続)＋砂ポケット構成時の参考値です。土壌水分%はセンサー機種・配線・用土に強く依存するため、他のセンサーや培養土で利用する場合は必ず乾燥時(0%)と湿潤時(100%)の2点校正を行ってください。"
+      }
+    }
+  },
+  "species": {
+    "key": "ficus_elastica",
+    "category": "foliage",
+    "environment": "indoor",
+    "difficulty": "beginner",
+    "traits": [
+      "drought_tolerant",
+      "bright_light"
+    ],
+    "name": "ゴムの木（フィカス・エラスティカ）",
+    "name_en": "Rubber Plant",
+    "aliases": [
+      "ゴムの木",
+      "インドゴムの木",
+      "フィカス・エラスティカ",
+      "フィカス・バーガンディ"
+    ],
+    "scientific_name": "Ficus elastica",
+    "genus": "Ficus",
+    "family": "Moraceae",
+    "taxonomy_ja": "クワ科イチジク属",
+    "family_name": "クワ科",
+    "description": "肉厚で光沢のある大きな葉が存在感を放つ観葉植物の王道。耐陰性と乾燥への強さを備え、初心者でも育てやすい",
+    "care_tips": [
+      "レースカーテン越しの明るい室内で育てると葉の艶と厚みが保てます。暗い場所に長く置くと葉が落ちやすくなります。",
+      "過湿による根腐れを防ぐため、春〜秋は土の表面がしっかり乾いてから鉢底から流れるまでたっぷり水やりしましょう。",
+      "葉が大きくホコリが溜まりやすいため、ときどき濡らした柔らかい布で葉を拭くと光合成とハダニ予防に効果的です。",
+      "冬は8〜10℃以上の暖かい部屋に置き、水やりは土が中まで乾いてからさらに数日待つくらい控えめに管理します。"
+    ],
+    "thresholds": {
+      "temperature": {
+        "healthy_min": 15,
+        "healthy_max": 30,
+        "danger_min": 8,
+        "danger_max": 36,
+        "unit": "celsius",
+        "basis": "literature_and_tuning",
+        "evaluation": {
+          "mode": "realtime",
+          "caution_delay_minutes": 30,
+          "needs_care_delay_minutes": 120,
+          "danger_immediate": true,
+          "reminder_after_hours": 6
+        }
+      },
+      "humidity": {
+        "healthy_min": 40,
+        "healthy_max": 70,
+        "needs_care_min": 20,
+        "needs_care_max": 85,
+        "unit": "percent",
+        "basis": "literature_and_tuning",
+        "evaluation": {
+          "mode": "daily",
+          "evaluate_at_jst": "15:00",
+          "window": "24h",
+          "aggregate": "mean",
+          "notify_on": [
+            "needs_care"
+          ]
+        }
+      },
+      "illuminance": {
+        "healthy_min": 1500,
+        "healthy_max": 20000,
+        "caution_min": 700,
+        "unit": "lux",
+        "basis": "literature_and_tuning",
+        "evaluation": {
+          "mode": "daily",
+          "evaluate_at_jst": "15:00",
+          "window": "24h",
+          "daytime_hours_jst": [
+            6,
+            18
+          ],
+          "aggregate": "mean",
+          "notify_on": [
+            "needs_care"
+          ]
+        }
+      },
+      "soil": {
+        "summer": {
+          "healthy": 38,
+          "needs_care": 18
+        },
+        "winter": {
+          "healthy": 20,
+          "needs_care": 10
+        },
+        "default": {
+          "healthy": 32,
+          "needs_care": 16
+        },
+        "unit": "percent",
+        "basis": "literature_and_tuning",
+        "evaluation": {
+          "mode": "realtime",
+          "seasonal": true,
+          "caution_delay_hours": 6,
+          "watering_relief_hours": 2,
+          "reminder_after_hours": 6
+        }
+      }
+    },
+    "season_highlights": {
+      "active_months": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "peak_label": "生長期：4〜10月 ／ 休眠期：12〜2月",
+      "note": "暖かくなると先端の赤い葉鞘から次々と新葉が開きます。切り戻しや植え替えは5〜7月の生長期が適期です。"
+    },
+    "pet_safety": {
+      "status": "toxic",
+      "dogs": "toxic",
+      "cats": "toxic",
+      "note": "茎や葉を傷つけた際に出る白い樹液に刺激成分が含まれ、ASPCAでは犬・猫に有毒（皮膚炎、誤食時の嘔吐・よだれ・口内刺激）とされています。"
+    }
+  }
+}

@@ -1,0 +1,1933 @@
+{
+  "$schema": "../schema.json",
+  "api_version": "v1",
+  "name": "Nagi no Niwa Plant Open API",
+  "name_ja": "凪の庭 植物オープンデータ API",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "Data by Nagi no Niwa Plant Open API (CC BY 4.0)",
+  "updated_at": "2026-12-10",
+  "region": {
+    "country": "JP",
+    "area": "Honshu (indoor / balcony)",
+    "timezone": "Asia/Tokyo",
+    "note": "季節の月区分および育成基準は、営農・露地農家向けではなく、日本の本州における室内およびマンションのベランダ（鉢・プランター）での観葉植物・草花・ハーブ・家庭菜園管理を前提としています。各植物の推奨環境は species[].environment を参照してください。"
+  },
+  "category": {
+    "key": "vegetable",
+    "name": "家庭菜園・野菜",
+    "name_en": "Home Garden Vegetables",
+    "count": 15
+  },
+  "seasons": {
+    "summer": [
+      6,
+      7,
+      8,
+      9
+    ],
+    "winter": [
+      12,
+      1,
+      2
+    ],
+    "default": [
+      3,
+      4,
+      5,
+      10,
+      11
+    ]
+  },
+  "basis_definitions": {
+    "measured_in_house": "実測ベース（M5Stack Unit Earth U019＋砂ポケット運用での実測値を基準に設定）",
+    "literature_and_tuning": "園芸資料＋運用調整（一般的な公開園芸情報と室内運用上の通知頻度調整に基づく暫定値）"
+  },
+  "sensor_calibration": {
+    "soil_moisture": {
+      "reference_sensor": "M5Stack Unit Earth (U019, resistive) with sand-pocket placement",
+      "adc_resolution_bits": 12,
+      "formula": "percent = clamp((raw - raw_dry) / (raw_wet - raw_dry) * 100, 0, 100)",
+      "reference_points": {
+        "raw_dry": 3745,
+        "raw_wet": 2020,
+        "note": "上記はESP32(GPIO32接続)＋砂ポケット構成時の参考値です。土壌水分%はセンサー機種・配線・用土に強く依存するため、他のセンサーや培養土で利用する場合は必ず乾燥時(0%)と湿潤時(100%)の2点校正を行ってください。"
+      }
+    }
+  },
+  "species": [
+    {
+      "key": "cherry_tomato",
+      "category": "vegetable",
+      "environment": "outdoor",
+      "difficulty": "intermediate",
+      "traits": [
+        "bright_light"
+      ],
+      "name": "ミニトマト",
+      "name_en": "Cherry Tomato",
+      "aliases": [
+        "プチトマト",
+        "トマト",
+        "ベランダトマト"
+      ],
+      "scientific_name": "Solanum lycopersicum",
+      "genus": "Solanum",
+      "family": "Solanaceae",
+      "taxonomy_ja": "ナス科ナス属",
+      "family_name": "ナス科",
+      "description": "ベランダ家庭菜園の不動の定番。強い日光と風通しを好み、実がつき始めたら過湿を避けて水管理にメリハリをつける",
+      "care_tips": [
+        "ベランダの中でも最も日当たりが良く風通しの良い場所（1日5〜6時間以上の日照目安）にプランターを置きましょう。",
+        "土の表面が乾いたら朝のうちにたっぷり水やりし、実が赤くなり始めたら少し控えめにすると甘みが乗ります。",
+        "茎と葉の付け根から出る「わき芽」をこまめに摘み取り、1本仕立てにすると風通しが良く実つきが安定します。",
+        "真夏に35℃を超えると花が落ちやすくなるため、猛暑日はすだれ等で軽く遮光し、追肥を2週間おきに続けましょう。"
+      ],
+      "thresholds": {
+        "temperature": {
+          "healthy_min": 20,
+          "healthy_max": 30,
+          "danger_min": 8,
+          "danger_max": 36,
+          "unit": "celsius",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "realtime",
+            "caution_delay_minutes": 30,
+            "needs_care_delay_minutes": 120,
+            "danger_immediate": true,
+            "reminder_after_hours": 6
+          }
+        },
+        "humidity": {
+          "healthy_min": 45,
+          "healthy_max": 70,
+          "needs_care_min": 25,
+          "needs_care_max": 80,
+          "unit": "percent",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "daily",
+            "evaluate_at_jst": "15:00",
+            "window": "24h",
+            "aggregate": "mean",
+            "notify_on": [
+              "needs_care"
+            ]
+          }
+        },
+        "illuminance": {
+          "healthy_min": 5000,
+          "healthy_max": 45000,
+          "caution_min": 2500,
+          "unit": "lux",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "daily",
+            "evaluate_at_jst": "15:00",
+            "window": "24h",
+            "daytime_hours_jst": [
+              6,
+              18
+            ],
+            "aggregate": "mean",
+            "notify_on": [
+              "needs_care"
+            ]
+          }
+        },
+        "soil": {
+          "summer": {
+            "healthy": 40,
+            "needs_care": 20
+          },
+          "winter": {
+            "healthy": 25,
+            "needs_care": 12
+          },
+          "default": {
+            "healthy": 38,
+            "needs_care": 18
+          },
+          "unit": "percent",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "realtime",
+            "seasonal": true,
+            "caution_delay_hours": 6,
+            "watering_relief_hours": 2,
+            "reminder_after_hours": 6
+          }
+        }
+      },
+      "season_highlights": {
+        "active_months": [
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "peak_label": "栽培・収穫期：5〜9月（夏野菜）",
+        "note": "5月ごろに苗を植え付け、6月下旬〜9月にかけて次々と赤い実を収穫できます。梅雨明け後の水切れと猛暑対策が収量の決め手です。"
+      },
+      "pet_safety": {
+        "status": "toxic",
+        "dogs": "toxic",
+        "cats": "toxic",
+        "note": "特に葉・茎・ヘタ・未熟な青い実にトマチン等のアルカロイドを含み、犬・猫が誤食するとよだれ・嘔吐・下痢・脱力などの原因になります。"
+      }
+    },
+    {
+      "key": "shiso",
+      "category": "vegetable",
+      "environment": "outdoor",
+      "difficulty": "beginner",
+      "traits": [
+        "humidity_loving",
+        "shade_tolerant"
+      ],
+      "name": "大葉（青ジソ）",
+      "name_en": "Green Shiso",
+      "aliases": [
+        "青ジソ",
+        "シソ",
+        "青紫蘇",
+        "大葉"
+      ],
+      "scientific_name": "Perilla frutescens var. crispa",
+      "genus": "Perilla",
+      "family": "Lamiaceae",
+      "taxonomy_ja": "シソ科シソ属",
+      "family_name": "シソ科",
+      "description": "マンションのやや半日陰のベランダでも元気に育つ日本の家庭菜園定番。乾燥に弱く水切れすると葉が硬くなりやすい",
+      "care_tips": [
+        "強い直射日光に当て続けると葉が硬くなるため、午前中だけ日が当たる明るい半日陰のベランダが最適です。",
+        "水切れに弱いため、春〜夏は土の表面が乾いたらたっぷり水やりをして柔らかな葉を保ちましょう。",
+        "草丈が20〜30cmになったら先端を摘心すると脇芽が増えて秋まで長く収穫できます。",
+        "乾燥するとハダニやバッタがつきやすいため、ときどき葉の裏にも水やりついでに霧吹きすると予防になります。"
+      ],
+      "thresholds": {
+        "temperature": {
+          "healthy_min": 18,
+          "healthy_max": 28,
+          "danger_min": 8,
+          "danger_max": 35,
+          "unit": "celsius",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "realtime",
+            "caution_delay_minutes": 30,
+            "needs_care_delay_minutes": 120,
+            "danger_immediate": true,
+            "reminder_after_hours": 6
+          }
+        },
+        "humidity": {
+          "healthy_min": 50,
+          "healthy_max": 75,
+          "needs_care_min": 30,
+          "needs_care_max": 85,
+          "unit": "percent",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "daily",
+            "evaluate_at_jst": "15:00",
+            "window": "24h",
+            "aggregate": "mean",
+            "notify_on": [
+              "needs_care"
+            ]
+          }
+        },
+        "illuminance": {
+          "healthy_min": 2000,
+          "healthy_max": 20000,
+          "caution_min": 1000,
+          "unit": "lux",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "daily",
+            "evaluate_at_jst": "15:00",
+            "window": "24h",
+            "daytime_hours_jst": [
+              6,
+              18
+            ],
+            "aggregate": "mean",
+            "notify_on": [
+              "needs_care"
+            ]
+          }
+        },
+        "soil": {
+          "summer": {
+            "healthy": 50,
+            "needs_care": 25
+          },
+          "winter": {
+            "healthy": 25,
+            "needs_care": 12
+          },
+          "default": {
+            "healthy": 45,
+            "needs_care": 22
+          },
+          "unit": "percent",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "realtime",
+            "seasonal": true,
+            "caution_delay_hours": 6,
+            "watering_relief_hours": 2,
+            "reminder_after_hours": 6
+          }
+        }
+      },
+      "season_highlights": {
+        "active_months": [
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "peak_label": "収穫期：5〜10月 ／ 花穂：9〜10月",
+        "note": "初夏から秋まで柔らかい葉を次々に収穫でき、秋には穂ジソも楽しめます。暑さが落ち着く晩秋に種をつけて一生を終えます。"
+      },
+      "pet_safety": {
+        "status": "caution",
+        "dogs": "caution",
+        "cats": "caution",
+        "note": "シソ科特有の成分（ペリラケトン等）を含むため、特に猫や犬が葉や種を大量に誤食しないよう注意が必要です。"
+      }
+    },
+    {
+      "key": "leaf_lettuce",
+      "category": "vegetable",
+      "environment": "indoor_or_outdoor",
+      "difficulty": "beginner",
+      "traits": [
+        "cold_tolerant",
+        "shade_tolerant"
+      ],
+      "name": "リーフレタス",
+      "name_en": "Leaf Lettuce",
+      "aliases": [
+        "サニーレタス",
+        "ベビーリーフ",
+        "チシャ"
+      ],
+      "scientific_name": "Lactuca sativa",
+      "genus": "Lactuca",
+      "family": "Asteraceae",
+      "taxonomy_ja": "キク科アキノノゲシ属",
+      "family_name": "キク科",
+      "description": "明るい室内窓辺でもベランダでも手軽に育てられる葉物野菜の定番。涼しい気候を好み、真夏の高温でトウ立ちしやすい",
+      "care_tips": [
+        "強い直射日光は不要なため、明るい室内の窓辺やベランダの半日陰プランターで手軽に育てられます。",
+        "15〜20℃前後の涼しい環境を好みます。25℃を超える日が続くと花芽（トウ立ち）が上がって苦くなりやすいので涼しい場所へ移しましょう。",
+        "浅根性で乾燥に弱いため、土の表面が乾いたら株元にやさしく水やりを続けます。",
+        "外側の大きくなった葉から順番に摘み取る「かきとり収穫」をすると、長期間フレッシュな葉を楽しめます。"
+      ],
+      "thresholds": {
+        "temperature": {
+          "healthy_min": 12,
+          "healthy_max": 22,
+          "danger_min": 2,
+          "danger_max": 28,
+          "unit": "celsius",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "realtime",
+            "caution_delay_minutes": 30,
+            "needs_care_delay_minutes": 120,
+            "danger_immediate": true,
+            "reminder_after_hours": 6
+          }
+        },
+        "humidity": {
+          "healthy_min": 45,
+          "healthy_max": 70,
+          "needs_care_min": 25,
+          "needs_care_max": 80,
+          "unit": "percent",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "daily",
+            "evaluate_at_jst": "15:00",
+            "window": "24h",
+            "aggregate": "mean",
+            "notify_on": [
+              "needs_care"
+            ]
+          }
+        },
+        "illuminance": {
+          "healthy_min": 2000,
+          "healthy_max": 20000,
+          "caution_min": 1000,
+          "unit": "lux",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "daily",
+            "evaluate_at_jst": "15:00",
+            "window": "24h",
+            "daytime_hours_jst": [
+              6,
+              18
+            ],
+            "aggregate": "mean",
+            "notify_on": [
+              "needs_care"
+            ]
+          }
+        },
+        "soil": {
+          "summer": {
+            "healthy": 48,
+            "needs_care": 24
+          },
+          "winter": {
+            "healthy": 35,
+            "needs_care": 18
+          },
+          "default": {
+            "healthy": 45,
+            "needs_care": 22
+          },
+          "unit": "percent",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "realtime",
+            "seasonal": true,
+            "caution_delay_hours": 6,
+            "watering_relief_hours": 2,
+            "reminder_after_hours": 6
+          }
+        }
+      },
+      "season_highlights": {
+        "active_months": [
+          3,
+          4,
+          5,
+          6,
+          9,
+          10,
+          11
+        ],
+        "peak_label": "収穫期：春（3〜6月）・秋（9〜11月）／ 室内は通年",
+        "note": "涼しい春と秋が最も柔らかく育ちます。空調のある明るい室内窓辺なら真夏や真冬でもかきとり収穫を長く続けられます。"
+      },
+      "pet_safety": {
+        "status": "safe",
+        "dogs": "safe",
+        "cats": "safe",
+        "note": "犬・猫に対して一般的に無毒とされています。家庭菜園の葉物野菜として室内窓辺でも安心して育てやすい種類です。"
+      }
+    },
+    {
+      "key": "radish",
+      "category": "vegetable",
+      "environment": "indoor_or_outdoor",
+      "difficulty": "beginner",
+      "traits": [
+        "cold_tolerant",
+        "bright_light"
+      ],
+      "name": "ラディッシュ（二十日大根）",
+      "name_en": "Radish",
+      "aliases": [
+        "二十日大根",
+        "ハツカダイコン",
+        "赤丸二十日大根"
+      ],
+      "scientific_name": "Raphanus sativus",
+      "genus": "Raphanus",
+      "family": "Brassicaceae",
+      "taxonomy_ja": "アブラナ科ダイコン属",
+      "family_name": "アブラナ科",
+      "description": "小さな鉢やプランターで種まきから約1か月で収穫できる初心者向け根菜。日照と安定した水分管理が丸く育てるコツ",
+      "care_tips": [
+        "日照不足だと茎ばかり伸びて（徒長）根が丸く太らないため、日当たりの良いベランダまたは南向きの窓辺で育てましょう。",
+        "極端な乾燥と急な大量水やりを繰り返すと根が割れる（裂根）原因になるため、一定の湿り気を保つのがコツです。",
+        "本葉が出始めた頃に株間が4〜5cmになるよう間引きし、株元へ軽く土寄せすると綺麗に丸く太ります。",
+        "直径2〜3cmになったら収穫適期。採り遅れるとスが入って硬くなるため早めに収穫しましょう。"
+      ],
+      "thresholds": {
+        "temperature": {
+          "healthy_min": 12,
+          "healthy_max": 23,
+          "danger_min": 2,
+          "danger_max": 29,
+          "unit": "celsius",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "realtime",
+            "caution_delay_minutes": 30,
+            "needs_care_delay_minutes": 120,
+            "danger_immediate": true,
+            "reminder_after_hours": 6
+          }
+        },
+        "humidity": {
+          "healthy_min": 40,
+          "healthy_max": 70,
+          "needs_care_min": 25,
+          "needs_care_max": 80,
+          "unit": "percent",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "daily",
+            "evaluate_at_jst": "15:00",
+            "window": "24h",
+            "aggregate": "mean",
+            "notify_on": [
+              "needs_care"
+            ]
+          }
+        },
+        "illuminance": {
+          "healthy_min": 3000,
+          "healthy_max": 30000,
+          "caution_min": 1500,
+          "unit": "lux",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "daily",
+            "evaluate_at_jst": "15:00",
+            "window": "24h",
+            "daytime_hours_jst": [
+              6,
+              18
+            ],
+            "aggregate": "mean",
+            "notify_on": [
+              "needs_care"
+            ]
+          }
+        },
+        "soil": {
+          "summer": {
+            "healthy": 45,
+            "needs_care": 22
+          },
+          "winter": {
+            "healthy": 32,
+            "needs_care": 16
+          },
+          "default": {
+            "healthy": 45,
+            "needs_care": 22
+          },
+          "unit": "percent",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "realtime",
+            "seasonal": true,
+            "caution_delay_hours": 6,
+            "watering_relief_hours": 2,
+            "reminder_after_hours": 6
+          }
+        }
+      },
+      "season_highlights": {
+        "active_months": [
+          3,
+          4,
+          5,
+          6,
+          9,
+          10,
+          11
+        ],
+        "peak_label": "栽培・収穫期：春（3〜6月）・秋（9〜11月）※約30日収穫",
+        "note": "種まきから25〜35日ほどで丸い赤い根を収穫できるスピード野菜。真夏を避け、涼しい時期にずらして種まきすると連続収穫できます。"
+      },
+      "pet_safety": {
+        "status": "safe",
+        "dogs": "safe",
+        "cats": "safe",
+        "note": "犬・猫に対して一般的に無毒とされています（辛味成分があるため、万一口にしても大量摂取は避けてください）。"
+      }
+    },
+    {
+      "key": "strawberry",
+      "category": "vegetable",
+      "environment": "outdoor",
+      "difficulty": "intermediate",
+      "traits": [
+        "cold_tolerant",
+        "bright_light"
+      ],
+      "name": "いちご（四季なり）",
+      "name_en": "Everbearing Strawberry",
+      "aliases": [
+        "イチゴ",
+        "苺",
+        "四季なりイチゴ",
+        "ベランダいちご"
+      ],
+      "scientific_name": "Fragaria × ananassa",
+      "genus": "Fragaria",
+      "family": "Rosaceae",
+      "taxonomy_ja": "バラ科オランダイチゴ属",
+      "family_name": "バラ科",
+      "description": "ベランダの鉢植えで春〜秋まで収穫を楽しめる人気の果菜。耐寒性が高く、冬の寒さに当てることで春の花芽が揃う",
+      "care_tips": [
+        "実を甘く育てるため、日当たりと風通しの良いベランダに置きましょう。冬も室内に入れず外の寒さに当てて休眠させます。",
+        "春〜秋の開花・結実期は水切れに注意し、花や実に水がかからないよう株元の土へ静かに水やりします。",
+        "ベランダで虫が少ない環境では、開花中に柔らかい筆や綿棒で花の中心を軽くなでて人工授粉すると形よく実ります。",
+        "株元の「クラウン（成長点）」を土に埋めないよう浅植えにし、古くなった枯れ葉はこまめに取り除きましょう。"
+      ],
+      "thresholds": {
+        "temperature": {
+          "healthy_min": 12,
+          "healthy_max": 25,
+          "danger_min": -3,
+          "danger_max": 32,
+          "unit": "celsius",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "realtime",
+            "caution_delay_minutes": 30,
+            "needs_care_delay_minutes": 120,
+            "danger_immediate": true,
+            "reminder_after_hours": 6
+          }
+        },
+        "humidity": {
+          "healthy_min": 45,
+          "healthy_max": 70,
+          "needs_care_min": 25,
+          "needs_care_max": 80,
+          "unit": "percent",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "daily",
+            "evaluate_at_jst": "15:00",
+            "window": "24h",
+            "aggregate": "mean",
+            "notify_on": [
+              "needs_care"
+            ]
+          }
+        },
+        "illuminance": {
+          "healthy_min": 4000,
+          "healthy_max": 35000,
+          "caution_min": 2000,
+          "unit": "lux",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "daily",
+            "evaluate_at_jst": "15:00",
+            "window": "24h",
+            "daytime_hours_jst": [
+              6,
+              18
+            ],
+            "aggregate": "mean",
+            "notify_on": [
+              "needs_care"
+            ]
+          }
+        },
+        "soil": {
+          "summer": {
+            "healthy": 45,
+            "needs_care": 22
+          },
+          "winter": {
+            "healthy": 25,
+            "needs_care": 12
+          },
+          "default": {
+            "healthy": 45,
+            "needs_care": 22
+          },
+          "unit": "percent",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "realtime",
+            "seasonal": true,
+            "caution_delay_hours": 6,
+            "watering_relief_hours": 2,
+            "reminder_after_hours": 6
+          }
+        }
+      },
+      "season_highlights": {
+        "active_months": [
+          4,
+          5,
+          6,
+          9,
+          10,
+          11
+        ],
+        "peak_label": "開花・収穫期：春（4〜6月）・秋（9〜11月）／ 休眠：冬",
+        "note": "四季なり品種は春と秋の年2回以上実を楽しめます。冬にしっかり外の寒さへ当てることで休眠打破され、翌春の花つきが良くなります。"
+      },
+      "pet_safety": {
+        "status": "safe",
+        "dogs": "safe",
+        "cats": "safe",
+        "note": "いちごの株・葉・実は犬・猫に対して一般的に無毒とされています（園芸用農薬や肥料の誤食にはご注意ください）。"
+      }
+    },
+    {
+      "key": "okra",
+      "category": "vegetable",
+      "environment": "outdoor",
+      "difficulty": "beginner",
+      "traits": [
+        "bright_light",
+        "drought_tolerant"
+      ],
+      "name": "オクラ",
+      "name_en": "Okra",
+      "aliases": [
+        "秋葵",
+        "アメリカネリ",
+        "陸蓮根",
+        "オクラ（鉢植え）"
+      ],
+      "scientific_name": "Abelmoschus esculentus",
+      "genus": "Abelmoschus",
+      "family": "Malvaceae",
+      "taxonomy_ja": "アオイ科トロロアオイ属",
+      "family_name": "アオイ科",
+      "description": "真夏の暑さと乾燥に強く、縦にスマートに育つためマンションベランダでも省スペースで収穫できる人気夏野菜",
+      "care_tips": [
+        "日当たりの非常に良い屋外・ベランダで管理し、深さ25〜30cm以上の深型鉢やプランターで育てましょう。",
+        "暑さに強く比較的乾燥に耐えますが、開花・結実期は水切れするとさやが硬くなりやすいため、土の表面が乾いたらたっぷり水やりします。",
+        "花が咲いてから4〜6日後、さやの長さが6〜8cmほどのうちにこまめに若採りすると柔らかく、次の実も次々とつきます。",
+        "生育適温が高いため、種まき・苗の植え付けは最低気温が安定して15℃以上になる5月以降が安全です。"
+      ],
+      "thresholds": {
+        "temperature": {
+          "healthy_min": 20,
+          "healthy_max": 32,
+          "danger_min": 10,
+          "danger_max": 38,
+          "unit": "celsius",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "realtime",
+            "caution_delay_minutes": 30,
+            "needs_care_delay_minutes": 120,
+            "danger_immediate": true,
+            "reminder_after_hours": 6
+          }
+        },
+        "humidity": {
+          "healthy_min": 45,
+          "healthy_max": 70,
+          "needs_care_min": 25,
+          "needs_care_max": 85,
+          "unit": "percent",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "daily",
+            "evaluate_at_jst": "15:00",
+            "window": "24h",
+            "aggregate": "mean",
+            "notify_on": [
+              "needs_care"
+            ]
+          }
+        },
+        "illuminance": {
+          "healthy_min": 5000,
+          "healthy_max": 55000,
+          "caution_min": 2000,
+          "unit": "lux",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "daily",
+            "evaluate_at_jst": "15:00",
+            "window": "24h",
+            "daytime_hours_jst": [
+              6,
+              18
+            ],
+            "aggregate": "mean",
+            "notify_on": [
+              "needs_care"
+            ]
+          }
+        },
+        "soil": {
+          "summer": {
+            "healthy": 40,
+            "needs_care": 20
+          },
+          "winter": {
+            "healthy": 20,
+            "needs_care": 10
+          },
+          "default": {
+            "healthy": 35,
+            "needs_care": 18
+          },
+          "unit": "percent",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "realtime",
+            "seasonal": true,
+            "caution_delay_hours": 6,
+            "watering_relief_hours": 2,
+            "reminder_after_hours": 6
+          }
+        }
+      },
+      "season_highlights": {
+        "active_months": [
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "peak_label": "栽培・収穫期：5〜9月（真夏の強健野菜）",
+        "note": "夏にクリーム色の美しい花を咲かせ、その数日後に上向きに伸びるさやを収穫できます。取り遅れると筋張るため早めの収穫がコツです。"
+      },
+      "pet_safety": {
+        "status": "safe",
+        "dogs": "safe",
+        "cats": "safe",
+        "note": "オクラのさや・葉は犬・猫に対して一般的に無毒とされています（ただし生さやのうぶ毛や大量摂取による胃腸刺激・農薬には注意）。"
+      }
+    },
+    {
+      "key": "green_pepper",
+      "category": "vegetable",
+      "environment": "outdoor",
+      "difficulty": "beginner",
+      "traits": [
+        "bright_light"
+      ],
+      "name": "ピーマン",
+      "name_en": "Green Bell Pepper",
+      "aliases": [
+        "甘唐辛子",
+        "ベルペッパー",
+        "ピーマン（鉢植え）"
+      ],
+      "scientific_name": "Capsicum annuum",
+      "genus": "Capsicum",
+      "family": "Solanaceae",
+      "taxonomy_ja": "ナス科トウガラシ属",
+      "family_name": "ナス科",
+      "description": "深型鉢1つで夏から秋まで何十個も収穫できるベランダ菜園の定番夏野菜。病害虫に比較的強く初心者でも育てやすい",
+      "care_tips": [
+        "日当たりの良い屋外・ベランダに置き、深さ25〜30cm以上の深型鉢やプランターで育てましょう。",
+        "水切れすると花が落ちやすくなるため、真夏は朝夕の土の乾きを確認し、表面が乾いたらたっぷり水やりします。",
+        "一番最初についた実（一番果）は早めに若採りすると株が疲れず、夏から秋まで長く実がつき続けます。",
+        "枝が混み合ってきたら内向きの細い枝を軽く整理し、風通しを保ちながら2週間に1回ほど追肥しましょう。"
+      ],
+      "thresholds": {
+        "temperature": {
+          "healthy_min": 20,
+          "healthy_max": 30,
+          "danger_min": 10,
+          "danger_max": 36,
+          "unit": "celsius",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "realtime",
+            "caution_delay_minutes": 30,
+            "needs_care_delay_minutes": 120,
+            "danger_immediate": true,
+            "reminder_after_hours": 6
+          }
+        },
+        "humidity": {
+          "healthy_min": 45,
+          "healthy_max": 70,
+          "needs_care_min": 25,
+          "needs_care_max": 85,
+          "unit": "percent",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "daily",
+            "evaluate_at_jst": "15:00",
+            "window": "24h",
+            "aggregate": "mean",
+            "notify_on": [
+              "needs_care"
+            ]
+          }
+        },
+        "illuminance": {
+          "healthy_min": 5000,
+          "healthy_max": 50000,
+          "caution_min": 2000,
+          "unit": "lux",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "daily",
+            "evaluate_at_jst": "15:00",
+            "window": "24h",
+            "daytime_hours_jst": [
+              6,
+              18
+            ],
+            "aggregate": "mean",
+            "notify_on": [
+              "needs_care"
+            ]
+          }
+        },
+        "soil": {
+          "summer": {
+            "healthy": 45,
+            "needs_care": 22
+          },
+          "winter": {
+            "healthy": 20,
+            "needs_care": 10
+          },
+          "default": {
+            "healthy": 40,
+            "needs_care": 20
+          },
+          "unit": "percent",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "realtime",
+            "seasonal": true,
+            "caution_delay_hours": 6,
+            "watering_relief_hours": 2,
+            "reminder_after_hours": 6
+          }
+        }
+      },
+      "season_highlights": {
+        "active_months": [
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "peak_label": "栽培・収穫期：5〜10月（夏〜秋の長期収穫）",
+        "note": "5月に苗を植え付けると6月から秋遅くまで連続して収穫できます。真夏に少し勢いが落ちても追肥と水やりで秋に復活します。"
+      },
+      "pet_safety": {
+        "status": "caution",
+        "dogs": "caution",
+        "cats": "caution",
+        "note": "ナス科植物の葉・茎・ヘタにはソラニン類が含まれるため、犬・猫が株をかじらないよう注意が必要です。"
+      }
+    },
+    {
+      "key": "shishito",
+      "category": "vegetable",
+      "environment": "outdoor",
+      "difficulty": "beginner",
+      "traits": [
+        "bright_light"
+      ],
+      "name": "ししとう（獅子唐）",
+      "name_en": "Shishito Pepper",
+      "aliases": [
+        "シシトウ",
+        "シシトウガラシ",
+        "獅子唐辛子"
+      ],
+      "scientific_name": "Capsicum annuum",
+      "genus": "Capsicum",
+      "family": "Solanaceae",
+      "taxonomy_ja": "ナス科トウガラシ属",
+      "family_name": "ナス科",
+      "description": "プランターでも次々と実がつく育てやすい夏野菜。水切れや高温ストレスで辛くなりやすいため水分管理が味に直結する",
+      "care_tips": [
+        "日当たりの良い屋外・ベランダで育て、深さ25cm以上の鉢やプランターに支柱を立てて支えましょう。",
+        "水切れストレスが続くと実が辛くなりやすいため、特に夏場は土を極端に乾かさないこまめな水やりがコツです。",
+        "実の長さが5〜7cmほどの若いうちにこまめに収穫すると、柔らかく甘みのあるししとうが長く採れます。",
+        "肥料切れでも辛味が出やすくなるため、実がつき始めたら2週間に1回を目安に追肥しましょう。"
+      ],
+      "thresholds": {
+        "temperature": {
+          "healthy_min": 20,
+          "healthy_max": 30,
+          "danger_min": 10,
+          "danger_max": 36,
+          "unit": "celsius",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "realtime",
+            "caution_delay_minutes": 30,
+            "needs_care_delay_minutes": 120,
+            "danger_immediate": true,
+            "reminder_after_hours": 6
+          }
+        },
+        "humidity": {
+          "healthy_min": 45,
+          "healthy_max": 70,
+          "needs_care_min": 25,
+          "needs_care_max": 85,
+          "unit": "percent",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "daily",
+            "evaluate_at_jst": "15:00",
+            "window": "24h",
+            "aggregate": "mean",
+            "notify_on": [
+              "needs_care"
+            ]
+          }
+        },
+        "illuminance": {
+          "healthy_min": 5000,
+          "healthy_max": 50000,
+          "caution_min": 2000,
+          "unit": "lux",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "daily",
+            "evaluate_at_jst": "15:00",
+            "window": "24h",
+            "daytime_hours_jst": [
+              6,
+              18
+            ],
+            "aggregate": "mean",
+            "notify_on": [
+              "needs_care"
+            ]
+          }
+        },
+        "soil": {
+          "summer": {
+            "healthy": 50,
+            "needs_care": 25
+          },
+          "winter": {
+            "healthy": 20,
+            "needs_care": 10
+          },
+          "default": {
+            "healthy": 45,
+            "needs_care": 22
+          },
+          "unit": "percent",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "realtime",
+            "seasonal": true,
+            "caution_delay_hours": 6,
+            "watering_relief_hours": 2,
+            "reminder_after_hours": 6
+          }
+        }
+      },
+      "season_highlights": {
+        "active_months": [
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "peak_label": "栽培・収穫期：5〜10月（水切れ防止で辛味抑制）",
+        "note": "夏から秋にかけて大量に収穫できます。土壌水分を安定させることで、辛味が出にくい美味しい実に育ちます。"
+      },
+      "pet_safety": {
+        "status": "caution",
+        "dogs": "caution",
+        "cats": "caution",
+        "note": "ナス科の茎葉に加え、辛味が出た実のカプサイシンは犬・猫の胃腸刺激になるため誤食しないよう注意が必要です。"
+      }
+    },
+    {
+      "key": "edamame",
+      "category": "vegetable",
+      "environment": "outdoor",
+      "difficulty": "beginner",
+      "traits": [
+        "bright_light"
+      ],
+      "name": "枝豆（エダマメ）",
+      "name_en": "Edamame",
+      "aliases": [
+        "エダマメ",
+        "大豆（未熟豆）",
+        "ベランダ枝豆"
+      ],
+      "scientific_name": "Glycine max",
+      "genus": "Glycine",
+      "family": "Fabaceae",
+      "taxonomy_ja": "マメ科ダイズ属",
+      "family_name": "マメ科",
+      "description": "標準プランターで種まきから約80日で収穫できる人気夏野菜。採れたてならではの甘みと香りをベランダで楽しめる",
+      "care_tips": [
+        "日当たりの非常に良い屋外・ベランダで育てないと実入りが悪くなるため、最も日照時間の長い場所を選びましょう。",
+        "種まき直後の過湿は種が腐りやすいため控えめにし、花が咲いてさやが膨らみ始めたら水切れしないようたっぷり水やりします。",
+        "窒素肥料を多く与えすぎると葉ばかり茂ってさやがつかない（つるぼけ）ため、肥料は控えめが基本です。",
+        "さやが8割ほどふっくら膨らみ、濃い緑のうちに朝採りすると最も甘みが強く美味しく食べられます。"
+      ],
+      "thresholds": {
+        "temperature": {
+          "healthy_min": 18,
+          "healthy_max": 28,
+          "danger_min": 10,
+          "danger_max": 35,
+          "unit": "celsius",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "realtime",
+            "caution_delay_minutes": 30,
+            "needs_care_delay_minutes": 120,
+            "danger_immediate": true,
+            "reminder_after_hours": 6
+          }
+        },
+        "humidity": {
+          "healthy_min": 45,
+          "healthy_max": 70,
+          "needs_care_min": 25,
+          "needs_care_max": 85,
+          "unit": "percent",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "daily",
+            "evaluate_at_jst": "15:00",
+            "window": "24h",
+            "aggregate": "mean",
+            "notify_on": [
+              "needs_care"
+            ]
+          }
+        },
+        "illuminance": {
+          "healthy_min": 5000,
+          "healthy_max": 50000,
+          "caution_min": 2000,
+          "unit": "lux",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "daily",
+            "evaluate_at_jst": "15:00",
+            "window": "24h",
+            "daytime_hours_jst": [
+              6,
+              18
+            ],
+            "aggregate": "mean",
+            "notify_on": [
+              "needs_care"
+            ]
+          }
+        },
+        "soil": {
+          "summer": {
+            "healthy": 45,
+            "needs_care": 22
+          },
+          "winter": {
+            "healthy": 20,
+            "needs_care": 10
+          },
+          "default": {
+            "healthy": 40,
+            "needs_care": 20
+          },
+          "unit": "percent",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "realtime",
+            "seasonal": true,
+            "caution_delay_hours": 6,
+            "watering_relief_hours": 2,
+            "reminder_after_hours": 6
+          }
+        }
+      },
+      "season_highlights": {
+        "active_months": [
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "peak_label": "栽培・収穫期：4〜8月（種まきから約80日）",
+        "note": "4〜5月に種をまくと7〜8月に収穫できます。開花からさやが太る時期の水やりが実入りの良さを左右します。"
+      },
+      "pet_safety": {
+        "status": "caution",
+        "dogs": "caution",
+        "cats": "caution",
+        "note": "加熱した枝豆自体は少量なら問題ないとされますが、生豆・硬いさや・茎葉の誤食は犬・猫の消化不良や詰まりの原因になるため注意が必要です。"
+      }
+    },
+    {
+      "key": "komatsuna",
+      "category": "vegetable",
+      "environment": "indoor_or_outdoor",
+      "difficulty": "beginner",
+      "traits": [
+        "cold_tolerant",
+        "shade_tolerant"
+      ],
+      "name": "小松菜（コマツナ）",
+      "name_en": "Komatsuna",
+      "aliases": [
+        "コマツナ",
+        "冬菜",
+        "ウグイスナ",
+        "Japanese Mustard Spinach"
+      ],
+      "scientific_name": "Brassica rapa",
+      "genus": "Brassica",
+      "family": "Brassicaceae",
+      "taxonomy_ja": "アブラナ科アブラナ属",
+      "family_name": "アブラナ科",
+      "description": "浅めのプランターでほぼ一年中育てられ、種まきから約30〜40日で収穫できる超定番の葉物野菜。寒さにも強い",
+      "care_tips": [
+        "日当たりの良いベランダや明るい窓辺で育てられ、深さ15cm程度の標準プランターで十分育ちます。",
+        "発芽までは土が乾かないように管理し、本葉が揃ってからは土の表面が乾いたらたっぷり水やりします。",
+        "混み合うと徒長しやすいため、本葉2〜3枚頃に株間4〜5cmほどへ間引きするとしっかりした株になります。",
+        "春〜秋はアオムシやアブラムシ対策として防虫ネットをかけると、農薬に頼らずきれいに収穫できます。"
+      ],
+      "thresholds": {
+        "temperature": {
+          "healthy_min": 15,
+          "healthy_max": 25,
+          "danger_min": 0,
+          "danger_max": 32,
+          "unit": "celsius",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "realtime",
+            "caution_delay_minutes": 30,
+            "needs_care_delay_minutes": 120,
+            "danger_immediate": true,
+            "reminder_after_hours": 6
+          }
+        },
+        "humidity": {
+          "healthy_min": 45,
+          "healthy_max": 70,
+          "needs_care_min": 25,
+          "needs_care_max": 85,
+          "unit": "percent",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "daily",
+            "evaluate_at_jst": "15:00",
+            "window": "24h",
+            "aggregate": "mean",
+            "notify_on": [
+              "needs_care"
+            ]
+          }
+        },
+        "illuminance": {
+          "healthy_min": 2500,
+          "healthy_max": 30000,
+          "caution_min": 1000,
+          "unit": "lux",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "daily",
+            "evaluate_at_jst": "15:00",
+            "window": "24h",
+            "daytime_hours_jst": [
+              6,
+              18
+            ],
+            "aggregate": "mean",
+            "notify_on": [
+              "needs_care"
+            ]
+          }
+        },
+        "soil": {
+          "summer": {
+            "healthy": 45,
+            "needs_care": 22
+          },
+          "winter": {
+            "healthy": 30,
+            "needs_care": 15
+          },
+          "default": {
+            "healthy": 40,
+            "needs_care": 20
+          },
+          "unit": "percent",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "realtime",
+            "seasonal": true,
+            "caution_delay_hours": 6,
+            "watering_relief_hours": 2,
+            "reminder_after_hours": 6
+          }
+        }
+      },
+      "season_highlights": {
+        "active_months": [
+          3,
+          4,
+          5,
+          9,
+          10,
+          11,
+          12
+        ],
+        "peak_label": "収穫期：春（3〜6月）・秋冬（9〜12月）※約35日収穫",
+        "note": "暑すぎる真夏を除きほぼ通年栽培可能です。特に秋まきの冬越し株は霜に当たると甘みが増し、虫害も少なく育てやすいです。"
+      },
+      "pet_safety": {
+        "status": "safe",
+        "dogs": "safe",
+        "cats": "safe",
+        "note": "小松菜の葉・茎は犬・猫に対して一般的に無毒とされています（園芸用農薬や肥料の付着にはご注意ください）。"
+      }
+    },
+    {
+      "key": "spinach",
+      "category": "vegetable",
+      "environment": "outdoor",
+      "difficulty": "beginner",
+      "traits": [
+        "cold_tolerant",
+        "bright_light"
+      ],
+      "name": "ほうれん草（ホウレンソウ）",
+      "name_en": "Spinach",
+      "aliases": [
+        "ホウレンソウ",
+        "法蓮草",
+        "サラダほうれん草"
+      ],
+      "scientific_name": "Spinacia oleracea",
+      "genus": "Spinacia",
+      "family": "Amaranthaceae",
+      "taxonomy_ja": "ヒユ科ホウレンソウ属",
+      "family_name": "ヒユ科",
+      "description": "冷涼な気候を好む秋冬ベランダ菜園の主役。耐寒性が非常に高く、冬の寒さに当てると肉厚で甘い葉に育つ",
+      "care_tips": [
+        "日当たりと風通しの良い屋外・ベランダで管理し、酸性土壌を嫌うため市販の野菜用培養土を使いましょう。",
+        "土の表面が乾いたら株元へたっぷり水やりし、過湿による立ち枯れを防ぎます。",
+        "夜間に街灯や室内の明かりが当たり続けるとトウ立ち（花芽形成）しやすいため、夜は暗くなる場所が理想です。",
+        "草丈が20cmほどになったら外葉から摘み取るか株ごと収穫すると、柔らかく美味しく味わえます。"
+      ],
+      "thresholds": {
+        "temperature": {
+          "healthy_min": 10,
+          "healthy_max": 20,
+          "danger_min": -5,
+          "danger_max": 28,
+          "unit": "celsius",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "realtime",
+            "caution_delay_minutes": 30,
+            "needs_care_delay_minutes": 120,
+            "danger_immediate": true,
+            "reminder_after_hours": 6
+          }
+        },
+        "humidity": {
+          "healthy_min": 45,
+          "healthy_max": 70,
+          "needs_care_min": 25,
+          "needs_care_max": 85,
+          "unit": "percent",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "daily",
+            "evaluate_at_jst": "15:00",
+            "window": "24h",
+            "aggregate": "mean",
+            "notify_on": [
+              "needs_care"
+            ]
+          }
+        },
+        "illuminance": {
+          "healthy_min": 3000,
+          "healthy_max": 35000,
+          "caution_min": 1200,
+          "unit": "lux",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "daily",
+            "evaluate_at_jst": "15:00",
+            "window": "24h",
+            "daytime_hours_jst": [
+              6,
+              18
+            ],
+            "aggregate": "mean",
+            "notify_on": [
+              "needs_care"
+            ]
+          }
+        },
+        "soil": {
+          "summer": {
+            "healthy": 45,
+            "needs_care": 22
+          },
+          "winter": {
+            "healthy": 30,
+            "needs_care": 15
+          },
+          "default": {
+            "healthy": 40,
+            "needs_care": 20
+          },
+          "unit": "percent",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "realtime",
+            "seasonal": true,
+            "caution_delay_hours": 6,
+            "watering_relief_hours": 2,
+            "reminder_after_hours": 6
+          }
+        }
+      },
+      "season_highlights": {
+        "active_months": [
+          3,
+          4,
+          9,
+          10,
+          11,
+          12,
+          1,
+          2
+        ],
+        "peak_label": "栽培・収穫期：秋〜冬（9〜2月）・春（3〜5月）",
+        "note": "9〜11月に種をまく秋まき栽培が最も失敗が少なく、冬の寒さに当たるほど葉が厚く甘くなります。"
+      },
+      "pet_safety": {
+        "status": "caution",
+        "dogs": "caution",
+        "cats": "caution",
+        "note": "生のほうれん草にはシュウ酸が多く含まれるため、特に尿路結石リスクのある犬・猫が大量にかじらないよう注意が必要です。"
+      }
+    },
+    {
+      "key": "mizuna",
+      "category": "vegetable",
+      "environment": "indoor_or_outdoor",
+      "difficulty": "beginner",
+      "traits": [
+        "cold_tolerant",
+        "shade_tolerant"
+      ],
+      "name": "水菜（ミズナ）",
+      "name_en": "Mizuna",
+      "aliases": [
+        "ミズナ",
+        "京菜",
+        "キョウナ",
+        "サラダ水菜"
+      ],
+      "scientific_name": "Brassica rapa",
+      "genus": "Brassica",
+      "family": "Brassicaceae",
+      "taxonomy_ja": "アブラナ科アブラナ属",
+      "family_name": "アブラナ科",
+      "description": "シャキシャキした食感が魅力の和葉物。浅めのプランターで密植しても育ち、寒さに強く秋冬から春まで長く収穫できる",
+      "care_tips": [
+        "日当たりの良いベランダや明るい窓辺で管理し、深さ15cm以上のプランターで育てましょう。",
+        "名前の通り水を好むため、土の表面が乾いたら株元からたっぷり水やりしてシャキッとみずみずしく育てます。",
+        "サラダ用の小株（草丈15〜20cm）でこまめに間引き収穫すると、ベランダでも長く楽しめます。",
+        "春〜秋は防虫ネットを使うとアブラムシやコナガを防ぎやすくなります。"
+      ],
+      "thresholds": {
+        "temperature": {
+          "healthy_min": 12,
+          "healthy_max": 23,
+          "danger_min": -3,
+          "danger_max": 30,
+          "unit": "celsius",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "realtime",
+            "caution_delay_minutes": 30,
+            "needs_care_delay_minutes": 120,
+            "danger_immediate": true,
+            "reminder_after_hours": 6
+          }
+        },
+        "humidity": {
+          "healthy_min": 45,
+          "healthy_max": 70,
+          "needs_care_min": 25,
+          "needs_care_max": 85,
+          "unit": "percent",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "daily",
+            "evaluate_at_jst": "15:00",
+            "window": "24h",
+            "aggregate": "mean",
+            "notify_on": [
+              "needs_care"
+            ]
+          }
+        },
+        "illuminance": {
+          "healthy_min": 2500,
+          "healthy_max": 30000,
+          "caution_min": 1000,
+          "unit": "lux",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "daily",
+            "evaluate_at_jst": "15:00",
+            "window": "24h",
+            "daytime_hours_jst": [
+              6,
+              18
+            ],
+            "aggregate": "mean",
+            "notify_on": [
+              "needs_care"
+            ]
+          }
+        },
+        "soil": {
+          "summer": {
+            "healthy": 45,
+            "needs_care": 22
+          },
+          "winter": {
+            "healthy": 30,
+            "needs_care": 15
+          },
+          "default": {
+            "healthy": 40,
+            "needs_care": 20
+          },
+          "unit": "percent",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "realtime",
+            "seasonal": true,
+            "caution_delay_hours": 6,
+            "watering_relief_hours": 2,
+            "reminder_after_hours": 6
+          }
+        }
+      },
+      "season_highlights": {
+        "active_months": [
+          3,
+          4,
+          5,
+          9,
+          10,
+          11,
+          12,
+          1
+        ],
+        "peak_label": "収穫期：秋〜冬（9〜1月）・春（3〜5月）",
+        "note": "涼しい気候で生き生きと育ちます。秋まきなら冬中ベランダで少しずつ摘み取って鍋やサラダに使えます。"
+      },
+      "pet_safety": {
+        "status": "safe",
+        "dogs": "safe",
+        "cats": "safe",
+        "note": "水菜の葉・茎は犬・猫に対して一般的に無毒とされています（園芸用農薬や肥料の付着にはご注意ください）。"
+      }
+    },
+    {
+      "key": "green_onion",
+      "category": "vegetable",
+      "environment": "indoor_or_outdoor",
+      "difficulty": "beginner",
+      "traits": [
+        "cold_tolerant",
+        "drought_tolerant",
+        "bright_light"
+      ],
+      "name": "小ねぎ（万能ねぎ）",
+      "name_en": "Japanese Green Onion",
+      "aliases": [
+        "万能ねぎ",
+        "葉ねぎ",
+        "青ねぎ",
+        "九条細ねぎ",
+        "リボベジねぎ"
+      ],
+      "scientific_name": "Allium fistulosum",
+      "genus": "Allium",
+      "family": "Amaryllidaceae",
+      "taxonomy_ja": "ヒガンバナ科ネギ属",
+      "family_name": "ヒガンバナ科",
+      "description": "キッチン窓辺やベランダの小さな鉢で何度でも再生・切り取り収穫できる薬味の定番。寒さにも乾燥にも強く育てやすい",
+      "care_tips": [
+        "日当たりの良いベランダやキッチン窓辺で管理すると、色が濃く香りの良い小ねぎに育ちます。",
+        "過湿を嫌うため、土の表面が乾いてから水やりし、鉢皿に水を溜めないようにしましょう。",
+        "収穫時は根元を3〜5cmほど残してハサミで切ると、数日〜2週間ほどで新芽が再生して何度も収穫できます。",
+        "再生を繰り返して葉が細くなってきたら、薄めの液体肥料を2週間に1回ほど与えると勢いが戻ります。"
+      ],
+      "thresholds": {
+        "temperature": {
+          "healthy_min": 12,
+          "healthy_max": 25,
+          "danger_min": -5,
+          "danger_max": 33,
+          "unit": "celsius",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "realtime",
+            "caution_delay_minutes": 30,
+            "needs_care_delay_minutes": 120,
+            "danger_immediate": true,
+            "reminder_after_hours": 6
+          }
+        },
+        "humidity": {
+          "healthy_min": 40,
+          "healthy_max": 65,
+          "needs_care_min": 20,
+          "needs_care_max": 80,
+          "unit": "percent",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "daily",
+            "evaluate_at_jst": "15:00",
+            "window": "24h",
+            "aggregate": "mean",
+            "notify_on": [
+              "needs_care"
+            ]
+          }
+        },
+        "illuminance": {
+          "healthy_min": 3000,
+          "healthy_max": 35000,
+          "caution_min": 1200,
+          "unit": "lux",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "daily",
+            "evaluate_at_jst": "15:00",
+            "window": "24h",
+            "daytime_hours_jst": [
+              6,
+              18
+            ],
+            "aggregate": "mean",
+            "notify_on": [
+              "needs_care"
+            ]
+          }
+        },
+        "soil": {
+          "summer": {
+            "healthy": 35,
+            "needs_care": 18
+          },
+          "winter": {
+            "healthy": 25,
+            "needs_care": 12
+          },
+          "default": {
+            "healthy": 32,
+            "needs_care": 16
+          },
+          "unit": "percent",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "realtime",
+            "seasonal": true,
+            "caution_delay_hours": 6,
+            "watering_relief_hours": 2,
+            "reminder_after_hours": 6
+          }
+        }
+      },
+      "season_highlights": {
+        "active_months": [
+          3,
+          4,
+          5,
+          6,
+          9,
+          10,
+          11
+        ],
+        "peak_label": "収穫期：通年（春・秋が最盛期）",
+        "note": "寒さに強く通年で少しずつ収穫できます。春にネギ坊主が出たら早めに摘み取ると葉が硬くなるのを防げます。"
+      },
+      "pet_safety": {
+        "status": "toxic",
+        "dogs": "toxic",
+        "cats": "toxic",
+        "note": "ネギ属（Allium）に含まれる有機チオ硫酸化合物により、犬・猫は少量でも溶血性貧血など重篤な中毒を起こす危険が高いため、絶対に手の届かない場所で管理してください。"
+      }
+    },
+    {
+      "key": "mini_carrot",
+      "category": "vegetable",
+      "environment": "outdoor",
+      "difficulty": "intermediate",
+      "traits": [
+        "cold_tolerant",
+        "bright_light"
+      ],
+      "name": "ミニニンジン（ベビーキャロット）",
+      "name_en": "Baby Carrot",
+      "aliases": [
+        "ミニニンジン",
+        "ベビーキャロット",
+        "ピッコロニンジン",
+        "丸ニンジン"
+      ],
+      "scientific_name": "Daucus carota",
+      "genus": "Daucus",
+      "family": "Apiaceae",
+      "taxonomy_ja": "セリ科ニンジン属",
+      "family_name": "セリ科",
+      "description": "深さ20〜30cmのベランダ用深型プランターで可愛く育てられるミニ根菜。発芽期の水分キープと間引きが成功の鍵",
+      "care_tips": [
+        "根がまっすぐ伸びるよう、深さ20〜30cm以上の深型プランターとふかふかの培養土を使い、日なたで育てましょう。",
+        "種まきから発芽（7〜14日）までの間に一度でも土が乾くと発芽率が大きく下がるため、発芽まで表面を湿らせ続けます。",
+        "発芽後は混み合った芽を2〜3回に分けて間引きし、最終株間を5〜7cmほど空けると太くきれいに育ちます。",
+        "土からニンジンの肩が出て緑色になるのを防ぐため、株元へ軽く土寄せを行いましょう。"
+      ],
+      "thresholds": {
+        "temperature": {
+          "healthy_min": 15,
+          "healthy_max": 22,
+          "danger_min": 0,
+          "danger_max": 30,
+          "unit": "celsius",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "realtime",
+            "caution_delay_minutes": 30,
+            "needs_care_delay_minutes": 120,
+            "danger_immediate": true,
+            "reminder_after_hours": 6
+          }
+        },
+        "humidity": {
+          "healthy_min": 45,
+          "healthy_max": 70,
+          "needs_care_min": 25,
+          "needs_care_max": 85,
+          "unit": "percent",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "daily",
+            "evaluate_at_jst": "15:00",
+            "window": "24h",
+            "aggregate": "mean",
+            "notify_on": [
+              "needs_care"
+            ]
+          }
+        },
+        "illuminance": {
+          "healthy_min": 4000,
+          "healthy_max": 45000,
+          "caution_min": 1500,
+          "unit": "lux",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "daily",
+            "evaluate_at_jst": "15:00",
+            "window": "24h",
+            "daytime_hours_jst": [
+              6,
+              18
+            ],
+            "aggregate": "mean",
+            "notify_on": [
+              "needs_care"
+            ]
+          }
+        },
+        "soil": {
+          "summer": {
+            "healthy": 45,
+            "needs_care": 22
+          },
+          "winter": {
+            "healthy": 30,
+            "needs_care": 15
+          },
+          "default": {
+            "healthy": 42,
+            "needs_care": 20
+          },
+          "unit": "percent",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "realtime",
+            "seasonal": true,
+            "caution_delay_hours": 6,
+            "watering_relief_hours": 2,
+            "reminder_after_hours": 6
+          }
+        }
+      },
+      "season_highlights": {
+        "active_months": [
+          3,
+          4,
+          5,
+          6,
+          8,
+          9,
+          10,
+          11
+        ],
+        "peak_label": "栽培・収穫期：春まき（3〜6月）・夏秋まき（8〜11月）",
+        "note": "種まきから約60〜80日で直径2〜3cmの可愛いミニニンジンが収穫できます。間引き菜も柔らかく食べられます。"
+      },
+      "pet_safety": {
+        "status": "safe",
+        "dogs": "safe",
+        "cats": "safe",
+        "note": "ニンジンの根・葉は犬・猫に対して一般的に無毒とされています（園芸用農薬や肥料の付着にはご注意ください）。"
+      }
+    },
+    {
+      "key": "eggplant",
+      "category": "vegetable",
+      "environment": "outdoor",
+      "difficulty": "intermediate",
+      "traits": [
+        "bright_light",
+        "humidity_loving"
+      ],
+      "name": "なす（鉢植え・中長ナス）",
+      "name_en": "Japanese Eggplant",
+      "aliases": [
+        "ナス",
+        "茄子",
+        "中長ナス",
+        "ベランダなす"
+      ],
+      "scientific_name": "Solanum melongena",
+      "genus": "Solanum",
+      "family": "Solanaceae",
+      "taxonomy_ja": "ナス科ナス属",
+      "family_name": "ナス科",
+      "description": "「水やりと肥料が命」と言われる人気の夏果菜。深型鉢で土壌水分を切らさず管理すれば、艶やかな秋なすまで長く収穫できる",
+      "care_tips": [
+        "日当たりの非常に良いベランダに置き、容量15〜20L以上（深さ30cm以上）の深型鉢と支柱でしっかり支えましょう。",
+        "野菜の中でも特に水を好むため、夏場は土が乾ききる前に朝夕たっぷり水やりし、ツヤのない「ボケなす」を防ぎます。",
+        "主枝と勢いの良い側枝2本の計3本仕立てにすると風通しが良く、鉢植えでも実が大きく育ちます。",
+        "肥料食いのため2週間に1回追肥し、7月下旬頃に枝を1/3ほど切り戻す「更新剪定」を行うと美味しい秋なすが楽しめます。"
+      ],
+      "thresholds": {
+        "temperature": {
+          "healthy_min": 22,
+          "healthy_max": 30,
+          "danger_min": 12,
+          "danger_max": 36,
+          "unit": "celsius",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "realtime",
+            "caution_delay_minutes": 30,
+            "needs_care_delay_minutes": 120,
+            "danger_immediate": true,
+            "reminder_after_hours": 6
+          }
+        },
+        "humidity": {
+          "healthy_min": 50,
+          "healthy_max": 75,
+          "needs_care_min": 30,
+          "needs_care_max": 85,
+          "unit": "percent",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "daily",
+            "evaluate_at_jst": "15:00",
+            "window": "24h",
+            "aggregate": "mean",
+            "notify_on": [
+              "needs_care"
+            ]
+          }
+        },
+        "illuminance": {
+          "healthy_min": 5000,
+          "healthy_max": 55000,
+          "caution_min": 2000,
+          "unit": "lux",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "daily",
+            "evaluate_at_jst": "15:00",
+            "window": "24h",
+            "daytime_hours_jst": [
+              6,
+              18
+            ],
+            "aggregate": "mean",
+            "notify_on": [
+              "needs_care"
+            ]
+          }
+        },
+        "soil": {
+          "summer": {
+            "healthy": 55,
+            "needs_care": 28
+          },
+          "winter": {
+            "healthy": 22,
+            "needs_care": 11
+          },
+          "default": {
+            "healthy": 48,
+            "needs_care": 24
+          },
+          "unit": "percent",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "realtime",
+            "seasonal": true,
+            "caution_delay_hours": 6,
+            "watering_relief_hours": 2,
+            "reminder_after_hours": 6
+          }
+        }
+      },
+      "season_highlights": {
+        "active_months": [
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "peak_label": "栽培・収穫期：5〜10月（夏〜秋なすまで長期収穫）",
+        "note": "夏の水切れ対策が収量とツヤを左右します。真夏に一度切り戻して追肥すると、秋に皮が柔らかく甘い秋なすが採れます。"
+      },
+      "pet_safety": {
+        "status": "toxic",
+        "dogs": "toxic",
+        "cats": "toxic",
+        "note": "ナス科の葉・茎・ヘタ・未熟果にはソラニン類が含まれ、犬・猫が誤食すると嘔吐・下痢・元気消失などの中毒症状を起こすおそれがあります。"
+      }
+    }
+  ]
+}

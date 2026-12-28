@@ -1,0 +1,2438 @@
+{
+  "api_version": "v1",
+  "name": "Nagi no Niwa Plant Open API",
+  "name_ja": "凪の庭 植物オープンデータ API",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "Data by Nagi no Niwa Plant Open API (CC BY 4.0)",
+  "updated_at": "2026-12-10",
+  "region": {
+    "country": "JP",
+    "area": "Honshu (indoor / balcony)",
+    "timezone": "Asia/Tokyo",
+    "note": "季節の月区分および育成基準は、営農・露地農家向けではなく、日本の本州における室内およびマンションのベランダ（鉢・プランター）での観葉植物・草花・ハーブ・家庭菜園管理を前提としています。各植物の推奨環境は species[].environment を参照してください。"
+  },
+  "count": 100,
+  "endpoints": {
+    "index": "v1/index.json",
+    "all_species": "v1/species.json",
+    "schema": "v1/schema.json",
+    "categories": {
+      "foliage": "v1/categories/foliage.json",
+      "flowering": "v1/categories/flowering.json",
+      "herb": "v1/categories/herb.json",
+      "vegetable": "v1/categories/vegetable.json",
+      "succulent": "v1/categories/succulent.json"
+    }
+  },
+  "categories": [
+    {
+      "key": "foliage",
+      "name": "観葉植物",
+      "name_en": "Foliage Plants",
+      "count": 30,
+      "endpoint": "v1/categories/foliage.json"
+    },
+    {
+      "key": "flowering",
+      "name": "草花・鉢花・花木",
+      "name_en": "Flowering Plants & Shrubs",
+      "count": 20,
+      "endpoint": "v1/categories/flowering.json"
+    },
+    {
+      "key": "herb",
+      "name": "ハーブ",
+      "name_en": "Herbs",
+      "count": 15,
+      "endpoint": "v1/categories/herb.json"
+    },
+    {
+      "key": "vegetable",
+      "name": "家庭菜園・野菜",
+      "name_en": "Home Garden Vegetables",
+      "count": 15,
+      "endpoint": "v1/categories/vegetable.json"
+    },
+    {
+      "key": "succulent",
+      "name": "多肉植物・サボテン",
+      "name_en": "Succulents & Cacti",
+      "count": 20,
+      "endpoint": "v1/categories/succulent.json"
+    }
+  ],
+  "species": [
+    {
+      "key": "monstera",
+      "category": "foliage",
+      "environment": "indoor",
+      "difficulty": "beginner",
+      "name": "モンステラ",
+      "name_en": "Swiss Cheese Plant",
+      "aliases": [
+        "モンステラ・デリシオーサ"
+      ],
+      "scientific_name": "Monstera deliciosa",
+      "family_name": "サトイモ科",
+      "traits": [
+        "shade_tolerant",
+        "humidity_loving"
+      ],
+      "pet_safety_status": "toxic",
+      "soil_basis": "measured_in_house",
+      "endpoint": "v1/species/monstera.json",
+      "image": "assets/images/monstera.jpg"
+    },
+    {
+      "key": "pachira",
+      "category": "foliage",
+      "environment": "indoor",
+      "difficulty": "beginner",
+      "name": "パキラ",
+      "name_en": "Money Tree",
+      "aliases": [
+        "発財樹",
+        "カイエンナッツ"
+      ],
+      "scientific_name": "Pachira aquatica",
+      "family_name": "アオイ科",
+      "traits": [
+        "drought_tolerant",
+        "bright_light"
+      ],
+      "pet_safety_status": "safe",
+      "soil_basis": "literature_and_tuning",
+      "endpoint": "v1/species/pachira.json",
+      "image": "assets/images/pachira.jpg"
+    },
+    {
+      "key": "sansevieria",
+      "category": "foliage",
+      "environment": "indoor",
+      "difficulty": "beginner",
+      "name": "サンスベリア",
+      "name_en": "Snake Plant",
+      "aliases": [
+        "サンセベリア",
+        "トラノオ",
+        "Sansevieria trifasciata"
+      ],
+      "scientific_name": "Dracaena trifasciata",
+      "family_name": "キジカクシ科",
+      "traits": [
+        "drought_tolerant",
+        "shade_tolerant"
+      ],
+      "pet_safety_status": "toxic",
+      "soil_basis": "literature_and_tuning",
+      "endpoint": "v1/species/sansevieria.json",
+      "image": "assets/images/sansevieria.jpg"
+    },
+    {
+      "key": "pothos",
+      "category": "foliage",
+      "environment": "indoor",
+      "difficulty": "beginner",
+      "name": "ポトス",
+      "name_en": "Golden Pothos",
+      "aliases": [
+        "オウゴンカズラ"
+      ],
+      "scientific_name": "Epipremnum aureum",
+      "family_name": "サトイモ科",
+      "traits": [
+        "shade_tolerant",
+        "humidity_loving"
+      ],
+      "pet_safety_status": "toxic",
+      "soil_basis": "literature_and_tuning",
+      "endpoint": "v1/species/pothos.json",
+      "image": "assets/images/pothos.jpg"
+    },
+    {
+      "key": "coffee_tree",
+      "category": "foliage",
+      "environment": "indoor",
+      "difficulty": "intermediate",
+      "name": "コーヒーの木",
+      "name_en": "Arabica Coffee Plant",
+      "aliases": [
+        "コーヒーノキ",
+        "アラビカコーヒー",
+        "珈琲の木"
+      ],
+      "scientific_name": "Coffea arabica",
+      "family_name": "アカネ科",
+      "traits": [
+        "humidity_loving"
+      ],
+      "pet_safety_status": "toxic",
+      "soil_basis": "literature_and_tuning",
+      "endpoint": "v1/species/coffee_tree.json",
+      "image": "assets/images/coffee_tree.jpg"
+    },
+    {
+      "key": "olive",
+      "category": "foliage",
+      "environment": "indoor",
+      "difficulty": "intermediate",
+      "name": "オリーブ",
+      "name_en": "Olive Tree",
+      "aliases": [
+        "オリーブの木",
+        "オリイブ"
+      ],
+      "scientific_name": "Olea europaea",
+      "family_name": "モクセイ科",
+      "traits": [
+        "drought_tolerant",
+        "cold_tolerant",
+        "bright_light"
+      ],
+      "pet_safety_status": "safe",
+      "soil_basis": "literature_and_tuning",
+      "endpoint": "v1/species/olive.json",
+      "image": "assets/images/olive.jpg"
+    },
+    {
+      "key": "dracaena_fragrans",
+      "category": "foliage",
+      "environment": "indoor",
+      "difficulty": "beginner",
+      "name": "幸福の木",
+      "name_en": "Corn Plant",
+      "aliases": [
+        "ドラセナ・フラグランス",
+        "ドラセナ・マッサンゲアナ",
+        "マッサンゲアナ"
+      ],
+      "scientific_name": "Dracaena fragrans",
+      "family_name": "キジカクシ科",
+      "traits": [
+        "shade_tolerant"
+      ],
+      "pet_safety_status": "toxic",
+      "soil_basis": "literature_and_tuning",
+      "endpoint": "v1/species/dracaena_fragrans.json",
+      "image": "assets/images/dracaena_fragrans.jpg"
+    },
+    {
+      "key": "ficus_microcarpa",
+      "category": "foliage",
+      "environment": "indoor",
+      "difficulty": "beginner",
+      "name": "ガジュマル",
+      "name_en": "Chinese Banyan",
+      "aliases": [
+        "多幸の木",
+        "ニンジンガジュマル",
+        "フィカス・ミクロカルパ"
+      ],
+      "scientific_name": "Ficus microcarpa",
+      "family_name": "クワ科",
+      "traits": [
+        "drought_tolerant",
+        "bright_light"
+      ],
+      "pet_safety_status": "toxic",
+      "soil_basis": "literature_and_tuning",
+      "endpoint": "v1/species/ficus_microcarpa.json",
+      "image": "assets/images/ficus_microcarpa.jpg"
+    },
+    {
+      "key": "ficus_umbellata",
+      "category": "foliage",
+      "environment": "indoor",
+      "difficulty": "intermediate",
+      "name": "フィカス・ウンベラータ",
+      "name_en": "Ficus Umbellata",
+      "aliases": [
+        "ウンベラータ",
+        "ゴムの木"
+      ],
+      "scientific_name": "Ficus umbellata",
+      "family_name": "クワ科",
+      "traits": [
+        "humidity_loving",
+        "bright_light"
+      ],
+      "pet_safety_status": "toxic",
+      "soil_basis": "literature_and_tuning",
+      "endpoint": "v1/species/ficus_umbellata.json",
+      "image": "assets/images/ficus_umbellata.jpg"
+    },
+    {
+      "key": "hedera_helix",
+      "category": "foliage",
+      "environment": "indoor",
+      "difficulty": "beginner",
+      "name": "アイビー",
+      "name_en": "English Ivy",
+      "aliases": [
+        "ヘデラ",
+        "ヘデラ・ヘリックス",
+        "セイヨウキヅタ"
+      ],
+      "scientific_name": "Hedera helix",
+      "family_name": "ウコギ科",
+      "traits": [
+        "shade_tolerant",
+        "cold_tolerant"
+      ],
+      "pet_safety_status": "toxic",
+      "soil_basis": "literature_and_tuning",
+      "endpoint": "v1/species/hedera_helix.json",
+      "image": "assets/images/hedera_helix.jpg"
+    },
+    {
+      "key": "ficus_elastica",
+      "category": "foliage",
+      "environment": "indoor",
+      "difficulty": "beginner",
+      "name": "ゴムの木（フィカス・エラスティカ）",
+      "name_en": "Rubber Plant",
+      "aliases": [
+        "ゴムの木",
+        "インドゴムの木",
+        "フィカス・エラスティカ",
+        "フィカス・バーガンディ"
+      ],
+      "scientific_name": "Ficus elastica",
+      "family_name": "クワ科",
+      "traits": [
+        "drought_tolerant",
+        "bright_light"
+      ],
+      "pet_safety_status": "toxic",
+      "soil_basis": "literature_and_tuning",
+      "endpoint": "v1/species/ficus_elastica.json",
+      "image": "assets/images/ficus_elastica.jpg"
+    },
+    {
+      "key": "parlor_palm",
+      "category": "foliage",
+      "environment": "indoor",
+      "difficulty": "beginner",
+      "name": "テーブルヤシ",
+      "name_en": "Parlor Palm",
+      "aliases": [
+        "チャメドレア",
+        "チャメドレア・エレガンス",
+        "テーブルヤシ"
+      ],
+      "scientific_name": "Chamaedorea elegans",
+      "family_name": "ヤシ科",
+      "traits": [
+        "shade_tolerant",
+        "humidity_loving"
+      ],
+      "pet_safety_status": "safe",
+      "soil_basis": "literature_and_tuning",
+      "endpoint": "v1/species/parlor_palm.json",
+      "image": "assets/images/parlor_palm.jpg"
+    },
+    {
+      "key": "yucca",
+      "category": "foliage",
+      "environment": "indoor_or_outdoor",
+      "difficulty": "beginner",
+      "name": "ユッカ（青年の木）",
+      "name_en": "Spineless Yucca",
+      "aliases": [
+        "ユッカ",
+        "青年の木",
+        "ユッカ・エレファンティペス",
+        "エレファンティペス"
+      ],
+      "scientific_name": "Yucca elephantipes",
+      "family_name": "キジカクシ科",
+      "traits": [
+        "drought_tolerant",
+        "cold_tolerant",
+        "bright_light"
+      ],
+      "pet_safety_status": "toxic",
+      "soil_basis": "literature_and_tuning",
+      "endpoint": "v1/species/yucca.json",
+      "image": "assets/images/yucca.jpg"
+    },
+    {
+      "key": "schefflera",
+      "category": "foliage",
+      "environment": "indoor_or_outdoor",
+      "difficulty": "beginner",
+      "name": "シェフレラ（カポック）",
+      "name_en": "Dwarf Umbrella Tree",
+      "aliases": [
+        "シェフレラ",
+        "カポック",
+        "ホンコンカポック",
+        "ヤドリフカノキ"
+      ],
+      "scientific_name": "Schefflera arboricola",
+      "family_name": "ウコギ科",
+      "traits": [
+        "shade_tolerant",
+        "cold_tolerant",
+        "drought_tolerant"
+      ],
+      "pet_safety_status": "toxic",
+      "soil_basis": "literature_and_tuning",
+      "endpoint": "v1/species/schefflera.json",
+      "image": "assets/images/schefflera.jpg"
+    },
+    {
+      "key": "dracaena_marginata",
+      "category": "foliage",
+      "environment": "indoor",
+      "difficulty": "beginner",
+      "name": "ドラセナ・コンシンネ",
+      "name_en": "Madagascar Dragon Tree",
+      "aliases": [
+        "コンシンネ",
+        "ドラセナ・マルギナータ",
+        "真実の木",
+        "マジナータ"
+      ],
+      "scientific_name": "Dracaena marginata",
+      "family_name": "キジカクシ科",
+      "traits": [
+        "drought_tolerant",
+        "bright_light"
+      ],
+      "pet_safety_status": "toxic",
+      "soil_basis": "literature_and_tuning",
+      "endpoint": "v1/species/dracaena_marginata.json",
+      "image": "assets/images/dracaena_marginata.jpg"
+    },
+    {
+      "key": "strelitzia_nicolai",
+      "category": "foliage",
+      "environment": "indoor",
+      "difficulty": "beginner",
+      "name": "オーガスタ",
+      "name_en": "Giant White Bird of Paradise",
+      "aliases": [
+        "ストレリチア・ニコライ",
+        "ストレリチア・オーガスタ",
+        "ニコライ",
+        "天国の白い鳥"
+      ],
+      "scientific_name": "Strelitzia nicolai",
+      "family_name": "バショウ科",
+      "traits": [
+        "bright_light",
+        "humidity_loving"
+      ],
+      "pet_safety_status": "toxic",
+      "soil_basis": "literature_and_tuning",
+      "endpoint": "v1/species/strelitzia_nicolai.json",
+      "image": "assets/images/strelitzia_nicolai.jpg"
+    },
+    {
+      "key": "everfresh",
+      "category": "foliage",
+      "environment": "indoor",
+      "difficulty": "intermediate",
+      "name": "エバーフレッシュ",
+      "name_en": "Everfresh",
+      "aliases": [
+        "アカサヤネムノキ",
+        "ネムノキ",
+        "コジョバ",
+        "Pithecellobium confertum"
+      ],
+      "scientific_name": "Cojoba arborea",
+      "family_name": "マメ科",
+      "traits": [
+        "bright_light",
+        "humidity_loving"
+      ],
+      "pet_safety_status": "caution",
+      "soil_basis": "literature_and_tuning",
+      "endpoint": "v1/species/everfresh.json",
+      "image": "assets/images/everfresh.jpg"
+    },
+    {
+      "key": "anthurium",
+      "category": "foliage",
+      "environment": "indoor",
+      "difficulty": "intermediate",
+      "name": "アンスリウム",
+      "name_en": "Flamingo Flower",
+      "aliases": [
+        "ベニウチワ",
+        "紅団扇",
+        "オオベニウチワ",
+        "アンスリューム"
+      ],
+      "scientific_name": "Anthurium andraeanum",
+      "family_name": "サトイモ科",
+      "traits": [
+        "humidity_loving",
+        "shade_tolerant"
+      ],
+      "pet_safety_status": "toxic",
+      "soil_basis": "literature_and_tuning",
+      "endpoint": "v1/species/anthurium.json",
+      "image": "assets/images/anthurium.jpg"
+    },
+    {
+      "key": "calathea",
+      "category": "foliage",
+      "environment": "indoor",
+      "difficulty": "intermediate",
+      "name": "カラテア",
+      "name_en": "Peacock Plant",
+      "aliases": [
+        "カラテア・マコヤナ",
+        "ゴエペルティア",
+        "クジャクヤバネ",
+        "Calathea makoyana"
+      ],
+      "scientific_name": "Goeppertia makoyana",
+      "family_name": "クズウコン科",
+      "traits": [
+        "shade_tolerant",
+        "humidity_loving"
+      ],
+      "pet_safety_status": "safe",
+      "soil_basis": "literature_and_tuning",
+      "endpoint": "v1/species/calathea.json",
+      "image": "assets/images/calathea.jpg"
+    },
+    {
+      "key": "boston_fern",
+      "category": "foliage",
+      "environment": "indoor_or_outdoor",
+      "difficulty": "beginner",
+      "name": "ボストンファーン（タマシダ）",
+      "name_en": "Boston Fern",
+      "aliases": [
+        "ボストンファーン",
+        "タマシダ",
+        "ネフロレピス",
+        "セイヨウタマシダ"
+      ],
+      "scientific_name": "Nephrolepis exaltata",
+      "family_name": "ツルシダ科",
+      "traits": [
+        "shade_tolerant",
+        "humidity_loving"
+      ],
+      "pet_safety_status": "safe",
+      "soil_basis": "literature_and_tuning",
+      "endpoint": "v1/species/boston_fern.json",
+      "image": "assets/images/boston_fern.jpg"
+    },
+    {
+      "key": "ficus_benjamina",
+      "category": "foliage",
+      "environment": "indoor",
+      "difficulty": "intermediate",
+      "name": "フィカス・ベンジャミン",
+      "name_en": "Weeping Fig",
+      "aliases": [
+        "ベンジャミン",
+        "ベンジャミナ",
+        "シダレガジュマル",
+        "ベンジャミン・バロック"
+      ],
+      "scientific_name": "Ficus benjamina",
+      "family_name": "クワ科",
+      "traits": [
+        "bright_light"
+      ],
+      "pet_safety_status": "toxic",
+      "soil_basis": "literature_and_tuning",
+      "endpoint": "v1/species/ficus_benjamina.json",
+      "image": "assets/images/ficus_benjamina.jpg"
+    },
+    {
+      "key": "spathiphyllum",
+      "category": "foliage",
+      "environment": "indoor",
+      "difficulty": "beginner",
+      "name": "スパティフィラム",
+      "name_en": "Peace Lily",
+      "aliases": [
+        "ササウチワ",
+        "笹団扇",
+        "ピースリリー",
+        "スパティフィラム・ワリシー"
+      ],
+      "scientific_name": "Spathiphyllum wallisii",
+      "family_name": "サトイモ科",
+      "traits": [
+        "shade_tolerant",
+        "humidity_loving"
+      ],
+      "pet_safety_status": "toxic",
+      "soil_basis": "literature_and_tuning",
+      "endpoint": "v1/species/spathiphyllum.json",
+      "image": "assets/images/spathiphyllum.jpg"
+    },
+    {
+      "key": "peperomia",
+      "category": "foliage",
+      "environment": "indoor",
+      "difficulty": "beginner",
+      "name": "ペペロミア",
+      "name_en": "Watermelon Peperomia",
+      "aliases": [
+        "スイカペペ",
+        "ペペロミア・アルギレイア",
+        "サダソウ",
+        "ペペロミア・オブツシフォリア"
+      ],
+      "scientific_name": "Peperomia argyreia",
+      "family_name": "コショウ科",
+      "traits": [
+        "drought_tolerant",
+        "shade_tolerant"
+      ],
+      "pet_safety_status": "safe",
+      "soil_basis": "literature_and_tuning",
+      "endpoint": "v1/species/peperomia.json",
+      "image": "assets/images/peperomia.jpg"
+    },
+    {
+      "key": "areca_palm",
+      "category": "foliage",
+      "environment": "indoor",
+      "difficulty": "beginner",
+      "name": "アレカヤシ",
+      "name_en": "Areca Palm",
+      "aliases": [
+        "コガネタケヤシ",
+        "黄金竹椰子",
+        "ヤマドリヤシ",
+        "バタフライパーム",
+        "Chrysalidocarpus lutescens"
+      ],
+      "scientific_name": "Dypsis lutescens",
+      "family_name": "ヤシ科",
+      "traits": [
+        "bright_light",
+        "humidity_loving"
+      ],
+      "pet_safety_status": "safe",
+      "soil_basis": "literature_and_tuning",
+      "endpoint": "v1/species/areca_palm.json",
+      "image": "assets/images/areca_palm.jpg"
+    },
+    {
+      "key": "sugar_vine",
+      "category": "foliage",
+      "environment": "indoor",
+      "difficulty": "beginner",
+      "name": "シュガーバイン",
+      "name_en": "Sugar Vine",
+      "aliases": [
+        "パーセノシッサス",
+        "パルテノシッサス・シュガーバイン",
+        "シッサス・ストリアータ",
+        "Parthenocissus sugarvine"
+      ],
+      "scientific_name": "Cissus striata",
+      "family_name": "ブドウ科",
+      "traits": [
+        "shade_tolerant",
+        "cold_tolerant"
+      ],
+      "pet_safety_status": "caution",
+      "soil_basis": "literature_and_tuning",
+      "endpoint": "v1/species/sugar_vine.json",
+      "image": "assets/images/sugar_vine.jpg"
+    },
+    {
+      "key": "philodendron",
+      "category": "foliage",
+      "environment": "indoor",
+      "difficulty": "beginner",
+      "name": "フィロデンドロン（バーキン）",
+      "name_en": "Philodendron Birkin",
+      "aliases": [
+        "フィロデンドロン",
+        "バーキン",
+        "フィロデンドロン・バーキン",
+        "フィロデンドロン・ロジョコンゴ"
+      ],
+      "scientific_name": "Philodendron erubescens",
+      "family_name": "サトイモ科",
+      "traits": [
+        "shade_tolerant",
+        "humidity_loving"
+      ],
+      "pet_safety_status": "toxic",
+      "soil_basis": "literature_and_tuning",
+      "endpoint": "v1/species/philodendron.json",
+      "image": "assets/images/philodendron.jpg"
+    },
+    {
+      "key": "staghorn_fern",
+      "category": "foliage",
+      "environment": "indoor_or_outdoor",
+      "difficulty": "intermediate",
+      "name": "ビカクシダ（コウモリラン）",
+      "name_en": "Staghorn Fern",
+      "aliases": [
+        "ビカクシダ",
+        "コウモリラン",
+        "プラティセリウム",
+        "ビフルカツム"
+      ],
+      "scientific_name": "Platycerium bifurcatum",
+      "family_name": "ウラボシ科",
+      "traits": [
+        "humidity_loving",
+        "shade_tolerant"
+      ],
+      "pet_safety_status": "safe",
+      "soil_basis": "literature_and_tuning",
+      "endpoint": "v1/species/staghorn_fern.json",
+      "image": "assets/images/staghorn_fern.jpg"
+    },
+    {
+      "key": "alocasia",
+      "category": "foliage",
+      "environment": "indoor",
+      "difficulty": "beginner",
+      "name": "クワズイモ（アロカシア）",
+      "name_en": "Upright Elephant Ear",
+      "aliases": [
+        "クワズイモ",
+        "アロカシア",
+        "アロカシア・オドラ",
+        "出世芋"
+      ],
+      "scientific_name": "Alocasia odora",
+      "family_name": "サトイモ科",
+      "traits": [
+        "humidity_loving",
+        "shade_tolerant"
+      ],
+      "pet_safety_status": "toxic",
+      "soil_basis": "literature_and_tuning",
+      "endpoint": "v1/species/alocasia.json",
+      "image": "assets/images/alocasia.jpg"
+    },
+    {
+      "key": "maidenhair_fern",
+      "category": "foliage",
+      "environment": "indoor",
+      "difficulty": "intermediate",
+      "name": "アジアンタム",
+      "name_en": "Delta Maidenhair Fern",
+      "aliases": [
+        "アジアンタム・ラディアヌム",
+        "ホウライシダ",
+        "アジアンタム・フラグランス"
+      ],
+      "scientific_name": "Adiantum raddianum",
+      "family_name": "ホウライシダ科",
+      "traits": [
+        "shade_tolerant",
+        "humidity_loving"
+      ],
+      "pet_safety_status": "safe",
+      "soil_basis": "literature_and_tuning",
+      "endpoint": "v1/species/maidenhair_fern.json",
+      "image": "assets/images/maidenhair_fern.jpg"
+    },
+    {
+      "key": "zamioculcas",
+      "category": "foliage",
+      "environment": "indoor",
+      "difficulty": "beginner",
+      "name": "ザミオクルカス（ZZプラント）",
+      "name_en": "ZZ Plant",
+      "aliases": [
+        "ザミオクルカス",
+        "ZZプラント",
+        "ザンジバルジェム",
+        "ザミオクルカス・レイヴン"
+      ],
+      "scientific_name": "Zamioculcas zamiifolia",
+      "family_name": "サトイモ科",
+      "traits": [
+        "drought_tolerant",
+        "shade_tolerant"
+      ],
+      "pet_safety_status": "toxic",
+      "soil_basis": "literature_and_tuning",
+      "endpoint": "v1/species/zamioculcas.json",
+      "image": "assets/images/zamioculcas.jpg"
+    },
+    {
+      "key": "helleborus",
+      "category": "flowering",
+      "environment": "outdoor",
+      "difficulty": "intermediate",
+      "name": "クリスマスローズ",
+      "name_en": "Lenten Rose",
+      "aliases": [
+        "ヘレボルス",
+        "レンテンローズ",
+        "オリエンタリス"
+      ],
+      "scientific_name": "Helleborus orientalis",
+      "family_name": "キンポウゲ科",
+      "traits": [
+        "cold_tolerant",
+        "shade_tolerant"
+      ],
+      "pet_safety_status": "toxic",
+      "soil_basis": "literature_and_tuning",
+      "endpoint": "v1/species/helleborus.json",
+      "image": "assets/images/helleborus.jpg"
+    },
+    {
+      "key": "ornamental_kale",
+      "category": "flowering",
+      "environment": "outdoor",
+      "difficulty": "beginner",
+      "name": "ハボタン",
+      "name_en": "Ornamental Kale",
+      "aliases": [
+        "葉牡丹",
+        "ハボタン（葉牡丹）",
+        "フローリングケール"
+      ],
+      "scientific_name": "Brassica oleracea var. acephala",
+      "family_name": "アブラナ科",
+      "traits": [
+        "cold_tolerant",
+        "bright_light"
+      ],
+      "pet_safety_status": "caution",
+      "soil_basis": "literature_and_tuning",
+      "endpoint": "v1/species/ornamental_kale.json",
+      "image": "assets/images/ornamental_kale.jpg"
+    },
+    {
+      "key": "cyclamen",
+      "category": "flowering",
+      "environment": "indoor",
+      "difficulty": "intermediate",
+      "name": "シクラメン",
+      "name_en": "Florist's Cyclamen",
+      "aliases": [
+        "カガリビバナ",
+        "ブタノマンジュウ",
+        "シクラメン・ペルシカム"
+      ],
+      "scientific_name": "Cyclamen persicum",
+      "family_name": "サクラソウ科",
+      "traits": [
+        "cold_tolerant",
+        "bright_light"
+      ],
+      "pet_safety_status": "toxic",
+      "soil_basis": "literature_and_tuning",
+      "endpoint": "v1/species/cyclamen.json",
+      "image": "assets/images/cyclamen.jpg"
+    },
+    {
+      "key": "pansy_viola",
+      "category": "flowering",
+      "environment": "outdoor",
+      "difficulty": "beginner",
+      "name": "パンジー・ビオラ",
+      "name_en": "Pansy & Viola",
+      "aliases": [
+        "パンジー",
+        "ビオラ",
+        "サンシキスミレ"
+      ],
+      "scientific_name": "Viola × wittrockiana",
+      "family_name": "スミレ科",
+      "traits": [
+        "cold_tolerant",
+        "bright_light"
+      ],
+      "pet_safety_status": "safe",
+      "soil_basis": "literature_and_tuning",
+      "endpoint": "v1/species/pansy_viola.json",
+      "image": "assets/images/pansy_viola.jpg"
+    },
+    {
+      "key": "hydrangea",
+      "category": "flowering",
+      "environment": "outdoor",
+      "difficulty": "intermediate",
+      "name": "アジサイ",
+      "name_en": "Bigleaf Hydrangea",
+      "aliases": [
+        "紫陽花",
+        "あじさい",
+        "ホンアジサイ"
+      ],
+      "scientific_name": "Hydrangea macrophylla",
+      "family_name": "アジサイ科",
+      "traits": [
+        "cold_tolerant",
+        "humidity_loving",
+        "shade_tolerant"
+      ],
+      "pet_safety_status": "toxic",
+      "soil_basis": "literature_and_tuning",
+      "endpoint": "v1/species/hydrangea.json",
+      "image": "assets/images/hydrangea.jpg"
+    },
+    {
+      "key": "marigold",
+      "category": "flowering",
+      "environment": "outdoor",
+      "difficulty": "beginner",
+      "name": "マリーゴールド",
+      "name_en": "French Marigold",
+      "aliases": [
+        "フレンチマリーゴールド",
+        "万寿菊",
+        "マンジュギク",
+        "紅黄草"
+      ],
+      "scientific_name": "Tagetes patula",
+      "family_name": "キク科",
+      "traits": [
+        "bright_light",
+        "drought_tolerant"
+      ],
+      "pet_safety_status": "caution",
+      "soil_basis": "literature_and_tuning",
+      "endpoint": "v1/species/marigold.json",
+      "image": "assets/images/marigold.jpg"
+    },
+    {
+      "key": "marguerite",
+      "category": "flowering",
+      "environment": "indoor_or_outdoor",
+      "difficulty": "beginner",
+      "name": "マーガレット",
+      "name_en": "Marguerite Daisy",
+      "aliases": [
+        "モクシュンギク",
+        "木春菊",
+        "アルギランセマム"
+      ],
+      "scientific_name": "Argyranthemum frutescens",
+      "family_name": "キク科",
+      "traits": [
+        "bright_light",
+        "drought_tolerant"
+      ],
+      "pet_safety_status": "toxic",
+      "soil_basis": "literature_and_tuning",
+      "endpoint": "v1/species/marguerite.json",
+      "image": "assets/images/marguerite.jpg"
+    },
+    {
+      "key": "north_pole",
+      "category": "flowering",
+      "environment": "outdoor",
+      "difficulty": "beginner",
+      "name": "ノースポール",
+      "name_en": "North Pole Daisy",
+      "aliases": [
+        "クリサンセマム・ノースポール",
+        "カンシロギク",
+        "寒白菊",
+        "Chrysanthemum paludosum"
+      ],
+      "scientific_name": "Leucanthemum paludosum",
+      "family_name": "キク科",
+      "traits": [
+        "cold_tolerant",
+        "bright_light"
+      ],
+      "pet_safety_status": "toxic",
+      "soil_basis": "literature_and_tuning",
+      "endpoint": "v1/species/north_pole.json",
+      "image": "assets/images/north_pole.jpg"
+    },
+    {
+      "key": "sasanqua",
+      "category": "flowering",
+      "environment": "outdoor",
+      "difficulty": "intermediate",
+      "name": "サザンカ（山茶花）",
+      "name_en": "Sasanqua Camellia",
+      "aliases": [
+        "サザンカ",
+        "山茶花",
+        "さざんか",
+        "姫椿"
+      ],
+      "scientific_name": "Camellia sasanqua",
+      "family_name": "ツバキ科",
+      "traits": [
+        "cold_tolerant",
+        "shade_tolerant"
+      ],
+      "pet_safety_status": "safe",
+      "soil_basis": "literature_and_tuning",
+      "endpoint": "v1/species/sasanqua.json",
+      "image": "assets/images/sasanqua.jpg"
+    },
+    {
+      "key": "petunia",
+      "category": "flowering",
+      "environment": "outdoor",
+      "difficulty": "beginner",
+      "name": "ペチュニア",
+      "name_en": "Petunia",
+      "aliases": [
+        "ツクバネアサガオ",
+        "衝羽根朝顔",
+        "サフィニア"
+      ],
+      "scientific_name": "Petunia × hybrida",
+      "family_name": "ナス科",
+      "traits": [
+        "bright_light",
+        "drought_tolerant"
+      ],
+      "pet_safety_status": "safe",
+      "soil_basis": "literature_and_tuning",
+      "endpoint": "v1/species/petunia.json",
+      "image": "assets/images/petunia.jpg"
+    },
+    {
+      "key": "poinsettia",
+      "category": "flowering",
+      "environment": "indoor",
+      "difficulty": "intermediate",
+      "name": "ポインセチア",
+      "name_en": "Poinsettia",
+      "aliases": [
+        "ショウジョウボク",
+        "猩々木",
+        "クリスマスフラワー"
+      ],
+      "scientific_name": "Euphorbia pulcherrima",
+      "family_name": "トウダイグサ科",
+      "traits": [
+        "drought_tolerant",
+        "bright_light"
+      ],
+      "pet_safety_status": "caution",
+      "soil_basis": "literature_and_tuning",
+      "endpoint": "v1/species/poinsettia.json",
+      "image": "assets/images/poinsettia.jpg"
+    },
+    {
+      "key": "miniature_rose",
+      "category": "flowering",
+      "environment": "outdoor",
+      "difficulty": "intermediate",
+      "name": "ミニバラ",
+      "name_en": "Miniature Rose",
+      "aliases": [
+        "ミニチュアローズ",
+        "ミニ薔薇",
+        "鉢植えバラ"
+      ],
+      "scientific_name": "Rosa chinensis",
+      "family_name": "バラ科",
+      "traits": [
+        "bright_light",
+        "cold_tolerant"
+      ],
+      "pet_safety_status": "safe",
+      "soil_basis": "literature_and_tuning",
+      "endpoint": "v1/species/miniature_rose.json",
+      "image": "assets/images/miniature_rose.jpg"
+    },
+    {
+      "key": "phalaenopsis",
+      "category": "flowering",
+      "environment": "indoor",
+      "difficulty": "intermediate",
+      "name": "胡蝶蘭（コチョウラン）",
+      "name_en": "Moth Orchid",
+      "aliases": [
+        "胡蝶蘭",
+        "コチョウラン",
+        "ミディ胡蝶蘭",
+        "ファレノプシス"
+      ],
+      "scientific_name": "Phalaenopsis aphrodite",
+      "family_name": "ラン科",
+      "traits": [
+        "drought_tolerant",
+        "shade_tolerant",
+        "humidity_loving"
+      ],
+      "pet_safety_status": "safe",
+      "soil_basis": "literature_and_tuning",
+      "endpoint": "v1/species/phalaenopsis.json",
+      "image": "assets/images/phalaenopsis.jpg"
+    },
+    {
+      "key": "osmanthus",
+      "category": "flowering",
+      "environment": "outdoor",
+      "difficulty": "intermediate",
+      "name": "キンモクセイ（金木犀）",
+      "name_en": "Sweet Osmanthus",
+      "aliases": [
+        "キンモクセイ",
+        "金木犀",
+        "桂花",
+        "Osmanthus fragrans var. aurantiacus"
+      ],
+      "scientific_name": "Osmanthus fragrans",
+      "family_name": "モクセイ科",
+      "traits": [
+        "cold_tolerant",
+        "bright_light"
+      ],
+      "pet_safety_status": "safe",
+      "soil_basis": "literature_and_tuning",
+      "endpoint": "v1/species/osmanthus.json",
+      "image": "assets/images/osmanthus.jpg"
+    },
+    {
+      "key": "geranium",
+      "category": "flowering",
+      "environment": "indoor_or_outdoor",
+      "difficulty": "beginner",
+      "name": "ゼラニウム",
+      "name_en": "Zonal Geranium",
+      "aliases": [
+        "テンジクアオイ",
+        "天竺葵",
+        "ペラルゴニウム",
+        "ゾナルゼラニウム"
+      ],
+      "scientific_name": "Pelargonium × hortorum",
+      "family_name": "フウロソウ科",
+      "traits": [
+        "drought_tolerant",
+        "bright_light"
+      ],
+      "pet_safety_status": "toxic",
+      "soil_basis": "literature_and_tuning",
+      "endpoint": "v1/species/geranium.json",
+      "image": "assets/images/geranium.jpg"
+    },
+    {
+      "key": "lemon_tree",
+      "category": "flowering",
+      "environment": "outdoor",
+      "difficulty": "intermediate",
+      "name": "レモン（鉢植え）",
+      "name_en": "Lemon Tree",
+      "aliases": [
+        "レモン",
+        "マイヤーレモン",
+        "リスボンレモン",
+        "檸檬",
+        "鉢植えレモン"
+      ],
+      "scientific_name": "Citrus × limon",
+      "family_name": "ミカン科",
+      "traits": [
+        "bright_light"
+      ],
+      "pet_safety_status": "toxic",
+      "soil_basis": "literature_and_tuning",
+      "endpoint": "v1/species/lemon_tree.json",
+      "image": "assets/images/lemon_tree.jpg"
+    },
+    {
+      "key": "hibiscus",
+      "category": "flowering",
+      "environment": "indoor_or_outdoor",
+      "difficulty": "beginner",
+      "name": "ハイビスカス",
+      "name_en": "Tropical Hibiscus",
+      "aliases": [
+        "ブッソウゲ",
+        "仏桑華",
+        "アカバナ"
+      ],
+      "scientific_name": "Hibiscus rosa-sinensis",
+      "family_name": "アオイ科",
+      "traits": [
+        "bright_light",
+        "humidity_loving"
+      ],
+      "pet_safety_status": "safe",
+      "soil_basis": "literature_and_tuning",
+      "endpoint": "v1/species/hibiscus.json",
+      "image": "assets/images/hibiscus.jpg"
+    },
+    {
+      "key": "ranunculus",
+      "category": "flowering",
+      "environment": "outdoor",
+      "difficulty": "intermediate",
+      "name": "ラナンキュラス",
+      "name_en": "Persian Buttercup",
+      "aliases": [
+        "ハナキンポウゲ",
+        "花金鳳花",
+        "ラナンキュラス・ラックス"
+      ],
+      "scientific_name": "Ranunculus asiaticus",
+      "family_name": "キンポウゲ科",
+      "traits": [
+        "cold_tolerant",
+        "bright_light"
+      ],
+      "pet_safety_status": "toxic",
+      "soil_basis": "literature_and_tuning",
+      "endpoint": "v1/species/ranunculus.json",
+      "image": "assets/images/ranunculus.jpg"
+    },
+    {
+      "key": "kalanchoe",
+      "category": "flowering",
+      "environment": "indoor_or_outdoor",
+      "difficulty": "beginner",
+      "name": "カランコエ（花カランコエ）",
+      "name_en": "Florist Kalanchoe",
+      "aliases": [
+        "カランコエ",
+        "ベニベンケイ",
+        "紅弁慶",
+        "カランコエ・ブロスフェルディアナ"
+      ],
+      "scientific_name": "Kalanchoe blossfeldiana",
+      "family_name": "ベンケイソウ科",
+      "traits": [
+        "drought_tolerant",
+        "bright_light"
+      ],
+      "pet_safety_status": "toxic",
+      "soil_basis": "literature_and_tuning",
+      "endpoint": "v1/species/kalanchoe.json",
+      "image": "assets/images/kalanchoe.jpg"
+    },
+    {
+      "key": "morning_glory",
+      "category": "flowering",
+      "environment": "outdoor",
+      "difficulty": "beginner",
+      "name": "朝顔（アサガオ）",
+      "name_en": "Japanese Morning Glory",
+      "aliases": [
+        "朝顔",
+        "アサガオ",
+        "牽牛花",
+        "ケニゴシ"
+      ],
+      "scientific_name": "Ipomoea nil",
+      "family_name": "ヒルガオ科",
+      "traits": [
+        "bright_light",
+        "humidity_loving"
+      ],
+      "pet_safety_status": "toxic",
+      "soil_basis": "literature_and_tuning",
+      "endpoint": "v1/species/morning_glory.json",
+      "image": "assets/images/morning_glory.jpg"
+    },
+    {
+      "key": "lavender",
+      "category": "herb",
+      "environment": "outdoor",
+      "difficulty": "intermediate",
+      "name": "ラベンダー",
+      "name_en": "English Lavender",
+      "aliases": [
+        "イングリッシュラベンダー",
+        "コモンラベンダー",
+        "真正ラベンダー"
+      ],
+      "scientific_name": "Lavandula angustifolia",
+      "family_name": "シソ科",
+      "traits": [
+        "drought_tolerant",
+        "cold_tolerant",
+        "bright_light"
+      ],
+      "pet_safety_status": "toxic",
+      "soil_basis": "literature_and_tuning",
+      "endpoint": "v1/species/lavender.json",
+      "image": "assets/images/lavender.jpg"
+    },
+    {
+      "key": "chamomile",
+      "category": "herb",
+      "environment": "outdoor",
+      "difficulty": "beginner",
+      "name": "カモミール",
+      "name_en": "German Chamomile",
+      "aliases": [
+        "ジャーマンカモミール",
+        "カミツレ",
+        "カモマイル"
+      ],
+      "scientific_name": "Matricaria chamomilla",
+      "family_name": "キク科",
+      "traits": [
+        "cold_tolerant",
+        "bright_light"
+      ],
+      "pet_safety_status": "toxic",
+      "soil_basis": "literature_and_tuning",
+      "endpoint": "v1/species/chamomile.json",
+      "image": "assets/images/chamomile.jpg"
+    },
+    {
+      "key": "rosemary",
+      "category": "herb",
+      "environment": "outdoor",
+      "difficulty": "beginner",
+      "name": "ローズマリー",
+      "name_en": "Rosemary",
+      "aliases": [
+        "マンネンロウ",
+        "Rosmarinus officinalis"
+      ],
+      "scientific_name": "Salvia rosmarinus",
+      "family_name": "シソ科",
+      "traits": [
+        "drought_tolerant",
+        "cold_tolerant",
+        "bright_light"
+      ],
+      "pet_safety_status": "safe",
+      "soil_basis": "literature_and_tuning",
+      "endpoint": "v1/species/rosemary.json",
+      "image": "assets/images/rosemary.jpg"
+    },
+    {
+      "key": "basil",
+      "category": "herb",
+      "environment": "indoor_or_outdoor",
+      "difficulty": "beginner",
+      "name": "バジル",
+      "name_en": "Sweet Basil",
+      "aliases": [
+        "スイートバジル",
+        "メボウキ",
+        "バジリコ"
+      ],
+      "scientific_name": "Ocimum basilicum",
+      "family_name": "シソ科",
+      "traits": [
+        "bright_light",
+        "humidity_loving"
+      ],
+      "pet_safety_status": "safe",
+      "soil_basis": "literature_and_tuning",
+      "endpoint": "v1/species/basil.json",
+      "image": "assets/images/basil.jpg"
+    },
+    {
+      "key": "mint",
+      "category": "herb",
+      "environment": "outdoor",
+      "difficulty": "beginner",
+      "name": "ミント",
+      "name_en": "Spearmint",
+      "aliases": [
+        "スペアミント",
+        "ハッカ",
+        "オランダハッカ"
+      ],
+      "scientific_name": "Mentha spicata",
+      "family_name": "シソ科",
+      "traits": [
+        "cold_tolerant",
+        "humidity_loving",
+        "shade_tolerant"
+      ],
+      "pet_safety_status": "toxic",
+      "soil_basis": "literature_and_tuning",
+      "endpoint": "v1/species/mint.json",
+      "image": "assets/images/mint.jpg"
+    },
+    {
+      "key": "jasmine",
+      "category": "herb",
+      "environment": "indoor_or_outdoor",
+      "difficulty": "intermediate",
+      "name": "ジャスミン（マツリカ）",
+      "name_en": "Arabian Jasmine",
+      "aliases": [
+        "マツリカ",
+        "茉莉花",
+        "アラビアンジャスミン",
+        "ジャスミン"
+      ],
+      "scientific_name": "Jasminum sambac",
+      "family_name": "モクセイ科",
+      "traits": [
+        "bright_light",
+        "humidity_loving"
+      ],
+      "pet_safety_status": "safe",
+      "soil_basis": "literature_and_tuning",
+      "endpoint": "v1/species/jasmine.json",
+      "image": "assets/images/jasmine.jpg"
+    },
+    {
+      "key": "thyme",
+      "category": "herb",
+      "environment": "outdoor",
+      "difficulty": "beginner",
+      "name": "タイム",
+      "name_en": "Common Thyme",
+      "aliases": [
+        "コモンタイム",
+        "タチジャコウソウ",
+        "立麝香草"
+      ],
+      "scientific_name": "Thymus vulgaris",
+      "family_name": "シソ科",
+      "traits": [
+        "drought_tolerant",
+        "cold_tolerant",
+        "bright_light"
+      ],
+      "pet_safety_status": "safe",
+      "soil_basis": "literature_and_tuning",
+      "endpoint": "v1/species/thyme.json",
+      "image": "assets/images/thyme.jpg"
+    },
+    {
+      "key": "italian_parsley",
+      "category": "herb",
+      "environment": "indoor_or_outdoor",
+      "difficulty": "beginner",
+      "name": "イタリアンパセリ",
+      "name_en": "Italian Flat-Leaf Parsley",
+      "aliases": [
+        "イタパセ",
+        "フラットリーフパセリ",
+        "オランダゼリ"
+      ],
+      "scientific_name": "Petroselinum crispum",
+      "family_name": "セリ科",
+      "traits": [
+        "cold_tolerant",
+        "shade_tolerant",
+        "humidity_loving"
+      ],
+      "pet_safety_status": "caution",
+      "soil_basis": "literature_and_tuning",
+      "endpoint": "v1/species/italian_parsley.json",
+      "image": "assets/images/italian_parsley.jpg"
+    },
+    {
+      "key": "lemon_balm",
+      "category": "herb",
+      "environment": "outdoor",
+      "difficulty": "beginner",
+      "name": "レモンバーム",
+      "name_en": "Lemon Balm",
+      "aliases": [
+        "メリッサ",
+        "コウスイハッカ",
+        "香水薄荷"
+      ],
+      "scientific_name": "Melissa officinalis",
+      "family_name": "シソ科",
+      "traits": [
+        "cold_tolerant",
+        "shade_tolerant",
+        "humidity_loving"
+      ],
+      "pet_safety_status": "safe",
+      "soil_basis": "literature_and_tuning",
+      "endpoint": "v1/species/lemon_balm.json",
+      "image": "assets/images/lemon_balm.jpg"
+    },
+    {
+      "key": "sage",
+      "category": "herb",
+      "environment": "outdoor",
+      "difficulty": "intermediate",
+      "name": "セージ（コモンセージ）",
+      "name_en": "Common Sage",
+      "aliases": [
+        "セージ",
+        "コモンセージ",
+        "ヤクヨウサルビア",
+        "薬用サルビア"
+      ],
+      "scientific_name": "Salvia officinalis",
+      "family_name": "シソ科",
+      "traits": [
+        "drought_tolerant",
+        "cold_tolerant",
+        "bright_light"
+      ],
+      "pet_safety_status": "safe",
+      "soil_basis": "literature_and_tuning",
+      "endpoint": "v1/species/sage.json",
+      "image": "assets/images/sage.jpg"
+    },
+    {
+      "key": "oregano",
+      "category": "herb",
+      "environment": "outdoor",
+      "difficulty": "beginner",
+      "name": "オレガノ",
+      "name_en": "Oregano",
+      "aliases": [
+        "ワイルドマジョラム",
+        "ハナハッカ",
+        "花薄荷"
+      ],
+      "scientific_name": "Origanum vulgare",
+      "family_name": "シソ科",
+      "traits": [
+        "drought_tolerant",
+        "cold_tolerant",
+        "bright_light"
+      ],
+      "pet_safety_status": "toxic",
+      "soil_basis": "literature_and_tuning",
+      "endpoint": "v1/species/oregano.json",
+      "image": "assets/images/oregano.jpg"
+    },
+    {
+      "key": "coriander",
+      "category": "herb",
+      "environment": "indoor_or_outdoor",
+      "difficulty": "beginner",
+      "name": "パクチー（コリアンダー）",
+      "name_en": "Coriander",
+      "aliases": [
+        "パクチー",
+        "コリアンダー",
+        "シャンツァイ",
+        "香菜",
+        "コエンドロ"
+      ],
+      "scientific_name": "Coriandrum sativum",
+      "family_name": "セリ科",
+      "traits": [
+        "cold_tolerant",
+        "humidity_loving"
+      ],
+      "pet_safety_status": "safe",
+      "soil_basis": "literature_and_tuning",
+      "endpoint": "v1/species/coriander.json",
+      "image": "assets/images/coriander.jpg"
+    },
+    {
+      "key": "lemongrass",
+      "category": "herb",
+      "environment": "indoor_or_outdoor",
+      "difficulty": "intermediate",
+      "name": "レモングラス",
+      "name_en": "Lemongrass",
+      "aliases": [
+        "ウェストインディアンレモングラス",
+        "檸檬草"
+      ],
+      "scientific_name": "Cymbopogon citratus",
+      "family_name": "イネ科",
+      "traits": [
+        "bright_light"
+      ],
+      "pet_safety_status": "toxic",
+      "soil_basis": "literature_and_tuning",
+      "endpoint": "v1/species/lemongrass.json",
+      "image": "assets/images/lemongrass.jpg"
+    },
+    {
+      "key": "dill",
+      "category": "herb",
+      "environment": "outdoor",
+      "difficulty": "beginner",
+      "name": "ディル",
+      "name_en": "Dill",
+      "aliases": [
+        "イノンド",
+        "蒔蘿",
+        "ディルウィード"
+      ],
+      "scientific_name": "Anethum graveolens",
+      "family_name": "セリ科",
+      "traits": [
+        "bright_light",
+        "cold_tolerant"
+      ],
+      "pet_safety_status": "safe",
+      "soil_basis": "literature_and_tuning",
+      "endpoint": "v1/species/dill.json",
+      "image": "assets/images/dill.jpg"
+    },
+    {
+      "key": "laurel",
+      "category": "herb",
+      "environment": "outdoor",
+      "difficulty": "beginner",
+      "name": "ローリエ（月桂樹）",
+      "name_en": "Bay Laurel",
+      "aliases": [
+        "ローリエ",
+        "月桂樹",
+        "ゲッケイジュ",
+        "ベイリーフ",
+        "ローレル"
+      ],
+      "scientific_name": "Laurus nobilis",
+      "family_name": "クスノキ科",
+      "traits": [
+        "drought_tolerant",
+        "cold_tolerant",
+        "bright_light"
+      ],
+      "pet_safety_status": "toxic",
+      "soil_basis": "literature_and_tuning",
+      "endpoint": "v1/species/laurel.json",
+      "image": "assets/images/laurel.jpg"
+    },
+    {
+      "key": "cherry_tomato",
+      "category": "vegetable",
+      "environment": "outdoor",
+      "difficulty": "intermediate",
+      "name": "ミニトマト",
+      "name_en": "Cherry Tomato",
+      "aliases": [
+        "プチトマト",
+        "トマト",
+        "ベランダトマト"
+      ],
+      "scientific_name": "Solanum lycopersicum",
+      "family_name": "ナス科",
+      "traits": [
+        "bright_light"
+      ],
+      "pet_safety_status": "toxic",
+      "soil_basis": "literature_and_tuning",
+      "endpoint": "v1/species/cherry_tomato.json",
+      "image": "assets/images/cherry_tomato.jpg"
+    },
+    {
+      "key": "shiso",
+      "category": "vegetable",
+      "environment": "outdoor",
+      "difficulty": "beginner",
+      "name": "大葉（青ジソ）",
+      "name_en": "Green Shiso",
+      "aliases": [
+        "青ジソ",
+        "シソ",
+        "青紫蘇",
+        "大葉"
+      ],
+      "scientific_name": "Perilla frutescens var. crispa",
+      "family_name": "シソ科",
+      "traits": [
+        "humidity_loving",
+        "shade_tolerant"
+      ],
+      "pet_safety_status": "caution",
+      "soil_basis": "literature_and_tuning",
+      "endpoint": "v1/species/shiso.json",
+      "image": "assets/images/shiso.jpg"
+    },
+    {
+      "key": "leaf_lettuce",
+      "category": "vegetable",
+      "environment": "indoor_or_outdoor",
+      "difficulty": "beginner",
+      "name": "リーフレタス",
+      "name_en": "Leaf Lettuce",
+      "aliases": [
+        "サニーレタス",
+        "ベビーリーフ",
+        "チシャ"
+      ],
+      "scientific_name": "Lactuca sativa",
+      "family_name": "キク科",
+      "traits": [
+        "cold_tolerant",
+        "shade_tolerant"
+      ],
+      "pet_safety_status": "safe",
+      "soil_basis": "literature_and_tuning",
+      "endpoint": "v1/species/leaf_lettuce.json",
+      "image": "assets/images/leaf_lettuce.jpg"
+    },
+    {
+      "key": "radish",
+      "category": "vegetable",
+      "environment": "indoor_or_outdoor",
+      "difficulty": "beginner",
+      "name": "ラディッシュ（二十日大根）",
+      "name_en": "Radish",
+      "aliases": [
+        "二十日大根",
+        "ハツカダイコン",
+        "赤丸二十日大根"
+      ],
+      "scientific_name": "Raphanus sativus",
+      "family_name": "アブラナ科",
+      "traits": [
+        "cold_tolerant",
+        "bright_light"
+      ],
+      "pet_safety_status": "safe",
+      "soil_basis": "literature_and_tuning",
+      "endpoint": "v1/species/radish.json",
+      "image": "assets/images/radish.jpg"
+    },
+    {
+      "key": "strawberry",
+      "category": "vegetable",
+      "environment": "outdoor",
+      "difficulty": "intermediate",
+      "name": "いちご（四季なり）",
+      "name_en": "Everbearing Strawberry",
+      "aliases": [
+        "イチゴ",
+        "苺",
+        "四季なりイチゴ",
+        "ベランダいちご"
+      ],
+      "scientific_name": "Fragaria × ananassa",
+      "family_name": "バラ科",
+      "traits": [
+        "cold_tolerant",
+        "bright_light"
+      ],
+      "pet_safety_status": "safe",
+      "soil_basis": "literature_and_tuning",
+      "endpoint": "v1/species/strawberry.json",
+      "image": "assets/images/strawberry.jpg"
+    },
+    {
+      "key": "okra",
+      "category": "vegetable",
+      "environment": "outdoor",
+      "difficulty": "beginner",
+      "name": "オクラ",
+      "name_en": "Okra",
+      "aliases": [
+        "秋葵",
+        "アメリカネリ",
+        "陸蓮根",
+        "オクラ（鉢植え）"
+      ],
+      "scientific_name": "Abelmoschus esculentus",
+      "family_name": "アオイ科",
+      "traits": [
+        "bright_light",
+        "drought_tolerant"
+      ],
+      "pet_safety_status": "safe",
+      "soil_basis": "literature_and_tuning",
+      "endpoint": "v1/species/okra.json",
+      "image": "assets/images/okra.jpg"
+    },
+    {
+      "key": "green_pepper",
+      "category": "vegetable",
+      "environment": "outdoor",
+      "difficulty": "beginner",
+      "name": "ピーマン",
+      "name_en": "Green Bell Pepper",
+      "aliases": [
+        "甘唐辛子",
+        "ベルペッパー",
+        "ピーマン（鉢植え）"
+      ],
+      "scientific_name": "Capsicum annuum",
+      "family_name": "ナス科",
+      "traits": [
+        "bright_light"
+      ],
+      "pet_safety_status": "caution",
+      "soil_basis": "literature_and_tuning",
+      "endpoint": "v1/species/green_pepper.json",
+      "image": "assets/images/green_pepper.jpg"
+    },
+    {
+      "key": "shishito",
+      "category": "vegetable",
+      "environment": "outdoor",
+      "difficulty": "beginner",
+      "name": "ししとう（獅子唐）",
+      "name_en": "Shishito Pepper",
+      "aliases": [
+        "シシトウ",
+        "シシトウガラシ",
+        "獅子唐辛子"
+      ],
+      "scientific_name": "Capsicum annuum",
+      "family_name": "ナス科",
+      "traits": [
+        "bright_light"
+      ],
+      "pet_safety_status": "caution",
+      "soil_basis": "literature_and_tuning",
+      "endpoint": "v1/species/shishito.json",
+      "image": "assets/images/shishito.jpg"
+    },
+    {
+      "key": "edamame",
+      "category": "vegetable",
+      "environment": "outdoor",
+      "difficulty": "beginner",
+      "name": "枝豆（エダマメ）",
+      "name_en": "Edamame",
+      "aliases": [
+        "エダマメ",
+        "大豆（未熟豆）",
+        "ベランダ枝豆"
+      ],
+      "scientific_name": "Glycine max",
+      "family_name": "マメ科",
+      "traits": [
+        "bright_light"
+      ],
+      "pet_safety_status": "caution",
+      "soil_basis": "literature_and_tuning",
+      "endpoint": "v1/species/edamame.json",
+      "image": "assets/images/edamame.jpg"
+    },
+    {
+      "key": "komatsuna",
+      "category": "vegetable",
+      "environment": "indoor_or_outdoor",
+      "difficulty": "beginner",
+      "name": "小松菜（コマツナ）",
+      "name_en": "Komatsuna",
+      "aliases": [
+        "コマツナ",
+        "冬菜",
+        "ウグイスナ",
+        "Japanese Mustard Spinach"
+      ],
+      "scientific_name": "Brassica rapa",
+      "family_name": "アブラナ科",
+      "traits": [
+        "cold_tolerant",
+        "shade_tolerant"
+      ],
+      "pet_safety_status": "safe",
+      "soil_basis": "literature_and_tuning",
+      "endpoint": "v1/species/komatsuna.json",
+      "image": "assets/images/komatsuna.jpg"
+    },
+    {
+      "key": "spinach",
+      "category": "vegetable",
+      "environment": "outdoor",
+      "difficulty": "beginner",
+      "name": "ほうれん草（ホウレンソウ）",
+      "name_en": "Spinach",
+      "aliases": [
+        "ホウレンソウ",
+        "法蓮草",
+        "サラダほうれん草"
+      ],
+      "scientific_name": "Spinacia oleracea",
+      "family_name": "ヒユ科",
+      "traits": [
+        "cold_tolerant",
+        "bright_light"
+      ],
+      "pet_safety_status": "caution",
+      "soil_basis": "literature_and_tuning",
+      "endpoint": "v1/species/spinach.json",
+      "image": "assets/images/spinach.jpg"
+    },
+    {
+      "key": "mizuna",
+      "category": "vegetable",
+      "environment": "indoor_or_outdoor",
+      "difficulty": "beginner",
+      "name": "水菜（ミズナ）",
+      "name_en": "Mizuna",
+      "aliases": [
+        "ミズナ",
+        "京菜",
+        "キョウナ",
+        "サラダ水菜"
+      ],
+      "scientific_name": "Brassica rapa",
+      "family_name": "アブラナ科",
+      "traits": [
+        "cold_tolerant",
+        "shade_tolerant"
+      ],
+      "pet_safety_status": "safe",
+      "soil_basis": "literature_and_tuning",
+      "endpoint": "v1/species/mizuna.json",
+      "image": "assets/images/mizuna.jpg"
+    },
+    {
+      "key": "green_onion",
+      "category": "vegetable",
+      "environment": "indoor_or_outdoor",
+      "difficulty": "beginner",
+      "name": "小ねぎ（万能ねぎ）",
+      "name_en": "Japanese Green Onion",
+      "aliases": [
+        "万能ねぎ",
+        "葉ねぎ",
+        "青ねぎ",
+        "九条細ねぎ",
+        "リボベジねぎ"
+      ],
+      "scientific_name": "Allium fistulosum",
+      "family_name": "ヒガンバナ科",
+      "traits": [
+        "cold_tolerant",
+        "drought_tolerant",
+        "bright_light"
+      ],
+      "pet_safety_status": "toxic",
+      "soil_basis": "literature_and_tuning",
+      "endpoint": "v1/species/green_onion.json",
+      "image": "assets/images/green_onion.jpg"
+    },
+    {
+      "key": "mini_carrot",
+      "category": "vegetable",
+      "environment": "outdoor",
+      "difficulty": "intermediate",
+      "name": "ミニニンジン（ベビーキャロット）",
+      "name_en": "Baby Carrot",
+      "aliases": [
+        "ミニニンジン",
+        "ベビーキャロット",
+        "ピッコロニンジン",
+        "丸ニンジン"
+      ],
+      "scientific_name": "Daucus carota",
+      "family_name": "セリ科",
+      "traits": [
+        "cold_tolerant",
+        "bright_light"
+      ],
+      "pet_safety_status": "safe",
+      "soil_basis": "literature_and_tuning",
+      "endpoint": "v1/species/mini_carrot.json",
+      "image": "assets/images/mini_carrot.jpg"
+    },
+    {
+      "key": "eggplant",
+      "category": "vegetable",
+      "environment": "outdoor",
+      "difficulty": "intermediate",
+      "name": "なす（鉢植え・中長ナス）",
+      "name_en": "Japanese Eggplant",
+      "aliases": [
+        "ナス",
+        "茄子",
+        "中長ナス",
+        "ベランダなす"
+      ],
+      "scientific_name": "Solanum melongena",
+      "family_name": "ナス科",
+      "traits": [
+        "bright_light",
+        "humidity_loving"
+      ],
+      "pet_safety_status": "toxic",
+      "soil_basis": "literature_and_tuning",
+      "endpoint": "v1/species/eggplant.json",
+      "image": "assets/images/eggplant.jpg"
+    },
+    {
+      "key": "echeveria",
+      "category": "succulent",
+      "environment": "indoor_or_outdoor",
+      "difficulty": "beginner",
+      "name": "エケベリア",
+      "name_en": "Echeveria",
+      "aliases": [
+        "月影",
+        "エレガンス",
+        "メキシカンスノーボール",
+        "エケベリア・エレガンス"
+      ],
+      "scientific_name": "Echeveria elegans",
+      "family_name": "ベンケイソウ科",
+      "traits": [
+        "drought_tolerant",
+        "bright_light"
+      ],
+      "pet_safety_status": "safe",
+      "soil_basis": "literature_and_tuning",
+      "endpoint": "v1/species/echeveria.json",
+      "image": "assets/images/echeveria.jpg"
+    },
+    {
+      "key": "haworthia",
+      "category": "succulent",
+      "environment": "indoor",
+      "difficulty": "beginner",
+      "name": "ハオルチア（オブツーサ）",
+      "name_en": "Haworthia",
+      "aliases": [
+        "オブツーサ",
+        "雫石",
+        "ハオルチア・クーペリー",
+        "窓多肉"
+      ],
+      "scientific_name": "Haworthia cooperi",
+      "family_name": "ツルボラン科",
+      "traits": [
+        "drought_tolerant",
+        "shade_tolerant"
+      ],
+      "pet_safety_status": "safe",
+      "soil_basis": "literature_and_tuning",
+      "endpoint": "v1/species/haworthia.json",
+      "image": "assets/images/haworthia.jpg"
+    },
+    {
+      "key": "jade_plant",
+      "category": "succulent",
+      "environment": "indoor_or_outdoor",
+      "difficulty": "beginner",
+      "name": "金のなる木（花月）",
+      "name_en": "Jade Plant",
+      "aliases": [
+        "金のなる木",
+        "花月",
+        "カゲツ",
+        "クラッスラ・オヴァータ",
+        "フチベニベンケイ"
+      ],
+      "scientific_name": "Crassula ovata",
+      "family_name": "ベンケイソウ科",
+      "traits": [
+        "drought_tolerant",
+        "bright_light"
+      ],
+      "pet_safety_status": "toxic",
+      "soil_basis": "literature_and_tuning",
+      "endpoint": "v1/species/jade_plant.json",
+      "image": "assets/images/jade_plant.jpg"
+    },
+    {
+      "key": "string_of_pearls",
+      "category": "succulent",
+      "environment": "indoor_or_outdoor",
+      "difficulty": "intermediate",
+      "name": "グリーンネックレス",
+      "name_en": "String of Pearls",
+      "aliases": [
+        "ミドリノスズ",
+        "緑の鈴",
+        "セネシオ・ロウレイアヌス",
+        "Senecio rowleyanus"
+      ],
+      "scientific_name": "Curio rowleyanus",
+      "family_name": "キク科",
+      "traits": [
+        "drought_tolerant",
+        "bright_light"
+      ],
+      "pet_safety_status": "toxic",
+      "soil_basis": "literature_and_tuning",
+      "endpoint": "v1/species/string_of_pearls.json",
+      "image": "assets/images/string_of_pearls.jpg"
+    },
+    {
+      "key": "golden_barrel_cactus",
+      "category": "succulent",
+      "environment": "indoor_or_outdoor",
+      "difficulty": "beginner",
+      "name": "金鯱（キンシャチ／玉サボテン）",
+      "name_en": "Golden Barrel Cactus",
+      "aliases": [
+        "金鯱",
+        "キンシャチ",
+        "玉サボテン",
+        "サボテン",
+        "エキノカクタス"
+      ],
+      "scientific_name": "Echinocactus grusonii",
+      "family_name": "サボテン科",
+      "traits": [
+        "drought_tolerant",
+        "bright_light"
+      ],
+      "pet_safety_status": "caution",
+      "soil_basis": "literature_and_tuning",
+      "endpoint": "v1/species/golden_barrel_cactus.json",
+      "image": "assets/images/golden_barrel_cactus.jpg"
+    },
+    {
+      "key": "aloe_vera",
+      "category": "succulent",
+      "environment": "indoor_or_outdoor",
+      "difficulty": "beginner",
+      "name": "アロエベラ",
+      "name_en": "Aloe Vera",
+      "aliases": [
+        "アロエ",
+        "シンアロエ",
+        "真アロエ",
+        "医者いらず"
+      ],
+      "scientific_name": "Aloe vera",
+      "family_name": "ツルボラン科",
+      "traits": [
+        "drought_tolerant",
+        "bright_light"
+      ],
+      "pet_safety_status": "toxic",
+      "soil_basis": "literature_and_tuning",
+      "endpoint": "v1/species/aloe_vera.json",
+      "image": "assets/images/aloe_vera.jpg"
+    },
+    {
+      "key": "sedum_rubrotinctum",
+      "category": "succulent",
+      "environment": "outdoor",
+      "difficulty": "beginner",
+      "name": "虹の玉（セダム）",
+      "name_en": "Jelly Bean Plant",
+      "aliases": [
+        "虹の玉",
+        "ニジノタマ",
+        "セダム",
+        "セダム・ルブロティンクツム"
+      ],
+      "scientific_name": "Sedum rubrotinctum",
+      "family_name": "ベンケイソウ科",
+      "traits": [
+        "drought_tolerant",
+        "cold_tolerant",
+        "bright_light"
+      ],
+      "pet_safety_status": "caution",
+      "soil_basis": "literature_and_tuning",
+      "endpoint": "v1/species/sedum_rubrotinctum.json",
+      "image": "assets/images/sedum_rubrotinctum.jpg"
+    },
+    {
+      "key": "bear_paw",
+      "category": "succulent",
+      "environment": "indoor_or_outdoor",
+      "difficulty": "intermediate",
+      "name": "熊童子（クマドウジ）",
+      "name_en": "Bear's Paw",
+      "aliases": [
+        "熊童子",
+        "クマドウジ",
+        "コチレドン",
+        "コチレドン・トメントサ"
+      ],
+      "scientific_name": "Cotyledon tomentosa",
+      "family_name": "ベンケイソウ科",
+      "traits": [
+        "drought_tolerant",
+        "bright_light"
+      ],
+      "pet_safety_status": "toxic",
+      "soil_basis": "literature_and_tuning",
+      "endpoint": "v1/species/bear_paw.json",
+      "image": "assets/images/bear_paw.jpg"
+    },
+    {
+      "key": "lithops",
+      "category": "succulent",
+      "environment": "indoor_or_outdoor",
+      "difficulty": "intermediate",
+      "name": "リトープス",
+      "name_en": "Living Stones",
+      "aliases": [
+        "生ける宝石",
+        "メセン",
+        "女仙",
+        "紫勲"
+      ],
+      "scientific_name": "Lithops lesliei",
+      "family_name": "ハマミズナ科",
+      "traits": [
+        "drought_tolerant",
+        "bright_light"
+      ],
+      "pet_safety_status": "safe",
+      "soil_basis": "literature_and_tuning",
+      "endpoint": "v1/species/lithops.json",
+      "image": "assets/images/lithops.jpg"
+    },
+    {
+      "key": "agave",
+      "category": "succulent",
+      "environment": "indoor_or_outdoor",
+      "difficulty": "beginner",
+      "name": "アガベ（チタノタ）",
+      "name_en": "Agave Titanota",
+      "aliases": [
+        "アガベ",
+        "チタノタ",
+        "リュウゼツラン",
+        "オテロイ"
+      ],
+      "scientific_name": "Agave titanota",
+      "family_name": "キジカクシ科",
+      "traits": [
+        "drought_tolerant",
+        "bright_light"
+      ],
+      "pet_safety_status": "toxic",
+      "soil_basis": "literature_and_tuning",
+      "endpoint": "v1/species/agave.json",
+      "image": "assets/images/agave.jpg"
+    },
+    {
+      "key": "aeonium_arboreum",
+      "category": "succulent",
+      "environment": "indoor_or_outdoor",
+      "difficulty": "beginner",
+      "name": "黒法師（アエオニウム）",
+      "name_en": "Black Rose Aeonium",
+      "aliases": [
+        "黒法師",
+        "クロホウシ",
+        "アエオニウム",
+        "サンシモン",
+        "ツヴァルトコップ"
+      ],
+      "scientific_name": "Aeonium arboreum",
+      "family_name": "ベンケイソウ科",
+      "traits": [
+        "drought_tolerant",
+        "bright_light"
+      ],
+      "pet_safety_status": "safe",
+      "soil_basis": "literature_and_tuning",
+      "endpoint": "v1/species/aeonium_arboreum.json",
+      "image": "assets/images/aeonium_arboreum.jpg"
+    },
+    {
+      "key": "pachypodium",
+      "category": "succulent",
+      "environment": "indoor_or_outdoor",
+      "difficulty": "advanced",
+      "name": "パキポディウム（グラキリス）",
+      "name_en": "Elephant's Foot",
+      "aliases": [
+        "パキポディウム",
+        "グラキリス",
+        "象牙宮",
+        "コーデックス",
+        "塊根植物"
+      ],
+      "scientific_name": "Pachypodium rosulatum",
+      "family_name": "キョウチクトウ科",
+      "traits": [
+        "drought_tolerant",
+        "bright_light"
+      ],
+      "pet_safety_status": "toxic",
+      "soil_basis": "literature_and_tuning",
+      "endpoint": "v1/species/pachypodium.json",
+      "image": "assets/images/pachypodium.jpg"
+    },
+    {
+      "key": "bunny_ears_cactus",
+      "category": "succulent",
+      "environment": "indoor_or_outdoor",
+      "difficulty": "beginner",
+      "name": "バニーカクタス（白桃扇）",
+      "name_en": "Bunny Ears Cactus",
+      "aliases": [
+        "バニーカクタス",
+        "白桃扇",
+        "ハクトウセン",
+        "ウチワサボテン",
+        "オプンチア"
+      ],
+      "scientific_name": "Opuntia microdasys",
+      "family_name": "サボテン科",
+      "traits": [
+        "drought_tolerant",
+        "bright_light"
+      ],
+      "pet_safety_status": "caution",
+      "soil_basis": "literature_and_tuning",
+      "endpoint": "v1/species/bunny_ears_cactus.json",
+      "image": "assets/images/bunny_ears_cactus.jpg"
+    },
+    {
+      "key": "columnar_cactus",
+      "category": "succulent",
+      "environment": "indoor_or_outdoor",
+      "difficulty": "beginner",
+      "name": "柱サボテン（鬼面角）",
+      "name_en": "Peruvian Apple Cactus",
+      "aliases": [
+        "柱サボテン",
+        "鬼面角",
+        "キメンカク",
+        "セレウス",
+        "ハシラサボテン"
+      ],
+      "scientific_name": "Cereus repandus",
+      "family_name": "サボテン科",
+      "traits": [
+        "drought_tolerant",
+        "bright_light"
+      ],
+      "pet_safety_status": "caution",
+      "soil_basis": "literature_and_tuning",
+      "endpoint": "v1/species/columnar_cactus.json",
+      "image": "assets/images/columnar_cactus.jpg"
+    },
+    {
+      "key": "christmas_cactus",
+      "category": "succulent",
+      "environment": "indoor_or_outdoor",
+      "difficulty": "beginner",
+      "name": "シャコバサボテン",
+      "name_en": "Thanksgiving Cactus",
+      "aliases": [
+        "デンマークカクタス",
+        "クリスマスカクタス",
+        "蟹葉サボテン",
+        "カニバサボテン",
+        "シュルンベルゲラ"
+      ],
+      "scientific_name": "Schlumbergera truncata",
+      "family_name": "サボテン科",
+      "traits": [
+        "shade_tolerant",
+        "humidity_loving"
+      ],
+      "pet_safety_status": "safe",
+      "soil_basis": "literature_and_tuning",
+      "endpoint": "v1/species/christmas_cactus.json",
+      "image": "assets/images/christmas_cactus.jpg"
+    },
+    {
+      "key": "panda_plant",
+      "category": "succulent",
+      "environment": "indoor_or_outdoor",
+      "difficulty": "beginner",
+      "name": "月兎耳（ツキトジ）",
+      "name_en": "Panda Plant",
+      "aliases": [
+        "月兎耳",
+        "ツキトジ",
+        "カランコエ・トメントサ",
+        "うさぎの耳"
+      ],
+      "scientific_name": "Kalanchoe tomentosa",
+      "family_name": "ベンケイソウ科",
+      "traits": [
+        "drought_tolerant",
+        "bright_light"
+      ],
+      "pet_safety_status": "toxic",
+      "soil_basis": "literature_and_tuning",
+      "endpoint": "v1/species/panda_plant.json",
+      "image": "assets/images/panda_plant.jpg"
+    },
+    {
+      "key": "string_of_hearts",
+      "category": "succulent",
+      "environment": "indoor_or_outdoor",
+      "difficulty": "beginner",
+      "name": "ハートカズラ（ラブチェーン）",
+      "name_en": "String of Hearts",
+      "aliases": [
+        "ハートカズラ",
+        "ラブチェーン",
+        "セロペギア・ウッディ",
+        "ロザリーバイン"
+      ],
+      "scientific_name": "Ceropegia woodii",
+      "family_name": "キョウチクトウ科",
+      "traits": [
+        "drought_tolerant",
+        "shade_tolerant"
+      ],
+      "pet_safety_status": "safe",
+      "soil_basis": "literature_and_tuning",
+      "endpoint": "v1/species/string_of_hearts.json",
+      "image": "assets/images/string_of_hearts.jpg"
+    },
+    {
+      "key": "euphorbia_obesa",
+      "category": "succulent",
+      "environment": "indoor_or_outdoor",
+      "difficulty": "intermediate",
+      "name": "ユーフォルビア・オベサ",
+      "name_en": "Baseball Plant",
+      "aliases": [
+        "オベサ",
+        "ユーフォルビア",
+        "ベースボールプラント",
+        "シンメトリカ"
+      ],
+      "scientific_name": "Euphorbia obesa",
+      "family_name": "トウダイグサ科",
+      "traits": [
+        "drought_tolerant",
+        "bright_light"
+      ],
+      "pet_safety_status": "toxic",
+      "soil_basis": "literature_and_tuning",
+      "endpoint": "v1/species/euphorbia_obesa.json",
+      "image": "assets/images/euphorbia_obesa.jpg"
+    },
+    {
+      "key": "gasteria",
+      "category": "succulent",
+      "environment": "indoor",
+      "difficulty": "beginner",
+      "name": "ガステリア",
+      "name_en": "Gasteria",
+      "aliases": [
+        "子宝",
+        "臥牛",
+        "ガギュウ",
+        "リトルワーティ",
+        "ガステリア・ビコロル"
+      ],
+      "scientific_name": "Gasteria bicolor",
+      "family_name": "ツルボラン科",
+      "traits": [
+        "drought_tolerant",
+        "shade_tolerant"
+      ],
+      "pet_safety_status": "safe",
+      "soil_basis": "literature_and_tuning",
+      "endpoint": "v1/species/gasteria.json",
+      "image": "assets/images/gasteria.jpg"
+    },
+    {
+      "key": "moon_cactus",
+      "category": "succulent",
+      "environment": "indoor",
+      "difficulty": "beginner",
+      "name": "緋牡丹（ヒボタン／カラーサボテン）",
+      "name_en": "Moon Cactus",
+      "aliases": [
+        "緋牡丹",
+        "ヒボタン",
+        "カラーサボテン",
+        "ギムノカリキウム",
+        "接ぎ木サボテン"
+      ],
+      "scientific_name": "Gymnocalycium mihanovichii",
+      "family_name": "サボテン科",
+      "traits": [
+        "drought_tolerant",
+        "bright_light"
+      ],
+      "pet_safety_status": "caution",
+      "soil_basis": "literature_and_tuning",
+      "endpoint": "v1/species/moon_cactus.json",
+      "image": "assets/images/moon_cactus.jpg"
+    }
+  ]
+}

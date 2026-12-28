@@ -1,0 +1,3813 @@
+{
+  "$schema": "../schema.json",
+  "api_version": "v1",
+  "name": "Nagi no Niwa Plant Open API",
+  "name_ja": "凪の庭 植物オープンデータ API",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "Data by Nagi no Niwa Plant Open API (CC BY 4.0)",
+  "updated_at": "2026-12-10",
+  "region": {
+    "country": "JP",
+    "area": "Honshu (indoor / balcony)",
+    "timezone": "Asia/Tokyo",
+    "note": "季節の月区分および育成基準は、営農・露地農家向けではなく、日本の本州における室内およびマンションのベランダ（鉢・プランター）での観葉植物・草花・ハーブ・家庭菜園管理を前提としています。各植物の推奨環境は species[].environment を参照してください。"
+  },
+  "category": {
+    "key": "foliage",
+    "name": "観葉植物",
+    "name_en": "Foliage Plants",
+    "count": 30
+  },
+  "seasons": {
+    "summer": [
+      6,
+      7,
+      8,
+      9
+    ],
+    "winter": [
+      12,
+      1,
+      2
+    ],
+    "default": [
+      3,
+      4,
+      5,
+      10,
+      11
+    ]
+  },
+  "basis_definitions": {
+    "measured_in_house": "実測ベース（M5Stack Unit Earth U019＋砂ポケット運用での実測値を基準に設定）",
+    "literature_and_tuning": "園芸資料＋運用調整（一般的な公開園芸情報と室内運用上の通知頻度調整に基づく暫定値）"
+  },
+  "sensor_calibration": {
+    "soil_moisture": {
+      "reference_sensor": "M5Stack Unit Earth (U019, resistive) with sand-pocket placement",
+      "adc_resolution_bits": 12,
+      "formula": "percent = clamp((raw - raw_dry) / (raw_wet - raw_dry) * 100, 0, 100)",
+      "reference_points": {
+        "raw_dry": 3745,
+        "raw_wet": 2020,
+        "note": "上記はESP32(GPIO32接続)＋砂ポケット構成時の参考値です。土壌水分%はセンサー機種・配線・用土に強く依存するため、他のセンサーや培養土で利用する場合は必ず乾燥時(0%)と湿潤時(100%)の2点校正を行ってください。"
+      }
+    }
+  },
+  "species": [
+    {
+      "key": "monstera",
+      "category": "foliage",
+      "environment": "indoor",
+      "difficulty": "beginner",
+      "traits": [
+        "shade_tolerant",
+        "humidity_loving"
+      ],
+      "name": "モンステラ",
+      "name_en": "Swiss Cheese Plant",
+      "aliases": [
+        "モンステラ・デリシオーサ"
+      ],
+      "scientific_name": "Monstera deliciosa",
+      "genus": "Monstera",
+      "family": "Araceae",
+      "taxonomy_ja": "サトイモ科モンステラ属",
+      "family_name": "サトイモ科",
+      "description": "本カタログの基準種（土壌水分は実測ベース）",
+      "care_tips": [
+        "直射日光を避け、明るい場所で育てましょう。",
+        "土の表面が乾いたら、たっぷり水やりをしましょう。",
+        "寒さに弱いため、冬は暖かい室内で管理しましょう。",
+        "春〜秋の生長期は、適量の液体肥料を与えると生長を促せます。"
+      ],
+      "thresholds": {
+        "temperature": {
+          "healthy_min": 18,
+          "healthy_max": 30,
+          "danger_min": 10,
+          "danger_max": 35,
+          "unit": "celsius",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "realtime",
+            "caution_delay_minutes": 30,
+            "needs_care_delay_minutes": 120,
+            "danger_immediate": true,
+            "reminder_after_hours": 6
+          }
+        },
+        "humidity": {
+          "healthy_min": 40,
+          "healthy_max": 70,
+          "needs_care_min": 20,
+          "needs_care_max": 70,
+          "unit": "percent",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "daily",
+            "evaluate_at_jst": "15:00",
+            "window": "24h",
+            "aggregate": "mean",
+            "notify_on": [
+              "needs_care"
+            ]
+          }
+        },
+        "illuminance": {
+          "healthy_min": 1000,
+          "healthy_max": 10000,
+          "caution_min": 500,
+          "unit": "lux",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "daily",
+            "evaluate_at_jst": "15:00",
+            "window": "24h",
+            "daytime_hours_jst": [
+              6,
+              18
+            ],
+            "aggregate": "mean",
+            "notify_on": [
+              "needs_care"
+            ]
+          }
+        },
+        "soil": {
+          "summer": {
+            "healthy": 40,
+            "needs_care": 20
+          },
+          "winter": {
+            "healthy": 30,
+            "needs_care": 15
+          },
+          "default": {
+            "healthy": 35,
+            "needs_care": 18
+          },
+          "unit": "percent",
+          "basis": "measured_in_house",
+          "evaluation": {
+            "mode": "realtime",
+            "seasonal": true,
+            "caution_delay_hours": 6,
+            "watering_relief_hours": 2,
+            "reminder_after_hours": 6
+          }
+        }
+      },
+      "season_highlights": {
+        "active_months": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "peak_label": "生長期：4〜10月 ／ 休眠期：12〜2月",
+        "note": "春〜秋にかけて特徴的な切れ込みのある新葉が次々と展開します。冬は生長が止まるため水やりを控えめにします。"
+      },
+      "pet_safety": {
+        "status": "toxic",
+        "dogs": "toxic",
+        "cats": "toxic",
+        "note": "葉や茎の樹液に不溶性シュウ酸カルシウムを含み、犬・猫が噛むと口腔刺激・よだれ・嘔吐の原因になります。ペットの届かない場所へ置いてください。"
+      }
+    },
+    {
+      "key": "pachira",
+      "category": "foliage",
+      "environment": "indoor",
+      "difficulty": "beginner",
+      "traits": [
+        "drought_tolerant",
+        "bright_light"
+      ],
+      "name": "パキラ",
+      "name_en": "Money Tree",
+      "aliases": [
+        "発財樹",
+        "カイエンナッツ"
+      ],
+      "scientific_name": "Pachira aquatica",
+      "genus": "Pachira",
+      "family": "Malvaceae",
+      "taxonomy_ja": "アオイ科パキラ属",
+      "family_name": "アオイ科",
+      "description": "乾燥に強い・水にも強い・寒さにやや弱い",
+      "care_tips": [
+        "直射日光を避け、明るい場所で育てましょう。",
+        "土の表面が乾いてから、たっぷり水やりをしましょう。",
+        "寒さに弱いため、冬は暖かい室内で管理しましょう。",
+        "春〜秋の生長期は、適量の肥料を与えると生長を促せます。"
+      ],
+      "thresholds": {
+        "temperature": {
+          "healthy_min": 15,
+          "healthy_max": 30,
+          "danger_min": 8,
+          "danger_max": 35,
+          "unit": "celsius",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "realtime",
+            "caution_delay_minutes": 30,
+            "needs_care_delay_minutes": 120,
+            "danger_immediate": true,
+            "reminder_after_hours": 6
+          }
+        },
+        "humidity": {
+          "healthy_min": 40,
+          "healthy_max": 70,
+          "needs_care_min": 20,
+          "needs_care_max": 70,
+          "unit": "percent",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "daily",
+            "evaluate_at_jst": "15:00",
+            "window": "24h",
+            "aggregate": "mean",
+            "notify_on": [
+              "needs_care"
+            ]
+          }
+        },
+        "illuminance": {
+          "healthy_min": 1500,
+          "healthy_max": 15000,
+          "caution_min": 700,
+          "unit": "lux",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "daily",
+            "evaluate_at_jst": "15:00",
+            "window": "24h",
+            "daytime_hours_jst": [
+              6,
+              18
+            ],
+            "aggregate": "mean",
+            "notify_on": [
+              "needs_care"
+            ]
+          }
+        },
+        "soil": {
+          "summer": {
+            "healthy": 35,
+            "needs_care": 18
+          },
+          "winter": {
+            "healthy": 20,
+            "needs_care": 10
+          },
+          "default": {
+            "healthy": 30,
+            "needs_care": 15
+          },
+          "unit": "percent",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "realtime",
+            "seasonal": true,
+            "caution_delay_hours": 6,
+            "watering_relief_hours": 2,
+            "reminder_after_hours": 6
+          }
+        }
+      },
+      "season_highlights": {
+        "active_months": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "peak_label": "生長期：4〜10月 ／ 休眠期：12〜2月",
+        "note": "春〜秋に鮮やかな新芽が勢いよく伸びます。植え替えや剪定は5〜7月の暖かい時期が適期です。"
+      },
+      "pet_safety": {
+        "status": "safe",
+        "dogs": "safe",
+        "cats": "safe",
+        "note": "犬・猫に対して一般的に無毒とされています。ただし大量に食べると消化不良を起こす場合があるため、いたずら防止の配慮は推奨します。"
+      }
+    },
+    {
+      "key": "sansevieria",
+      "category": "foliage",
+      "environment": "indoor",
+      "difficulty": "beginner",
+      "traits": [
+        "drought_tolerant",
+        "shade_tolerant"
+      ],
+      "name": "サンスベリア",
+      "name_en": "Snake Plant",
+      "aliases": [
+        "サンセベリア",
+        "トラノオ",
+        "Sansevieria trifasciata"
+      ],
+      "scientific_name": "Dracaena trifasciata",
+      "genus": "Dracaena",
+      "family": "Asparagaceae",
+      "taxonomy_ja": "キジカクシ科サンセベリア属",
+      "family_name": "キジカクシ科",
+      "description": "非常に乾燥・低照度に強い多肉質の観葉植物、冬はほぼ断水",
+      "care_tips": [
+        "明るい場所を好みますが、夏の強い直射日光には注意しましょう。",
+        "土がしっかり乾いてから、水やりをしましょう。",
+        "寒さに弱いため、冬は暖かい室内で管理しましょう。",
+        "春〜秋の生長期は、適量の肥料を与えましょう。"
+      ],
+      "thresholds": {
+        "temperature": {
+          "healthy_min": 20,
+          "healthy_max": 32,
+          "danger_min": 12,
+          "danger_max": 38,
+          "unit": "celsius",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "realtime",
+            "caution_delay_minutes": 30,
+            "needs_care_delay_minutes": 120,
+            "danger_immediate": true,
+            "reminder_after_hours": 6
+          }
+        },
+        "humidity": {
+          "healthy_min": 30,
+          "healthy_max": 65,
+          "needs_care_min": 15,
+          "needs_care_max": 65,
+          "unit": "percent",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "daily",
+            "evaluate_at_jst": "15:00",
+            "window": "24h",
+            "aggregate": "mean",
+            "notify_on": [
+              "needs_care"
+            ]
+          }
+        },
+        "illuminance": {
+          "healthy_min": 500,
+          "healthy_max": 20000,
+          "caution_min": 200,
+          "unit": "lux",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "daily",
+            "evaluate_at_jst": "15:00",
+            "window": "24h",
+            "daytime_hours_jst": [
+              6,
+              18
+            ],
+            "aggregate": "mean",
+            "notify_on": [
+              "needs_care"
+            ]
+          }
+        },
+        "soil": {
+          "summer": {
+            "healthy": 20,
+            "needs_care": 10
+          },
+          "winter": {
+            "healthy": 10,
+            "needs_care": 5
+          },
+          "default": {
+            "healthy": 15,
+            "needs_care": 8
+          },
+          "unit": "percent",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "realtime",
+            "seasonal": true,
+            "caution_delay_hours": 6,
+            "watering_relief_hours": 2,
+            "reminder_after_hours": 6
+          }
+        }
+      },
+      "season_highlights": {
+        "active_months": [
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "peak_label": "生長期：5〜9月 ／ 休眠・断水期：11〜3月",
+        "note": "気温が上がる5〜9月に新芽（子株）が伸びます。10℃に近づく冬は休眠するため、ほぼ断水して根腐れを防ぎます。"
+      },
+      "pet_safety": {
+        "status": "toxic",
+        "dogs": "toxic",
+        "cats": "toxic",
+        "note": "サポニンを含有しており、犬・猫が誤食すると嘔吐・吐き気・下痢の原因になることがあります。ペットの届かない場所で管理してください。"
+      }
+    },
+    {
+      "key": "pothos",
+      "category": "foliage",
+      "environment": "indoor",
+      "difficulty": "beginner",
+      "traits": [
+        "shade_tolerant",
+        "humidity_loving"
+      ],
+      "name": "ポトス",
+      "name_en": "Golden Pothos",
+      "aliases": [
+        "オウゴンカズラ"
+      ],
+      "scientific_name": "Epipremnum aureum",
+      "genus": "Epipremnum",
+      "family": "Araceae",
+      "taxonomy_ja": "サトイモ科ハブカズラ属",
+      "family_name": "サトイモ科",
+      "description": "多湿と水を好み、耐陰性も高い定番のつる性観葉植物",
+      "care_tips": [
+        "直射日光を避け、明るい場所で育てましょう。",
+        "土の表面が乾いたら、たっぷり水やりをしましょう。",
+        "寒さに弱いため、冬は暖かい室内で管理しましょう。",
+        "春〜秋の生長期は、適量の液体肥料を与えると生長を促せます。"
+      ],
+      "thresholds": {
+        "temperature": {
+          "healthy_min": 18,
+          "healthy_max": 30,
+          "danger_min": 10,
+          "danger_max": 35,
+          "unit": "celsius",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "realtime",
+            "caution_delay_minutes": 30,
+            "needs_care_delay_minutes": 120,
+            "danger_immediate": true,
+            "reminder_after_hours": 6
+          }
+        },
+        "humidity": {
+          "healthy_min": 45,
+          "healthy_max": 75,
+          "needs_care_min": 25,
+          "needs_care_max": 75,
+          "unit": "percent",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "daily",
+            "evaluate_at_jst": "15:00",
+            "window": "24h",
+            "aggregate": "mean",
+            "notify_on": [
+              "needs_care"
+            ]
+          }
+        },
+        "illuminance": {
+          "healthy_min": 700,
+          "healthy_max": 10000,
+          "caution_min": 300,
+          "unit": "lux",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "daily",
+            "evaluate_at_jst": "15:00",
+            "window": "24h",
+            "daytime_hours_jst": [
+              6,
+              18
+            ],
+            "aggregate": "mean",
+            "notify_on": [
+              "needs_care"
+            ]
+          }
+        },
+        "soil": {
+          "summer": {
+            "healthy": 45,
+            "needs_care": 22
+          },
+          "winter": {
+            "healthy": 30,
+            "needs_care": 15
+          },
+          "default": {
+            "healthy": 40,
+            "needs_care": 20
+          },
+          "unit": "percent",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "realtime",
+            "seasonal": true,
+            "caution_delay_hours": 6,
+            "watering_relief_hours": 2,
+            "reminder_after_hours": 6
+          }
+        }
+      },
+      "season_highlights": {
+        "active_months": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "peak_label": "生長期：4〜10月 ／ 休眠期：12〜2月",
+        "note": "春〜秋につるがよく伸び、挿し木や水挿しで簡単に増やせます。冬は水切れより過湿による根傷みに注意します。"
+      },
+      "pet_safety": {
+        "status": "toxic",
+        "dogs": "toxic",
+        "cats": "toxic",
+        "note": "サトイモ科特有のシュウ酸カルシウム結晶を含み、犬・猫が噛むと口内の痛み・腫れ・嘔吐の原因になります。吊り鉢など届かない配置が安全です。"
+      }
+    },
+    {
+      "key": "coffee_tree",
+      "category": "foliage",
+      "environment": "indoor",
+      "difficulty": "intermediate",
+      "traits": [
+        "humidity_loving"
+      ],
+      "name": "コーヒーの木",
+      "name_en": "Arabica Coffee Plant",
+      "aliases": [
+        "コーヒーノキ",
+        "アラビカコーヒー",
+        "珈琲の木"
+      ],
+      "scientific_name": "Coffea arabica",
+      "genus": "Coffea",
+      "family": "Rubiaceae",
+      "taxonomy_ja": "アカネ科コーヒーノキ属",
+      "family_name": "アカネ科",
+      "description": "つやのある深い緑の葉が特徴。明るい半日陰と高めの湿度を好み、寒さにやや弱い",
+      "care_tips": [
+        "強い直射日光は葉焼けの原因になるため、レースカーテン越しの明るい室内で育てましょう。",
+        "春〜秋は土の表面が乾いたらたっぷり水やりし、冬は控えめにして根腐れを防ぎましょう。",
+        "乾燥に弱いため、エアコンの風が直接当たらない場所を選び、こまめに葉水を与えると元気に育ちます。",
+        "寒さに弱いため、冬は10℃以上を保てる暖かい部屋で管理しましょう。"
+      ],
+      "thresholds": {
+        "temperature": {
+          "healthy_min": 18,
+          "healthy_max": 28,
+          "danger_min": 10,
+          "danger_max": 34,
+          "unit": "celsius",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "realtime",
+            "caution_delay_minutes": 30,
+            "needs_care_delay_minutes": 120,
+            "danger_immediate": true,
+            "reminder_after_hours": 6
+          }
+        },
+        "humidity": {
+          "healthy_min": 45,
+          "healthy_max": 75,
+          "needs_care_min": 25,
+          "needs_care_max": 75,
+          "unit": "percent",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "daily",
+            "evaluate_at_jst": "15:00",
+            "window": "24h",
+            "aggregate": "mean",
+            "notify_on": [
+              "needs_care"
+            ]
+          }
+        },
+        "illuminance": {
+          "healthy_min": 1200,
+          "healthy_max": 12000,
+          "caution_min": 600,
+          "unit": "lux",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "daily",
+            "evaluate_at_jst": "15:00",
+            "window": "24h",
+            "daytime_hours_jst": [
+              6,
+              18
+            ],
+            "aggregate": "mean",
+            "notify_on": [
+              "needs_care"
+            ]
+          }
+        },
+        "soil": {
+          "summer": {
+            "healthy": 45,
+            "needs_care": 22
+          },
+          "winter": {
+            "healthy": 28,
+            "needs_care": 14
+          },
+          "default": {
+            "healthy": 40,
+            "needs_care": 20
+          },
+          "unit": "percent",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "realtime",
+            "seasonal": true,
+            "caution_delay_hours": 6,
+            "watering_relief_hours": 2,
+            "reminder_after_hours": 6
+          }
+        }
+      },
+      "season_highlights": {
+        "active_months": [
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "peak_label": "生長期：5〜10月 ／ 休眠期：12〜2月",
+        "note": "春〜秋に光沢のある新葉が展開します。冬の低温と空気乾燥で葉先が茶色くなりやすいため、暖かい部屋と葉水管理がポイントです。"
+      },
+      "pet_safety": {
+        "status": "toxic",
+        "dogs": "toxic",
+        "cats": "toxic",
+        "note": "カフェイン関連成分を含むため、犬・猫が誤食すると嘔吐・下痢・落ち着きのなさ・心拍上昇の原因になることがあります。"
+      }
+    },
+    {
+      "key": "olive",
+      "category": "foliage",
+      "environment": "indoor",
+      "difficulty": "intermediate",
+      "traits": [
+        "drought_tolerant",
+        "cold_tolerant",
+        "bright_light"
+      ],
+      "name": "オリーブ",
+      "name_en": "Olive Tree",
+      "aliases": [
+        "オリーブの木",
+        "オリイブ"
+      ],
+      "scientific_name": "Olea europaea",
+      "genus": "Olea",
+      "family": "Oleaceae",
+      "taxonomy_ja": "モクセイ科オリーブ属",
+      "family_name": "モクセイ科",
+      "description": "銀緑色の細長い葉が美しい地中海原産の常緑樹。強い光・乾燥・低温に強い窓辺向け",
+      "care_tips": [
+        "日光を非常に好むため、室内では最も日当たりと風通しの良い窓辺に置きましょう。",
+        "過湿に弱いため、土がしっかり乾いてから鉢底から流れるまでたっぷり水やりをします。",
+        "耐寒性が高く冬越ししやすいですが、室内では蒸れを防ぐためサーキュレーター等で風を動かしましょう。",
+        "枝が伸びすぎたら春に軽く剪定すると、株元まで光が入り樹形が整います。"
+      ],
+      "thresholds": {
+        "temperature": {
+          "healthy_min": 10,
+          "healthy_max": 30,
+          "danger_min": 2,
+          "danger_max": 36,
+          "unit": "celsius",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "realtime",
+            "caution_delay_minutes": 30,
+            "needs_care_delay_minutes": 120,
+            "danger_immediate": true,
+            "reminder_after_hours": 6
+          }
+        },
+        "humidity": {
+          "healthy_min": 30,
+          "healthy_max": 65,
+          "needs_care_min": 20,
+          "needs_care_max": 70,
+          "unit": "percent",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "daily",
+            "evaluate_at_jst": "15:00",
+            "window": "24h",
+            "aggregate": "mean",
+            "notify_on": [
+              "needs_care"
+            ]
+          }
+        },
+        "illuminance": {
+          "healthy_min": 3000,
+          "healthy_max": 30000,
+          "caution_min": 1500,
+          "unit": "lux",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "daily",
+            "evaluate_at_jst": "15:00",
+            "window": "24h",
+            "daytime_hours_jst": [
+              6,
+              18
+            ],
+            "aggregate": "mean",
+            "notify_on": [
+              "needs_care"
+            ]
+          }
+        },
+        "soil": {
+          "summer": {
+            "healthy": 30,
+            "needs_care": 15
+          },
+          "winter": {
+            "healthy": 15,
+            "needs_care": 8
+          },
+          "default": {
+            "healthy": 25,
+            "needs_care": 12
+          },
+          "unit": "percent",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "realtime",
+            "seasonal": true,
+            "caution_delay_hours": 6,
+            "watering_relief_hours": 2,
+            "reminder_after_hours": 6
+          }
+        }
+      },
+      "season_highlights": {
+        "active_months": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "peak_label": "生長期：4〜10月 ／ 開花期：5〜6月",
+        "note": "春に新芽が動き出し、5〜6月に小さな白い花が咲きます。室内管理では日照不足になりやすいため、季節を問わず最も明るい窓辺が必須です。"
+      },
+      "pet_safety": {
+        "status": "safe",
+        "dogs": "safe",
+        "cats": "safe",
+        "note": "オリーブの葉や枝は犬・猫に対して一般的に無毒とされています（果実を与える場合も種は誤飲の危険があるため不可）。"
+      }
+    },
+    {
+      "key": "dracaena_fragrans",
+      "category": "foliage",
+      "environment": "indoor",
+      "difficulty": "beginner",
+      "traits": [
+        "shade_tolerant"
+      ],
+      "name": "幸福の木",
+      "name_en": "Corn Plant",
+      "aliases": [
+        "ドラセナ・フラグランス",
+        "ドラセナ・マッサンゲアナ",
+        "マッサンゲアナ"
+      ],
+      "scientific_name": "Dracaena fragrans",
+      "genus": "Dracaena",
+      "family": "Asparagaceae",
+      "taxonomy_ja": "キジカクシ科ドラセナ属",
+      "family_name": "キジカクシ科",
+      "description": "太い幹と明るい斑入りの葉で人気の定番観葉植物。耐陰性があり育てやすいが寒さに弱い",
+      "care_tips": [
+        "明るい日陰〜レースカーテン越しの柔らかい光を好み、直射日光による葉焼けを避けましょう。",
+        "春〜秋は土の表面が乾いたら水やりし、冬は乾燥気味に管理して根腐れを防ぎましょう。",
+        "寒さに弱いため、冬は窓際の冷気を避けて10℃以上の室内で管理します。",
+        "葉にホコリが溜まりやすいため、ときどき葉水と拭き取りを行うと光合成と害虫予防になります。"
+      ],
+      "thresholds": {
+        "temperature": {
+          "healthy_min": 18,
+          "healthy_max": 30,
+          "danger_min": 10,
+          "danger_max": 35,
+          "unit": "celsius",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "realtime",
+            "caution_delay_minutes": 30,
+            "needs_care_delay_minutes": 120,
+            "danger_immediate": true,
+            "reminder_after_hours": 6
+          }
+        },
+        "humidity": {
+          "healthy_min": 40,
+          "healthy_max": 70,
+          "needs_care_min": 20,
+          "needs_care_max": 70,
+          "unit": "percent",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "daily",
+            "evaluate_at_jst": "15:00",
+            "window": "24h",
+            "aggregate": "mean",
+            "notify_on": [
+              "needs_care"
+            ]
+          }
+        },
+        "illuminance": {
+          "healthy_min": 800,
+          "healthy_max": 10000,
+          "caution_min": 400,
+          "unit": "lux",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "daily",
+            "evaluate_at_jst": "15:00",
+            "window": "24h",
+            "daytime_hours_jst": [
+              6,
+              18
+            ],
+            "aggregate": "mean",
+            "notify_on": [
+              "needs_care"
+            ]
+          }
+        },
+        "soil": {
+          "summer": {
+            "healthy": 35,
+            "needs_care": 18
+          },
+          "winter": {
+            "healthy": 20,
+            "needs_care": 10
+          },
+          "default": {
+            "healthy": 30,
+            "needs_care": 15
+          },
+          "unit": "percent",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "realtime",
+            "seasonal": true,
+            "caution_delay_hours": 6,
+            "watering_relief_hours": 2,
+            "reminder_after_hours": 6
+          }
+        }
+      },
+      "season_highlights": {
+        "active_months": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "peak_label": "生長期：4〜10月 ／ 休眠期：12〜2月",
+        "note": "春〜秋に中心部から新しい葉が次々と開きます。寒さに弱いため、秋の冷え込みが始まったら早めに暖かい場所へ移動します。"
+      },
+      "pet_safety": {
+        "status": "toxic",
+        "dogs": "toxic",
+        "cats": "toxic",
+        "note": "ドラセナ属はサポニンを含み、犬・猫が誤食すると嘔吐・食欲低下・よだれ（特に猫では瞳孔散大等）を引き起こすことがあります。"
+      }
+    },
+    {
+      "key": "ficus_microcarpa",
+      "category": "foliage",
+      "environment": "indoor",
+      "difficulty": "beginner",
+      "traits": [
+        "drought_tolerant",
+        "bright_light"
+      ],
+      "name": "ガジュマル",
+      "name_en": "Chinese Banyan",
+      "aliases": [
+        "多幸の木",
+        "ニンジンガジュマル",
+        "フィカス・ミクロカルパ"
+      ],
+      "scientific_name": "Ficus microcarpa",
+      "genus": "Ficus",
+      "family": "Moraceae",
+      "taxonomy_ja": "クワ科フィカス属",
+      "family_name": "クワ科",
+      "description": "独特の太い気根と丈夫な性質で人気の観葉植物。明るい光と乾湿のメリハリを好む",
+      "care_tips": [
+        "光が大好きなため、室内の明るい窓辺で育てると葉が密に締まって育ちます。",
+        "幹に水分を蓄える性質があるため、土が乾いてからたっぷり水やりするメリハリが大切です。",
+        "冬は生長が緩やかになるため水やりを控えめにし、8℃を下回らない室内で管理しましょう。",
+        "ハダニ予防のため、空気が乾燥する時期は葉の裏にも軽く葉水を与えると効果的です。"
+      ],
+      "thresholds": {
+        "temperature": {
+          "healthy_min": 15,
+          "healthy_max": 32,
+          "danger_min": 8,
+          "danger_max": 36,
+          "unit": "celsius",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "realtime",
+            "caution_delay_minutes": 30,
+            "needs_care_delay_minutes": 120,
+            "danger_immediate": true,
+            "reminder_after_hours": 6
+          }
+        },
+        "humidity": {
+          "healthy_min": 40,
+          "healthy_max": 70,
+          "needs_care_min": 20,
+          "needs_care_max": 75,
+          "unit": "percent",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "daily",
+            "evaluate_at_jst": "15:00",
+            "window": "24h",
+            "aggregate": "mean",
+            "notify_on": [
+              "needs_care"
+            ]
+          }
+        },
+        "illuminance": {
+          "healthy_min": 1500,
+          "healthy_max": 18000,
+          "caution_min": 800,
+          "unit": "lux",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "daily",
+            "evaluate_at_jst": "15:00",
+            "window": "24h",
+            "daytime_hours_jst": [
+              6,
+              18
+            ],
+            "aggregate": "mean",
+            "notify_on": [
+              "needs_care"
+            ]
+          }
+        },
+        "soil": {
+          "summer": {
+            "healthy": 35,
+            "needs_care": 18
+          },
+          "winter": {
+            "healthy": 18,
+            "needs_care": 9
+          },
+          "default": {
+            "healthy": 30,
+            "needs_care": 15
+          },
+          "unit": "percent",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "realtime",
+            "seasonal": true,
+            "caution_delay_hours": 6,
+            "watering_relief_hours": 2,
+            "reminder_after_hours": 6
+          }
+        }
+      },
+      "season_highlights": {
+        "active_months": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "peak_label": "生長期：4〜10月 ／ 休眠期：12〜2月",
+        "note": "春〜秋の生長期は枝葉がよく茂り、5〜7月に強めの剪定をしてもすぐ芽吹きます。冬は水やりを減らして耐寒性を高めます。"
+      },
+      "pet_safety": {
+        "status": "toxic",
+        "dogs": "toxic",
+        "cats": "toxic",
+        "note": "フィカス属の白い樹液にフィシン等を含み、犬・猫が舐めたり噛んだりすると皮膚炎・口腔刺激・嘔吐の原因になります。"
+      }
+    },
+    {
+      "key": "ficus_umbellata",
+      "category": "foliage",
+      "environment": "indoor",
+      "difficulty": "intermediate",
+      "traits": [
+        "humidity_loving",
+        "bright_light"
+      ],
+      "name": "フィカス・ウンベラータ",
+      "name_en": "Ficus Umbellata",
+      "aliases": [
+        "ウンベラータ",
+        "ゴムの木"
+      ],
+      "scientific_name": "Ficus umbellata",
+      "genus": "Ficus",
+      "family": "Moraceae",
+      "taxonomy_ja": "クワ科フィカス属",
+      "family_name": "クワ科",
+      "description": "大きなハート型の葉で人気のインテリア観葉植物。明るい光と湿度を好み、冬の冷えで落葉しやすい",
+      "care_tips": [
+        "レースカーテン越しの明るい窓辺を好みます。日照不足が続くと葉が黄色くなり落ちやすくなります。",
+        "春〜秋の生長期は水をよく吸うため、土の表面が乾いたらたっぷり水やりをしましょう。",
+        "葉が大きいため乾燥やハダニ対策として、定期的な葉水と葉の拭き取りが効果的です。",
+        "急な温度低下で落葉しやすいため、冬は夜間も10℃以上を保てる暖かい室内で管理しましょう。"
+      ],
+      "thresholds": {
+        "temperature": {
+          "healthy_min": 18,
+          "healthy_max": 30,
+          "danger_min": 10,
+          "danger_max": 35,
+          "unit": "celsius",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "realtime",
+            "caution_delay_minutes": 30,
+            "needs_care_delay_minutes": 120,
+            "danger_immediate": true,
+            "reminder_after_hours": 6
+          }
+        },
+        "humidity": {
+          "healthy_min": 45,
+          "healthy_max": 75,
+          "needs_care_min": 25,
+          "needs_care_max": 75,
+          "unit": "percent",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "daily",
+            "evaluate_at_jst": "15:00",
+            "window": "24h",
+            "aggregate": "mean",
+            "notify_on": [
+              "needs_care"
+            ]
+          }
+        },
+        "illuminance": {
+          "healthy_min": 1400,
+          "healthy_max": 14000,
+          "caution_min": 700,
+          "unit": "lux",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "daily",
+            "evaluate_at_jst": "15:00",
+            "window": "24h",
+            "daytime_hours_jst": [
+              6,
+              18
+            ],
+            "aggregate": "mean",
+            "notify_on": [
+              "needs_care"
+            ]
+          }
+        },
+        "soil": {
+          "summer": {
+            "healthy": 42,
+            "needs_care": 20
+          },
+          "winter": {
+            "healthy": 25,
+            "needs_care": 12
+          },
+          "default": {
+            "healthy": 35,
+            "needs_care": 18
+          },
+          "unit": "percent",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "realtime",
+            "seasonal": true,
+            "caution_delay_hours": 6,
+            "watering_relief_hours": 2,
+            "reminder_after_hours": 6
+          }
+        }
+      },
+      "season_highlights": {
+        "active_months": [
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "peak_label": "生長期：5〜10月 ／ 休眠期：12〜2月",
+        "note": "暖かくなると大きなハート葉が勢いよく増えます。秋〜冬の急な冷え込みや環境変化で落葉しやすいため、温度差を減らすのがコツです。"
+      },
+      "pet_safety": {
+        "status": "toxic",
+        "dogs": "toxic",
+        "cats": "toxic",
+        "note": "剪定時などに出る白い樹液に刺激成分を含み、犬・猫の誤食で口腔刺激・よだれ・嘔吐を引き起こすことがあります。"
+      }
+    },
+    {
+      "key": "hedera_helix",
+      "category": "foliage",
+      "environment": "indoor",
+      "difficulty": "beginner",
+      "traits": [
+        "shade_tolerant",
+        "cold_tolerant"
+      ],
+      "name": "アイビー",
+      "name_en": "English Ivy",
+      "aliases": [
+        "ヘデラ",
+        "ヘデラ・ヘリックス",
+        "セイヨウキヅタ"
+      ],
+      "scientific_name": "Hedera helix",
+      "genus": "Hedera",
+      "family": "Araliaceae",
+      "taxonomy_ja": "ウコギ科キヅタ属",
+      "family_name": "ウコギ科",
+      "description": "耐寒性・耐陰性ともに非常に高く、初心者にも扱いやすいつる性観葉植物。夏の高温多湿に注意",
+      "care_tips": [
+        "耐陰性が高く室内のやや暗い場所でも育ちますが、斑入り品種は明るい場所の方が模様が綺麗に出ます。",
+        "耐寒性が非常に高く冬越しが容易な一方、真夏の高温多湿による蒸れは苦手なため風通しを確保しましょう。",
+        "土の表面が乾いたらたっぷり水やりし、受け皿に水を溜めっぱなしにしないようにします。",
+        "つるが伸びすぎたら節の少し上でカットすると、脇芽が増えてこんもり整います。"
+      ],
+      "thresholds": {
+        "temperature": {
+          "healthy_min": 10,
+          "healthy_max": 26,
+          "danger_min": 0,
+          "danger_max": 32,
+          "unit": "celsius",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "realtime",
+            "caution_delay_minutes": 30,
+            "needs_care_delay_minutes": 120,
+            "danger_immediate": true,
+            "reminder_after_hours": 6
+          }
+        },
+        "humidity": {
+          "healthy_min": 40,
+          "healthy_max": 70,
+          "needs_care_min": 20,
+          "needs_care_max": 75,
+          "unit": "percent",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "daily",
+            "evaluate_at_jst": "15:00",
+            "window": "24h",
+            "aggregate": "mean",
+            "notify_on": [
+              "needs_care"
+            ]
+          }
+        },
+        "illuminance": {
+          "healthy_min": 600,
+          "healthy_max": 10000,
+          "caution_min": 300,
+          "unit": "lux",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "daily",
+            "evaluate_at_jst": "15:00",
+            "window": "24h",
+            "daytime_hours_jst": [
+              6,
+              18
+            ],
+            "aggregate": "mean",
+            "notify_on": [
+              "needs_care"
+            ]
+          }
+        },
+        "soil": {
+          "summer": {
+            "healthy": 40,
+            "needs_care": 20
+          },
+          "winter": {
+            "healthy": 22,
+            "needs_care": 10
+          },
+          "default": {
+            "healthy": 35,
+            "needs_care": 18
+          },
+          "unit": "percent",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "realtime",
+            "seasonal": true,
+            "caution_delay_hours": 6,
+            "watering_relief_hours": 2,
+            "reminder_after_hours": 6
+          }
+        }
+      },
+      "season_highlights": {
+        "active_months": [
+          3,
+          4,
+          5,
+          6,
+          9,
+          10,
+          11
+        ],
+        "peak_label": "生長期：春（3〜6月）・秋（9〜11月）",
+        "note": "春と秋が最も勢いよく伸びる季節です。耐寒性が高く冬越しは容易な一方、真夏の蒸れとハダニ対策に注意します。"
+      },
+      "pet_safety": {
+        "status": "toxic",
+        "dogs": "toxic",
+        "cats": "toxic",
+        "note": "トリテルペノイドサポニンを含み、犬・猫が葉を誤食すると嘔吐・腹痛・下痢・よだれの原因になります。垂れ下がるつるに注意してください。"
+      }
+    },
+    {
+      "key": "ficus_elastica",
+      "category": "foliage",
+      "environment": "indoor",
+      "difficulty": "beginner",
+      "traits": [
+        "drought_tolerant",
+        "bright_light"
+      ],
+      "name": "ゴムの木（フィカス・エラスティカ）",
+      "name_en": "Rubber Plant",
+      "aliases": [
+        "ゴムの木",
+        "インドゴムの木",
+        "フィカス・エラスティカ",
+        "フィカス・バーガンディ"
+      ],
+      "scientific_name": "Ficus elastica",
+      "genus": "Ficus",
+      "family": "Moraceae",
+      "taxonomy_ja": "クワ科イチジク属",
+      "family_name": "クワ科",
+      "description": "肉厚で光沢のある大きな葉が存在感を放つ観葉植物の王道。耐陰性と乾燥への強さを備え、初心者でも育てやすい",
+      "care_tips": [
+        "レースカーテン越しの明るい室内で育てると葉の艶と厚みが保てます。暗い場所に長く置くと葉が落ちやすくなります。",
+        "過湿による根腐れを防ぐため、春〜秋は土の表面がしっかり乾いてから鉢底から流れるまでたっぷり水やりしましょう。",
+        "葉が大きくホコリが溜まりやすいため、ときどき濡らした柔らかい布で葉を拭くと光合成とハダニ予防に効果的です。",
+        "冬は8〜10℃以上の暖かい部屋に置き、水やりは土が中まで乾いてからさらに数日待つくらい控えめに管理します。"
+      ],
+      "thresholds": {
+        "temperature": {
+          "healthy_min": 15,
+          "healthy_max": 30,
+          "danger_min": 8,
+          "danger_max": 36,
+          "unit": "celsius",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "realtime",
+            "caution_delay_minutes": 30,
+            "needs_care_delay_minutes": 120,
+            "danger_immediate": true,
+            "reminder_after_hours": 6
+          }
+        },
+        "humidity": {
+          "healthy_min": 40,
+          "healthy_max": 70,
+          "needs_care_min": 20,
+          "needs_care_max": 85,
+          "unit": "percent",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "daily",
+            "evaluate_at_jst": "15:00",
+            "window": "24h",
+            "aggregate": "mean",
+            "notify_on": [
+              "needs_care"
+            ]
+          }
+        },
+        "illuminance": {
+          "healthy_min": 1500,
+          "healthy_max": 20000,
+          "caution_min": 700,
+          "unit": "lux",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "daily",
+            "evaluate_at_jst": "15:00",
+            "window": "24h",
+            "daytime_hours_jst": [
+              6,
+              18
+            ],
+            "aggregate": "mean",
+            "notify_on": [
+              "needs_care"
+            ]
+          }
+        },
+        "soil": {
+          "summer": {
+            "healthy": 38,
+            "needs_care": 18
+          },
+          "winter": {
+            "healthy": 20,
+            "needs_care": 10
+          },
+          "default": {
+            "healthy": 32,
+            "needs_care": 16
+          },
+          "unit": "percent",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "realtime",
+            "seasonal": true,
+            "caution_delay_hours": 6,
+            "watering_relief_hours": 2,
+            "reminder_after_hours": 6
+          }
+        }
+      },
+      "season_highlights": {
+        "active_months": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "peak_label": "生長期：4〜10月 ／ 休眠期：12〜2月",
+        "note": "暖かくなると先端の赤い葉鞘から次々と新葉が開きます。切り戻しや植え替えは5〜7月の生長期が適期です。"
+      },
+      "pet_safety": {
+        "status": "toxic",
+        "dogs": "toxic",
+        "cats": "toxic",
+        "note": "茎や葉を傷つけた際に出る白い樹液に刺激成分が含まれ、ASPCAでは犬・猫に有毒（皮膚炎、誤食時の嘔吐・よだれ・口内刺激）とされています。"
+      }
+    },
+    {
+      "key": "parlor_palm",
+      "category": "foliage",
+      "environment": "indoor",
+      "difficulty": "beginner",
+      "traits": [
+        "shade_tolerant",
+        "humidity_loving"
+      ],
+      "name": "テーブルヤシ",
+      "name_en": "Parlor Palm",
+      "aliases": [
+        "チャメドレア",
+        "チャメドレア・エレガンス",
+        "テーブルヤシ"
+      ],
+      "scientific_name": "Chamaedorea elegans",
+      "genus": "Chamaedorea",
+      "family": "Arecaceae",
+      "taxonomy_ja": "ヤシ科チャメドレア属",
+      "family_name": "ヤシ科",
+      "description": "涼しげな羽状の葉でデスクや棚に飾りやすい小型ヤシの定番。耐陰性が高く、犬・猫にも安全とされる人気種",
+      "care_tips": [
+        "耐陰性が高いため室内奥でも育ちますが、レースカーテン越しの柔らかな光が当たる場所だとより元気に育ちます（直射日光は葉焼けの原因）。",
+        "春〜秋は土の表面が乾いたらたっぷり水やりし、エアコンの風が直接当たらない場所に置きましょう。",
+        "空気が乾燥するとハダニが発生しやすいため、週に数回は葉の表裏へ霧吹きで葉水をすると美しい緑を保てます。",
+        "寒さにはやや弱いため、冬は10℃以上の室内で管理し、水やりを控えめにして根腐れを防ぎましょう。"
+      ],
+      "thresholds": {
+        "temperature": {
+          "healthy_min": 16,
+          "healthy_max": 28,
+          "danger_min": 8,
+          "danger_max": 35,
+          "unit": "celsius",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "realtime",
+            "caution_delay_minutes": 30,
+            "needs_care_delay_minutes": 120,
+            "danger_immediate": true,
+            "reminder_after_hours": 6
+          }
+        },
+        "humidity": {
+          "healthy_min": 45,
+          "healthy_max": 75,
+          "needs_care_min": 25,
+          "needs_care_max": 85,
+          "unit": "percent",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "daily",
+            "evaluate_at_jst": "15:00",
+            "window": "24h",
+            "aggregate": "mean",
+            "notify_on": [
+              "needs_care"
+            ]
+          }
+        },
+        "illuminance": {
+          "healthy_min": 800,
+          "healthy_max": 10000,
+          "caution_min": 300,
+          "unit": "lux",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "daily",
+            "evaluate_at_jst": "15:00",
+            "window": "24h",
+            "daytime_hours_jst": [
+              6,
+              18
+            ],
+            "aggregate": "mean",
+            "notify_on": [
+              "needs_care"
+            ]
+          }
+        },
+        "soil": {
+          "summer": {
+            "healthy": 42,
+            "needs_care": 20
+          },
+          "winter": {
+            "healthy": 25,
+            "needs_care": 12
+          },
+          "default": {
+            "healthy": 36,
+            "needs_care": 18
+          },
+          "unit": "percent",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "realtime",
+            "seasonal": true,
+            "caution_delay_hours": 6,
+            "watering_relief_hours": 2,
+            "reminder_after_hours": 6
+          }
+        }
+      },
+      "season_highlights": {
+        "active_months": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "peak_label": "生長期：4〜10月 ／ 休眠期：12〜2月",
+        "note": "生長が緩やかでコンパクトな姿を維持しやすいのが魅力です。春〜秋に緩効性肥料をごく控えめに与えると葉色が良くなります。"
+      },
+      "pet_safety": {
+        "status": "safe",
+        "dogs": "safe",
+        "cats": "safe",
+        "note": "テーブルヤシ（Chamaedorea elegans）はASPCAで犬・猫に対して無毒とされている、ペットと暮らす室内でも選びやすい観葉植物です（大量摂取による胃腸不調には注意）。"
+      }
+    },
+    {
+      "key": "yucca",
+      "category": "foliage",
+      "environment": "indoor_or_outdoor",
+      "difficulty": "beginner",
+      "traits": [
+        "drought_tolerant",
+        "cold_tolerant",
+        "bright_light"
+      ],
+      "name": "ユッカ（青年の木）",
+      "name_en": "Spineless Yucca",
+      "aliases": [
+        "ユッカ",
+        "青年の木",
+        "ユッカ・エレファンティペス",
+        "エレファンティペス"
+      ],
+      "scientific_name": "Yucca elephantipes",
+      "genus": "Yucca",
+      "family": "Asparagaceae",
+      "taxonomy_ja": "キジカクシ科ユッカ属",
+      "family_name": "キジカクシ科",
+      "description": "力強い木質幹と剣のように上向きに伸びる葉が人気の観葉植物。乾燥や寒さにも非常に強く、初心者でも長く育てられる",
+      "care_tips": [
+        "日当たりの良い明るい室内や軒下のベランダで育てると、葉が引き締まって力強く育ちます（光不足だと葉が垂れて徒長しやすい）。",
+        "乾燥に非常に強く過湿を嫌うため、土の中までしっかり乾いてから水やりし、受け皿の水は必ず捨てましょう。",
+        "耐寒性が高く0〜5℃程度まで耐えますが、室内管理では5℃以上を保つと冬も葉傷みを防げます。",
+        "冬は完全に休眠気味になるため、土が乾いてからさらに数日〜1週間ほど待ってごく控えめに水やりするのがコツです。"
+      ],
+      "thresholds": {
+        "temperature": {
+          "healthy_min": 10,
+          "healthy_max": 30,
+          "danger_min": 0,
+          "danger_max": 37,
+          "unit": "celsius",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "realtime",
+            "caution_delay_minutes": 30,
+            "needs_care_delay_minutes": 120,
+            "danger_immediate": true,
+            "reminder_after_hours": 6
+          }
+        },
+        "humidity": {
+          "healthy_min": 30,
+          "healthy_max": 65,
+          "needs_care_min": 15,
+          "needs_care_max": 80,
+          "unit": "percent",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "daily",
+            "evaluate_at_jst": "15:00",
+            "window": "24h",
+            "aggregate": "mean",
+            "notify_on": [
+              "needs_care"
+            ]
+          }
+        },
+        "illuminance": {
+          "healthy_min": 2000,
+          "healthy_max": 30000,
+          "caution_min": 800,
+          "unit": "lux",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "daily",
+            "evaluate_at_jst": "15:00",
+            "window": "24h",
+            "daytime_hours_jst": [
+              6,
+              18
+            ],
+            "aggregate": "mean",
+            "notify_on": [
+              "needs_care"
+            ]
+          }
+        },
+        "soil": {
+          "summer": {
+            "healthy": 30,
+            "needs_care": 15
+          },
+          "winter": {
+            "healthy": 15,
+            "needs_care": 8
+          },
+          "default": {
+            "healthy": 25,
+            "needs_care": 12
+          },
+          "unit": "percent",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "realtime",
+            "seasonal": true,
+            "caution_delay_hours": 6,
+            "watering_relief_hours": 2,
+            "reminder_after_hours": 6
+          }
+        }
+      },
+      "season_highlights": {
+        "active_months": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "peak_label": "生長期：4〜10月 ／ 休眠期：12〜2月",
+        "note": "春から秋にかけて中心から新葉が次々と伸びます。乾燥に強いため留守が多い方にも管理しやすい定番種です。"
+      },
+      "pet_safety": {
+        "status": "toxic",
+        "dogs": "toxic",
+        "cats": "toxic",
+        "note": "ステロイドサポニンを含み、ASPCAではユッカ属（Yucca）は犬・猫が摂取すると嘔吐・下痢を引き起こす有毒区分とされています。"
+      }
+    },
+    {
+      "key": "schefflera",
+      "category": "foliage",
+      "environment": "indoor_or_outdoor",
+      "difficulty": "beginner",
+      "traits": [
+        "shade_tolerant",
+        "cold_tolerant",
+        "drought_tolerant"
+      ],
+      "name": "シェフレラ（カポック）",
+      "name_en": "Dwarf Umbrella Tree",
+      "aliases": [
+        "シェフレラ",
+        "カポック",
+        "ホンコンカポック",
+        "ヤドリフカノキ"
+      ],
+      "scientific_name": "Schefflera arboricola",
+      "genus": "Schefflera",
+      "family": "Araliaceae",
+      "taxonomy_ja": "ウコギ科シェフレラ属",
+      "family_name": "ウコギ科",
+      "description": "傘状に広がる艶やかな葉が特徴の定番観葉植物。耐陰性・耐寒性・乾燥耐性のバランスが非常に良く初心者にも枯れにくい",
+      "care_tips": [
+        "明るい室内が理想ですが耐陰性も高く、レースカーテン越しの柔らかな光があれば元気に育ちます。",
+        "春〜秋は土の表面が乾いたら鉢底から流れるまでたっぷり水やりし、受け皿の水は必ず捨てましょう。",
+        "樹形が乱れたり伸びすぎたりしたら、5〜7月の暖かい時期に好みの高さで剪定すると脇芽が吹いてこんもり仕立て直せます。",
+        "寒さに比較的強く5℃前後まで耐えますが、冬は明るい室内で乾かし気味に管理すると葉落ちを防げます。"
+      ],
+      "thresholds": {
+        "temperature": {
+          "healthy_min": 12,
+          "healthy_max": 30,
+          "danger_min": 3,
+          "danger_max": 36,
+          "unit": "celsius",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "realtime",
+            "caution_delay_minutes": 30,
+            "needs_care_delay_minutes": 120,
+            "danger_immediate": true,
+            "reminder_after_hours": 6
+          }
+        },
+        "humidity": {
+          "healthy_min": 40,
+          "healthy_max": 70,
+          "needs_care_min": 20,
+          "needs_care_max": 85,
+          "unit": "percent",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "daily",
+            "evaluate_at_jst": "15:00",
+            "window": "24h",
+            "aggregate": "mean",
+            "notify_on": [
+              "needs_care"
+            ]
+          }
+        },
+        "illuminance": {
+          "healthy_min": 1000,
+          "healthy_max": 20000,
+          "caution_min": 400,
+          "unit": "lux",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "daily",
+            "evaluate_at_jst": "15:00",
+            "window": "24h",
+            "daytime_hours_jst": [
+              6,
+              18
+            ],
+            "aggregate": "mean",
+            "notify_on": [
+              "needs_care"
+            ]
+          }
+        },
+        "soil": {
+          "summer": {
+            "healthy": 38,
+            "needs_care": 18
+          },
+          "winter": {
+            "healthy": 20,
+            "needs_care": 10
+          },
+          "default": {
+            "healthy": 32,
+            "needs_care": 16
+          },
+          "unit": "percent",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "realtime",
+            "seasonal": true,
+            "caution_delay_hours": 6,
+            "watering_relief_hours": 2,
+            "reminder_after_hours": 6
+          }
+        }
+      },
+      "season_highlights": {
+        "active_months": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "peak_label": "生長期：4〜10月 ／ 休眠期：12〜2月",
+        "note": "暖かい季節に新芽が次々と展開し、剪定や挿し木による仕立て直しも容易な丈夫な観葉植物です。"
+      },
+      "pet_safety": {
+        "status": "toxic",
+        "dogs": "toxic",
+        "cats": "toxic",
+        "note": "不溶性シュウ酸カルシウム結晶とサポニンを含み、ASPCAでは犬・猫に有毒（口内刺激・よだれ・嘔吐・嚥下困難の原因）とされています。"
+      }
+    },
+    {
+      "key": "dracaena_marginata",
+      "category": "foliage",
+      "environment": "indoor",
+      "difficulty": "beginner",
+      "traits": [
+        "drought_tolerant",
+        "bright_light"
+      ],
+      "name": "ドラセナ・コンシンネ",
+      "name_en": "Madagascar Dragon Tree",
+      "aliases": [
+        "コンシンネ",
+        "ドラセナ・マルギナータ",
+        "真実の木",
+        "マジナータ"
+      ],
+      "scientific_name": "Dracaena marginata",
+      "genus": "Dracaena",
+      "family": "Asparagaceae",
+      "taxonomy_ja": "キジカクシ科ドラセナ属",
+      "family_name": "キジカクシ科",
+      "description": "細長い葉の縁に赤みが入るスタイリッシュな姿で人気の観葉植物。乾燥に強く、省スペースでも空間を引き締める",
+      "care_tips": [
+        "レースカーテン越しの明るい室内で育てると、葉の赤い縁取りが鮮やかに保てます（暗すぎると葉が垂れやすくなります）。",
+        "乾燥に強く過湿による根腐れを起こしやすいため、土が中までしっかり乾いてからたっぷり水やりしましょう。",
+        "乾燥した室内ではハダニが発生しやすいため、こまめに霧吹きで葉水を与えると葉先が茶色くなるのを防げます。",
+        "寒さにはやや弱いため、冬は10℃以上の暖かい部屋に置き、水やりを控えめにして管理します。"
+      ],
+      "thresholds": {
+        "temperature": {
+          "healthy_min": 15,
+          "healthy_max": 30,
+          "danger_min": 8,
+          "danger_max": 36,
+          "unit": "celsius",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "realtime",
+            "caution_delay_minutes": 30,
+            "needs_care_delay_minutes": 120,
+            "danger_immediate": true,
+            "reminder_after_hours": 6
+          }
+        },
+        "humidity": {
+          "healthy_min": 40,
+          "healthy_max": 70,
+          "needs_care_min": 20,
+          "needs_care_max": 85,
+          "unit": "percent",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "daily",
+            "evaluate_at_jst": "15:00",
+            "window": "24h",
+            "aggregate": "mean",
+            "notify_on": [
+              "needs_care"
+            ]
+          }
+        },
+        "illuminance": {
+          "healthy_min": 1500,
+          "healthy_max": 20000,
+          "caution_min": 600,
+          "unit": "lux",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "daily",
+            "evaluate_at_jst": "15:00",
+            "window": "24h",
+            "daytime_hours_jst": [
+              6,
+              18
+            ],
+            "aggregate": "mean",
+            "notify_on": [
+              "needs_care"
+            ]
+          }
+        },
+        "soil": {
+          "summer": {
+            "healthy": 35,
+            "needs_care": 18
+          },
+          "winter": {
+            "healthy": 18,
+            "needs_care": 9
+          },
+          "default": {
+            "healthy": 30,
+            "needs_care": 15
+          },
+          "unit": "percent",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "realtime",
+            "seasonal": true,
+            "caution_delay_hours": 6,
+            "watering_relief_hours": 2,
+            "reminder_after_hours": 6
+          }
+        }
+      },
+      "season_highlights": {
+        "active_months": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "peak_label": "生長期：4〜10月 ／ 休眠期：12〜2月",
+        "note": "暖かい時期に中心からシャープな新葉が展開します。古い下葉が自然に枯れ落ちるのは新陳代謝のため取り除いて整えます。"
+      },
+      "pet_safety": {
+        "status": "toxic",
+        "dogs": "toxic",
+        "cats": "toxic",
+        "note": "サポニンを含み、ASPCAではドラセナ属は犬・猫に有毒（嘔吐・よだれ・食欲不振、猫では瞳孔散大の恐れ）とされています。細長い葉は猫がかじりやすいため特に注意してください。"
+      }
+    },
+    {
+      "key": "strelitzia_nicolai",
+      "category": "foliage",
+      "environment": "indoor",
+      "difficulty": "beginner",
+      "traits": [
+        "bright_light",
+        "humidity_loving"
+      ],
+      "name": "オーガスタ",
+      "name_en": "Giant White Bird of Paradise",
+      "aliases": [
+        "ストレリチア・ニコライ",
+        "ストレリチア・オーガスタ",
+        "ニコライ",
+        "天国の白い鳥"
+      ],
+      "scientific_name": "Strelitzia nicolai",
+      "genus": "Strelitzia",
+      "family": "Strelitziaceae",
+      "taxonomy_ja": "バショウ科ストレリチア属",
+      "family_name": "バショウ科",
+      "description": "バナナの葉のように大きく優雅な葉を広げる南国リゾート風の人気観葉植物。明るいリビングのシンボルツリーに最適",
+      "care_tips": [
+        "日当たりの良い明るい窓辺（真夏の強い直射日光はレースカーテン越し）で育てると、茎が間延びせず美しい葉姿になります。",
+        "春〜秋の生長期は大きな葉から蒸散する水分が多いため、土の表面が乾いたら鉢底から流れるまでたっぷり水やりしましょう。",
+        "葉が大きくホコリやハダニがつきやすいため、こまめに霧吹きで葉水をし、柔らかい布で葉を拭くと艶が保てます。",
+        "耐寒性は比較的あり5℃程度まで耐えますが、冬は10℃以上の明るい室内で水やりを控えめに管理すると安心です。"
+      ],
+      "thresholds": {
+        "temperature": {
+          "healthy_min": 15,
+          "healthy_max": 30,
+          "danger_min": 5,
+          "danger_max": 36,
+          "unit": "celsius",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "realtime",
+            "caution_delay_minutes": 30,
+            "needs_care_delay_minutes": 120,
+            "danger_immediate": true,
+            "reminder_after_hours": 6
+          }
+        },
+        "humidity": {
+          "healthy_min": 45,
+          "healthy_max": 75,
+          "needs_care_min": 25,
+          "needs_care_max": 85,
+          "unit": "percent",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "daily",
+            "evaluate_at_jst": "15:00",
+            "window": "24h",
+            "aggregate": "mean",
+            "notify_on": [
+              "needs_care"
+            ]
+          }
+        },
+        "illuminance": {
+          "healthy_min": 2000,
+          "healthy_max": 25000,
+          "caution_min": 800,
+          "unit": "lux",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "daily",
+            "evaluate_at_jst": "15:00",
+            "window": "24h",
+            "daytime_hours_jst": [
+              6,
+              18
+            ],
+            "aggregate": "mean",
+            "notify_on": [
+              "needs_care"
+            ]
+          }
+        },
+        "soil": {
+          "summer": {
+            "healthy": 42,
+            "needs_care": 20
+          },
+          "winter": {
+            "healthy": 22,
+            "needs_care": 10
+          },
+          "default": {
+            "healthy": 36,
+            "needs_care": 18
+          },
+          "unit": "percent",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "realtime",
+            "seasonal": true,
+            "caution_delay_hours": 6,
+            "watering_relief_hours": 2,
+            "reminder_after_hours": 6
+          }
+        }
+      },
+      "season_highlights": {
+        "active_months": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "peak_label": "生長期：4〜10月 ／ 休眠期：12〜2月",
+        "note": "暖かい季節に中心からドリル状の新葉が立ち上がり、ゆっくりと大きく開きます。自然な風で葉に切れ込みが入るのも特徴です。"
+      },
+      "pet_safety": {
+        "status": "toxic",
+        "dogs": "toxic",
+        "cats": "toxic",
+        "note": "ASPCAではストレリチア属（Bird of Paradise）は犬・猫に対して有毒（軽度〜中等度の吐き気・嘔吐・眠気の原因）とされています。"
+      }
+    },
+    {
+      "key": "everfresh",
+      "category": "foliage",
+      "environment": "indoor",
+      "difficulty": "intermediate",
+      "traits": [
+        "bright_light",
+        "humidity_loving"
+      ],
+      "name": "エバーフレッシュ",
+      "name_en": "Everfresh",
+      "aliases": [
+        "アカサヤネムノキ",
+        "ネムノキ",
+        "コジョバ",
+        "Pithecellobium confertum"
+      ],
+      "scientific_name": "Cojoba arborea",
+      "genus": "Cojoba",
+      "family": "Fabaceae",
+      "taxonomy_ja": "マメ科コジョバ属（旧ピテケロビウム属）",
+      "family_name": "マメ科",
+      "description": "涼しげな細かい葉が夜になると閉じる就眠運動で大人気の観葉植物。水切れに非常に敏感で土壌水分管理との相性が抜群",
+      "care_tips": [
+        "レースカーテン越しの明るい室内で育てます。光が不足すると枝が間延びし、葉がパラパラ落ちやすくなります。",
+        "水切れに非常に敏感で、日中に葉が閉じてきたら水不足のサインです。春〜秋は土の表面が乾いたらたっぷり水やりしましょう。",
+        "エアコンの乾燥風を嫌うため直接風が当たらない場所に置き、こまめに霧吹きで葉水すると繊細な葉を美しく保てます。",
+        "寒さにはやや弱いため、冬は10℃以上の暖かい部屋に置き、水やりはやや控えめに管理します。"
+      ],
+      "thresholds": {
+        "temperature": {
+          "healthy_min": 18,
+          "healthy_max": 30,
+          "danger_min": 8,
+          "danger_max": 36,
+          "unit": "celsius",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "realtime",
+            "caution_delay_minutes": 30,
+            "needs_care_delay_minutes": 120,
+            "danger_immediate": true,
+            "reminder_after_hours": 6
+          }
+        },
+        "humidity": {
+          "healthy_min": 45,
+          "healthy_max": 75,
+          "needs_care_min": 25,
+          "needs_care_max": 85,
+          "unit": "percent",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "daily",
+            "evaluate_at_jst": "15:00",
+            "window": "24h",
+            "aggregate": "mean",
+            "notify_on": [
+              "needs_care"
+            ]
+          }
+        },
+        "illuminance": {
+          "healthy_min": 1500,
+          "healthy_max": 20000,
+          "caution_min": 700,
+          "unit": "lux",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "daily",
+            "evaluate_at_jst": "15:00",
+            "window": "24h",
+            "daytime_hours_jst": [
+              6,
+              18
+            ],
+            "aggregate": "mean",
+            "notify_on": [
+              "needs_care"
+            ]
+          }
+        },
+        "soil": {
+          "summer": {
+            "healthy": 48,
+            "needs_care": 24
+          },
+          "winter": {
+            "healthy": 28,
+            "needs_care": 14
+          },
+          "default": {
+            "healthy": 42,
+            "needs_care": 20
+          },
+          "unit": "percent",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "realtime",
+            "seasonal": true,
+            "caution_delay_hours": 6,
+            "watering_relief_hours": 2,
+            "reminder_after_hours": 6
+          }
+        }
+      },
+      "season_highlights": {
+        "active_months": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "peak_label": "生長期：4〜10月 ／ 開花期：5〜9月 ／ 休眠期：12〜2月",
+        "note": "暖かい時期に薄茶色の繊細な新芽が次々伸び、環境が合うと春〜夏に淡黄色の丸い綿毛状の花を咲かせます。"
+      },
+      "pet_safety": {
+        "status": "caution",
+        "dogs": "caution",
+        "cats": "caution",
+        "note": "ASPCA公式リストに明確な掲載がないマメ科植物のため安全側に倒して注意区分としています。特に結実時の赤いさや・種子の誤食には注意してください。"
+      }
+    },
+    {
+      "key": "anthurium",
+      "category": "foliage",
+      "environment": "indoor",
+      "difficulty": "intermediate",
+      "traits": [
+        "humidity_loving",
+        "shade_tolerant"
+      ],
+      "name": "アンスリウム",
+      "name_en": "Flamingo Flower",
+      "aliases": [
+        "ベニウチワ",
+        "紅団扇",
+        "オオベニウチワ",
+        "アンスリューム"
+      ],
+      "scientific_name": "Anthurium andraeanum",
+      "genus": "Anthurium",
+      "family": "Araceae",
+      "taxonomy_ja": "サトイモ科ベニウチワ属",
+      "family_name": "サトイモ科",
+      "description": "艶やかな赤いハート形の仏炎苞が室内を華やかに彩る定番種。暖かさと高い空中湿度を保てば長く花を楽しめる",
+      "care_tips": [
+        "直射日光を避け、レースカーテン越しの明るい室内で育てると花色と葉の艶が美しく保てます。",
+        "着生植物の性質を持ち根の過湿を嫌うため、土の表面が乾いてから水やりし、受け皿の水は必ず捨てましょう。",
+        "高い空中湿度を好むため、日中に霧吹きで葉水を与えると元気に育ちます（花への直接散布はシミになりやすいため控えめに）。",
+        "寒さに弱いため、冬は12〜15℃以上を保てる暖かい室内で管理し、夜間の窓辺の冷え込みを避けましょう。"
+      ],
+      "thresholds": {
+        "temperature": {
+          "healthy_min": 18,
+          "healthy_max": 28,
+          "danger_min": 10,
+          "danger_max": 35,
+          "unit": "celsius",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "realtime",
+            "caution_delay_minutes": 30,
+            "needs_care_delay_minutes": 120,
+            "danger_immediate": true,
+            "reminder_after_hours": 6
+          }
+        },
+        "humidity": {
+          "healthy_min": 55,
+          "healthy_max": 80,
+          "needs_care_min": 30,
+          "needs_care_max": 90,
+          "unit": "percent",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "daily",
+            "evaluate_at_jst": "15:00",
+            "window": "24h",
+            "aggregate": "mean",
+            "notify_on": [
+              "needs_care"
+            ]
+          }
+        },
+        "illuminance": {
+          "healthy_min": 1200,
+          "healthy_max": 15000,
+          "caution_min": 500,
+          "unit": "lux",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "daily",
+            "evaluate_at_jst": "15:00",
+            "window": "24h",
+            "daytime_hours_jst": [
+              6,
+              18
+            ],
+            "aggregate": "mean",
+            "notify_on": [
+              "needs_care"
+            ]
+          }
+        },
+        "soil": {
+          "summer": {
+            "healthy": 42,
+            "needs_care": 20
+          },
+          "winter": {
+            "healthy": 24,
+            "needs_care": 12
+          },
+          "default": {
+            "healthy": 36,
+            "needs_care": 18
+          },
+          "unit": "percent",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "realtime",
+            "seasonal": true,
+            "caution_delay_hours": 6,
+            "watering_relief_hours": 2,
+            "reminder_after_hours": 6
+          }
+        }
+      },
+      "season_highlights": {
+        "active_months": [
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "peak_label": "開花期：5〜10月（暖かい室内は周年） ／ 休眠期：12〜2月",
+        "note": "ひとつの仏炎苞が2〜3か月ほど長持ちします。花色が緑っぽく褪せてきたら花茎の付け根から切り落とすと株の体力を保てます。"
+      },
+      "pet_safety": {
+        "status": "toxic",
+        "dogs": "toxic",
+        "cats": "toxic",
+        "note": "不溶性シュウ酸カルシウム結晶を含み、ASPCAでは犬・猫に有毒（口内刺激・強い灼熱感・よだれ・嘔吐・嚥下困難の原因）とされています。"
+      }
+    },
+    {
+      "key": "calathea",
+      "category": "foliage",
+      "environment": "indoor",
+      "difficulty": "intermediate",
+      "traits": [
+        "shade_tolerant",
+        "humidity_loving"
+      ],
+      "name": "カラテア",
+      "name_en": "Peacock Plant",
+      "aliases": [
+        "カラテア・マコヤナ",
+        "ゴエペルティア",
+        "クジャクヤバネ",
+        "Calathea makoyana"
+      ],
+      "scientific_name": "Goeppertia makoyana",
+      "genus": "Goeppertia",
+      "family": "Marantaceae",
+      "taxonomy_ja": "クズウコン科ゴエペルティア属（旧カラテア属）",
+      "family_name": "クズウコン科",
+      "description": "筆で描いたような優美な葉模様と夜に葉が立ち上がる休眠運動が魅力。耐陰性が高く犬・猫にも安全とされる人気種",
+      "care_tips": [
+        "強い直射日光を嫌うため、レースカーテン越しの柔らかな光が当たる明るい室内で育てましょう。",
+        "高湿度を強く好むため、空気が乾燥すると葉先が丸まったり茶色くなったりします。こまめに葉水と加湿を心がけてください。",
+        "春〜秋は水切れさせないよう土の表面が乾いたらたっぷり水やりし、受け皿の水は必ず捨てて根腐れを防ぎます。",
+        "寒さに弱いため、冬は12〜15℃以上の暖かい室内で管理し、冷たい水道水ではなく常温の水を与えましょう。"
+      ],
+      "thresholds": {
+        "temperature": {
+          "healthy_min": 18,
+          "healthy_max": 28,
+          "danger_min": 10,
+          "danger_max": 34,
+          "unit": "celsius",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "realtime",
+            "caution_delay_minutes": 30,
+            "needs_care_delay_minutes": 120,
+            "danger_immediate": true,
+            "reminder_after_hours": 6
+          }
+        },
+        "humidity": {
+          "healthy_min": 55,
+          "healthy_max": 80,
+          "needs_care_min": 35,
+          "needs_care_max": 90,
+          "unit": "percent",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "daily",
+            "evaluate_at_jst": "15:00",
+            "window": "24h",
+            "aggregate": "mean",
+            "notify_on": [
+              "needs_care"
+            ]
+          }
+        },
+        "illuminance": {
+          "healthy_min": 800,
+          "healthy_max": 10000,
+          "caution_min": 350,
+          "unit": "lux",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "daily",
+            "evaluate_at_jst": "15:00",
+            "window": "24h",
+            "daytime_hours_jst": [
+              6,
+              18
+            ],
+            "aggregate": "mean",
+            "notify_on": [
+              "needs_care"
+            ]
+          }
+        },
+        "soil": {
+          "summer": {
+            "healthy": 48,
+            "needs_care": 24
+          },
+          "winter": {
+            "healthy": 28,
+            "needs_care": 14
+          },
+          "default": {
+            "healthy": 42,
+            "needs_care": 20
+          },
+          "unit": "percent",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "realtime",
+            "seasonal": true,
+            "caution_delay_hours": 6,
+            "watering_relief_hours": 2,
+            "reminder_after_hours": 6
+          }
+        }
+      },
+      "season_highlights": {
+        "active_months": [
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "peak_label": "生長期：5〜10月 ／ 休眠期：12〜2月",
+        "note": "暖かい時期にくるくると巻いた新葉が株元から立ち上がって開きます。夜間は葉が上向きに閉じる可愛らしい変化も楽しめます。"
+      },
+      "pet_safety": {
+        "status": "safe",
+        "dogs": "safe",
+        "cats": "safe",
+        "note": "カラテア（Goeppertia / Calathea makoyana）はASPCAで犬・猫に対して無毒とされている、ペットと暮らす室内でも安心な観葉植物です。"
+      }
+    },
+    {
+      "key": "boston_fern",
+      "category": "foliage",
+      "environment": "indoor_or_outdoor",
+      "difficulty": "beginner",
+      "traits": [
+        "shade_tolerant",
+        "humidity_loving"
+      ],
+      "name": "ボストンファーン（タマシダ）",
+      "name_en": "Boston Fern",
+      "aliases": [
+        "ボストンファーン",
+        "タマシダ",
+        "ネフロレピス",
+        "セイヨウタマシダ"
+      ],
+      "scientific_name": "Nephrolepis exaltata",
+      "genus": "Nephrolepis",
+      "family": "Nephrolepidaceae",
+      "taxonomy_ja": "ツルシダ科タマシダ属",
+      "family_name": "ツルシダ科",
+      "description": "噴水のように優雅に垂れる瑞々しい葉が人気のシダ系代表種。耐陰性が高く、犬・猫にも無毒でハンギングや棚置きに最適",
+      "care_tips": [
+        "レースカーテン越しの明るい室内や、直射日光の当たらない明るい日陰で育てましょう（強い直射日光は葉焼けします）。",
+        "水と高い空中湿度が大好きなため、春〜秋は土の表面が乾いたらたっぷり水やりし、毎日〜数日おきに葉水すると美しく保てます。",
+        "空気が極端に乾燥したり水切れしたりすると小さな葉がパラパラ落ちやすいため、エアコンの風が当たらない場所を選びましょう。",
+        "冬は5〜8℃以上の明るい室内で管理し、土が乾いてから2〜3日待って水やりする程度に少し控えます。"
+      ],
+      "thresholds": {
+        "temperature": {
+          "healthy_min": 15,
+          "healthy_max": 28,
+          "danger_min": 5,
+          "danger_max": 34,
+          "unit": "celsius",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "realtime",
+            "caution_delay_minutes": 30,
+            "needs_care_delay_minutes": 120,
+            "danger_immediate": true,
+            "reminder_after_hours": 6
+          }
+        },
+        "humidity": {
+          "healthy_min": 55,
+          "healthy_max": 80,
+          "needs_care_min": 35,
+          "needs_care_max": 90,
+          "unit": "percent",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "daily",
+            "evaluate_at_jst": "15:00",
+            "window": "24h",
+            "aggregate": "mean",
+            "notify_on": [
+              "needs_care"
+            ]
+          }
+        },
+        "illuminance": {
+          "healthy_min": 800,
+          "healthy_max": 12000,
+          "caution_min": 350,
+          "unit": "lux",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "daily",
+            "evaluate_at_jst": "15:00",
+            "window": "24h",
+            "daytime_hours_jst": [
+              6,
+              18
+            ],
+            "aggregate": "mean",
+            "notify_on": [
+              "needs_care"
+            ]
+          }
+        },
+        "soil": {
+          "summer": {
+            "healthy": 52,
+            "needs_care": 26
+          },
+          "winter": {
+            "healthy": 32,
+            "needs_care": 16
+          },
+          "default": {
+            "healthy": 46,
+            "needs_care": 22
+          },
+          "unit": "percent",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "realtime",
+            "seasonal": true,
+            "caution_delay_hours": 6,
+            "watering_relief_hours": 2,
+            "reminder_after_hours": 6
+          }
+        }
+      },
+      "season_highlights": {
+        "active_months": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "peak_label": "生長期：4〜10月 ／ 休眠期：12〜2月",
+        "note": "春から秋にかけて中心からぜんまい状の新芽が次々と立ち上がり、ボリューム満点の美しい葉姿に育ちます。"
+      },
+      "pet_safety": {
+        "status": "safe",
+        "dogs": "safe",
+        "cats": "safe",
+        "note": "ボストンファーン（Nephrolepis exaltata）はASPCAで犬・猫に対して無毒とされている、ペットと暮らす室内でも安心なシダ植物です。"
+      }
+    },
+    {
+      "key": "ficus_benjamina",
+      "category": "foliage",
+      "environment": "indoor",
+      "difficulty": "intermediate",
+      "traits": [
+        "bright_light"
+      ],
+      "name": "フィカス・ベンジャミン",
+      "name_en": "Weeping Fig",
+      "aliases": [
+        "ベンジャミン",
+        "ベンジャミナ",
+        "シダレガジュマル",
+        "ベンジャミン・バロック"
+      ],
+      "scientific_name": "Ficus benjamina",
+      "genus": "Ficus",
+      "family": "Moraceae",
+      "taxonomy_ja": "クワ科イチジク属",
+      "family_name": "クワ科",
+      "description": "細やかで艶のある葉が枝垂れるように茂る定番の室内ツリー。急な環境変化や冷え込みで落葉しやすく温度・光管理向き",
+      "care_tips": [
+        "年間を通じてレースカーテン越しの明るい室内で育てます。置き場所や光量が急に変わると一時的に葉を落とす性質があるため定位置管理が理想です。",
+        "春〜秋は土の表面がしっかり乾いたら鉢底から流れるまでたっぷり水やりし、受け皿の水は必ず捨てましょう。",
+        "エアコンの風が直接当たると葉が乾燥して落葉やハダニの原因になるため、ときどき霧吹きで葉水すると艶が保てます。",
+        "寒さにはやや弱いため、冬は10℃以上の暖かい部屋に置き、水やりを控えめにして根腐れを防ぎましょう。"
+      ],
+      "thresholds": {
+        "temperature": {
+          "healthy_min": 16,
+          "healthy_max": 30,
+          "danger_min": 8,
+          "danger_max": 36,
+          "unit": "celsius",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "realtime",
+            "caution_delay_minutes": 30,
+            "needs_care_delay_minutes": 120,
+            "danger_immediate": true,
+            "reminder_after_hours": 6
+          }
+        },
+        "humidity": {
+          "healthy_min": 45,
+          "healthy_max": 70,
+          "needs_care_min": 25,
+          "needs_care_max": 85,
+          "unit": "percent",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "daily",
+            "evaluate_at_jst": "15:00",
+            "window": "24h",
+            "aggregate": "mean",
+            "notify_on": [
+              "needs_care"
+            ]
+          }
+        },
+        "illuminance": {
+          "healthy_min": 1800,
+          "healthy_max": 22000,
+          "caution_min": 700,
+          "unit": "lux",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "daily",
+            "evaluate_at_jst": "15:00",
+            "window": "24h",
+            "daytime_hours_jst": [
+              6,
+              18
+            ],
+            "aggregate": "mean",
+            "notify_on": [
+              "needs_care"
+            ]
+          }
+        },
+        "soil": {
+          "summer": {
+            "healthy": 40,
+            "needs_care": 20
+          },
+          "winter": {
+            "healthy": 22,
+            "needs_care": 10
+          },
+          "default": {
+            "healthy": 34,
+            "needs_care": 16
+          },
+          "unit": "percent",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "realtime",
+            "seasonal": true,
+            "caution_delay_hours": 6,
+            "watering_relief_hours": 2,
+            "reminder_after_hours": 6
+          }
+        }
+      },
+      "season_highlights": {
+        "active_months": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "peak_label": "生長期：4〜10月 ／ 休眠期：12〜2月",
+        "note": "春に明るい黄緑色の新芽が一斉に吹き出します。樹形を整える剪定は5〜7月の生長期に行うとよく芽吹きます。"
+      },
+      "pet_safety": {
+        "status": "toxic",
+        "dogs": "toxic",
+        "cats": "toxic",
+        "note": "茎や葉を傷つけた際に出る白い樹液に刺激成分を含み、ASPCAでは犬・猫に有毒（皮膚炎・口内刺激・よだれ・嘔吐の原因）とされています。"
+      }
+    },
+    {
+      "key": "spathiphyllum",
+      "category": "foliage",
+      "environment": "indoor",
+      "difficulty": "beginner",
+      "traits": [
+        "shade_tolerant",
+        "humidity_loving"
+      ],
+      "name": "スパティフィラム",
+      "name_en": "Peace Lily",
+      "aliases": [
+        "ササウチワ",
+        "笹団扇",
+        "ピースリリー",
+        "スパティフィラム・ワリシー"
+      ],
+      "scientific_name": "Spathiphyllum wallisii",
+      "genus": "Spathiphyllum",
+      "family": "Araceae",
+      "taxonomy_ja": "サトイモ科スパティフィラム属",
+      "family_name": "サトイモ科",
+      "description": "純白の仏炎苞と濃緑の葉のコントラストが上品な室内定番種。耐陰性が高く、水切れすると葉を垂らして教えてくれる",
+      "care_tips": [
+        "強い直射日光は葉焼けの原因になるため、レースカーテン越しの明るい室内や明るい日陰で育てましょう。",
+        "水を好む性質で、水切れすると葉全体がぐったり垂れてサインを出します。春〜秋は土の表面が乾いたらたっぷり水やりします。",
+        "花を咲かせるには適度な明るさが必要なため、葉ばかり茂って花が咲かないときは少し明るい窓辺へ寄せてみてください。",
+        "寒さにはやや弱いため、冬は10〜12℃以上の暖かい室内で水やりをやや控えめに管理し、ときどき葉水で湿度を補います。"
+      ],
+      "thresholds": {
+        "temperature": {
+          "healthy_min": 18,
+          "healthy_max": 28,
+          "danger_min": 10,
+          "danger_max": 35,
+          "unit": "celsius",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "realtime",
+            "caution_delay_minutes": 30,
+            "needs_care_delay_minutes": 120,
+            "danger_immediate": true,
+            "reminder_after_hours": 6
+          }
+        },
+        "humidity": {
+          "healthy_min": 50,
+          "healthy_max": 75,
+          "needs_care_min": 30,
+          "needs_care_max": 85,
+          "unit": "percent",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "daily",
+            "evaluate_at_jst": "15:00",
+            "window": "24h",
+            "aggregate": "mean",
+            "notify_on": [
+              "needs_care"
+            ]
+          }
+        },
+        "illuminance": {
+          "healthy_min": 800,
+          "healthy_max": 12000,
+          "caution_min": 350,
+          "unit": "lux",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "daily",
+            "evaluate_at_jst": "15:00",
+            "window": "24h",
+            "daytime_hours_jst": [
+              6,
+              18
+            ],
+            "aggregate": "mean",
+            "notify_on": [
+              "needs_care"
+            ]
+          }
+        },
+        "soil": {
+          "summer": {
+            "healthy": 48,
+            "needs_care": 24
+          },
+          "winter": {
+            "healthy": 28,
+            "needs_care": 14
+          },
+          "default": {
+            "healthy": 42,
+            "needs_care": 20
+          },
+          "unit": "percent",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "realtime",
+            "seasonal": true,
+            "caution_delay_hours": 6,
+            "watering_relief_hours": 2,
+            "reminder_after_hours": 6
+          }
+        }
+      },
+      "season_highlights": {
+        "active_months": [
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "peak_label": "開花期：5〜10月 ／ 休眠期：12〜2月",
+        "note": "初夏から秋にかけて清楚な白い花を次々と咲かせます。花が緑色に変化したら花茎の根元から切ると株が長持ちします。"
+      },
+      "pet_safety": {
+        "status": "toxic",
+        "dogs": "toxic",
+        "cats": "toxic",
+        "note": "不溶性シュウ酸カルシウム結晶を含み、ASPCAでは犬・猫に有毒（強い口内刺激・よだれ・嘔吐・嚥下困難の原因）とされています。"
+      }
+    },
+    {
+      "key": "peperomia",
+      "category": "foliage",
+      "environment": "indoor",
+      "difficulty": "beginner",
+      "traits": [
+        "drought_tolerant",
+        "shade_tolerant"
+      ],
+      "name": "ペペロミア",
+      "name_en": "Watermelon Peperomia",
+      "aliases": [
+        "スイカペペ",
+        "ペペロミア・アルギレイア",
+        "サダソウ",
+        "ペペロミア・オブツシフォリア"
+      ],
+      "scientific_name": "Peperomia argyreia",
+      "genus": "Peperomia",
+      "family": "Piperaceae",
+      "taxonomy_ja": "コショウ科サダソウ属",
+      "family_name": "コショウ科",
+      "description": "スイカのような銀緑の縞模様と肉厚な葉が可愛らしい卓上観葉植物。コンパクトで乾燥に強く、犬・猫にも安全で人気",
+      "care_tips": [
+        "レースカーテン越しの明るい室内が最適です。直射日光は葉焼けの原因になり、暗すぎると縞模様がぼやけやすくなります。",
+        "多肉質の葉に水を蓄えるため過湿に弱いです。土の中までしっかり乾いてから水やりし、受け皿の水は必ず捨てましょう。",
+        "エアコンの風が直接当たらない場所に置き、空気が乾燥するときは霧吹きで軽く葉水を与えると葉の張りが保てます。",
+        "寒さはやや苦手なため、冬は10℃以上の室内で管理し、土が乾いてからさらに数日待つくらい控えめに水やりします。"
+      ],
+      "thresholds": {
+        "temperature": {
+          "healthy_min": 16,
+          "healthy_max": 28,
+          "danger_min": 8,
+          "danger_max": 34,
+          "unit": "celsius",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "realtime",
+            "caution_delay_minutes": 30,
+            "needs_care_delay_minutes": 120,
+            "danger_immediate": true,
+            "reminder_after_hours": 6
+          }
+        },
+        "humidity": {
+          "healthy_min": 45,
+          "healthy_max": 70,
+          "needs_care_min": 25,
+          "needs_care_max": 85,
+          "unit": "percent",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "daily",
+            "evaluate_at_jst": "15:00",
+            "window": "24h",
+            "aggregate": "mean",
+            "notify_on": [
+              "needs_care"
+            ]
+          }
+        },
+        "illuminance": {
+          "healthy_min": 1000,
+          "healthy_max": 15000,
+          "caution_min": 400,
+          "unit": "lux",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "daily",
+            "evaluate_at_jst": "15:00",
+            "window": "24h",
+            "daytime_hours_jst": [
+              6,
+              18
+            ],
+            "aggregate": "mean",
+            "notify_on": [
+              "needs_care"
+            ]
+          }
+        },
+        "soil": {
+          "summer": {
+            "healthy": 34,
+            "needs_care": 16
+          },
+          "winter": {
+            "healthy": 20,
+            "needs_care": 10
+          },
+          "default": {
+            "healthy": 28,
+            "needs_care": 14
+          },
+          "unit": "percent",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "realtime",
+            "seasonal": true,
+            "caution_delay_hours": 6,
+            "watering_relief_hours": 2,
+            "reminder_after_hours": 6
+          }
+        }
+      },
+      "season_highlights": {
+        "active_months": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "peak_label": "生長期：4〜10月 ／ 休眠期：12〜2月",
+        "note": "生長が緩やかでデスクや本棚のコンパクトなサイズを保ちやすいのが魅力です。春〜秋には葉挿しで増やすこともできます。"
+      },
+      "pet_safety": {
+        "status": "safe",
+        "dogs": "safe",
+        "cats": "safe",
+        "note": "ペペロミア（Peperomia argyreia 等）はASPCAで犬・猫に対して無毒とされている、ペットと暮らす室内でも安心な卓上観葉植物です。"
+      }
+    },
+    {
+      "key": "areca_palm",
+      "category": "foliage",
+      "environment": "indoor",
+      "difficulty": "beginner",
+      "traits": [
+        "bright_light",
+        "humidity_loving"
+      ],
+      "name": "アレカヤシ",
+      "name_en": "Areca Palm",
+      "aliases": [
+        "コガネタケヤシ",
+        "黄金竹椰子",
+        "ヤマドリヤシ",
+        "バタフライパーム",
+        "Chrysalidocarpus lutescens"
+      ],
+      "scientific_name": "Dypsis lutescens",
+      "genus": "Dypsis",
+      "family": "Arecaceae",
+      "taxonomy_ja": "ヤシ科ヤマドリヤシ属",
+      "family_name": "ヤシ科",
+      "description": "爽やかな羽状の葉が弧を描いて広がる南国リゾート定番のヤシ。蒸散量が多く室内を軽やかに彩り、犬・猫にも安全",
+      "care_tips": [
+        "レースカーテン越しの明るい室内で育てます。テーブルヤシより光を好むため、暗すぎる場所では葉色が薄くなりやすいです。",
+        "春〜秋の生長期は水をよく吸うため、土の表面が乾いたら鉢底から流れるまでたっぷり水やりしましょう。",
+        "乾燥した室内では葉先が茶色くなったりハダニがつきやすいため、こまめに霧吹きで葉水を与えると瑞々しさを保てます。",
+        "寒さにはやや弱いため、冬は10℃以上の暖かい部屋に置き、水やりは土が乾いてから2〜3日待つ程度に控えめに管理します。"
+      ],
+      "thresholds": {
+        "temperature": {
+          "healthy_min": 18,
+          "healthy_max": 30,
+          "danger_min": 8,
+          "danger_max": 36,
+          "unit": "celsius",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "realtime",
+            "caution_delay_minutes": 30,
+            "needs_care_delay_minutes": 120,
+            "danger_immediate": true,
+            "reminder_after_hours": 6
+          }
+        },
+        "humidity": {
+          "healthy_min": 45,
+          "healthy_max": 75,
+          "needs_care_min": 25,
+          "needs_care_max": 85,
+          "unit": "percent",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "daily",
+            "evaluate_at_jst": "15:00",
+            "window": "24h",
+            "aggregate": "mean",
+            "notify_on": [
+              "needs_care"
+            ]
+          }
+        },
+        "illuminance": {
+          "healthy_min": 1800,
+          "healthy_max": 22000,
+          "caution_min": 700,
+          "unit": "lux",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "daily",
+            "evaluate_at_jst": "15:00",
+            "window": "24h",
+            "daytime_hours_jst": [
+              6,
+              18
+            ],
+            "aggregate": "mean",
+            "notify_on": [
+              "needs_care"
+            ]
+          }
+        },
+        "soil": {
+          "summer": {
+            "healthy": 44,
+            "needs_care": 22
+          },
+          "winter": {
+            "healthy": 24,
+            "needs_care": 12
+          },
+          "default": {
+            "healthy": 38,
+            "needs_care": 18
+          },
+          "unit": "percent",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "realtime",
+            "seasonal": true,
+            "caution_delay_hours": 6,
+            "watering_relief_hours": 2,
+            "reminder_after_hours": 6
+          }
+        }
+      },
+      "season_highlights": {
+        "active_months": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "peak_label": "生長期：4〜10月 ／ 休眠期：12〜2月",
+        "note": "暖かい季節に株元からヤリのような新芽が立ち上がり、涼やかな羽状葉が次々と開きます。自然な加湿効果でも人気の種です。"
+      },
+      "pet_safety": {
+        "status": "safe",
+        "dogs": "safe",
+        "cats": "safe",
+        "note": "アレカヤシ（Dypsis lutescens）はASPCAで犬・猫に対して無毒とされている、ペットと暮らしやすい大型観葉植物です。"
+      }
+    },
+    {
+      "key": "sugar_vine",
+      "category": "foliage",
+      "environment": "indoor",
+      "difficulty": "beginner",
+      "traits": [
+        "shade_tolerant",
+        "cold_tolerant"
+      ],
+      "name": "シュガーバイン",
+      "name_en": "Sugar Vine",
+      "aliases": [
+        "パーセノシッサス",
+        "パルテノシッサス・シュガーバイン",
+        "シッサス・ストリアータ",
+        "Parthenocissus sugarvine"
+      ],
+      "scientific_name": "Cissus striata",
+      "genus": "Cissus",
+      "family": "Vitaceae",
+      "taxonomy_ja": "ブドウ科シッサス属（流通名：パルテノシッサス）",
+      "family_name": "ブドウ科",
+      "description": "星のように開いた5枚の小葉が可愛らしく垂れ下がる定番つる性観葉植物。耐陰性と耐寒性が高く棚飾りやハンギング向き",
+      "care_tips": [
+        "レースカーテン越しの明るい室内で育てます。耐陰性が高く、強い直射日光や西日を避けた風通しの良い場所が最適です。",
+        "過湿による根腐れが起きやすいため、土の表面がしっかり乾いてからたっぷり水やりし、受け皿の水は必ず捨てましょう。",
+        "日本の高温多湿の夏はやや苦手なため、夏は涼しく風通しの良い室内へ置き、伸びすぎたつるを少し透かして蒸れを防ぎます。",
+        "葉裏に透明〜白い甘い樹液の粒がつくことがありますが、病気ではなく正常な生理現象（真珠体）なので安心して見守ってください。"
+      ],
+      "thresholds": {
+        "temperature": {
+          "healthy_min": 10,
+          "healthy_max": 26,
+          "danger_min": 3,
+          "danger_max": 33,
+          "unit": "celsius",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "realtime",
+            "caution_delay_minutes": 30,
+            "needs_care_delay_minutes": 120,
+            "danger_immediate": true,
+            "reminder_after_hours": 6
+          }
+        },
+        "humidity": {
+          "healthy_min": 40,
+          "healthy_max": 70,
+          "needs_care_min": 20,
+          "needs_care_max": 85,
+          "unit": "percent",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "daily",
+            "evaluate_at_jst": "15:00",
+            "window": "24h",
+            "aggregate": "mean",
+            "notify_on": [
+              "needs_care"
+            ]
+          }
+        },
+        "illuminance": {
+          "healthy_min": 1000,
+          "healthy_max": 15000,
+          "caution_min": 400,
+          "unit": "lux",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "daily",
+            "evaluate_at_jst": "15:00",
+            "window": "24h",
+            "daytime_hours_jst": [
+              6,
+              18
+            ],
+            "aggregate": "mean",
+            "notify_on": [
+              "needs_care"
+            ]
+          }
+        },
+        "soil": {
+          "summer": {
+            "healthy": 38,
+            "needs_care": 18
+          },
+          "winter": {
+            "healthy": 22,
+            "needs_care": 10
+          },
+          "default": {
+            "healthy": 34,
+            "needs_care": 16
+          },
+          "unit": "percent",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "realtime",
+            "seasonal": true,
+            "caution_delay_hours": 6,
+            "watering_relief_hours": 2,
+            "reminder_after_hours": 6
+          }
+        }
+      },
+      "season_highlights": {
+        "active_months": [
+          3,
+          4,
+          5,
+          6,
+          9,
+          10,
+          11
+        ],
+        "peak_label": "生長期：春（3〜6月）・秋（9〜11月） ／ 夏の蒸れ注意",
+        "note": "涼しい春と秋に可愛らしい5枚葉のつるが軽やかに伸びます。切り戻した茎は水挿しでも簡単に発根します。"
+      },
+      "pet_safety": {
+        "status": "caution",
+        "dogs": "caution",
+        "cats": "caution",
+        "note": "ブドウ科シッサス属に属し、葉や樹液の誤食で軽度の消化器不調や口内刺激を起こす可能性があるため安全側に倒して注意区分としています。"
+      }
+    },
+    {
+      "key": "philodendron",
+      "category": "foliage",
+      "environment": "indoor",
+      "difficulty": "beginner",
+      "traits": [
+        "shade_tolerant",
+        "humidity_loving"
+      ],
+      "name": "フィロデンドロン（バーキン）",
+      "name_en": "Philodendron Birkin",
+      "aliases": [
+        "フィロデンドロン",
+        "バーキン",
+        "フィロデンドロン・バーキン",
+        "フィロデンドロン・ロジョコンゴ"
+      ],
+      "scientific_name": "Philodendron erubescens",
+      "genus": "Philodendron",
+      "family": "Araceae",
+      "taxonomy_ja": "サトイモ科フィロデンドロン属",
+      "family_name": "サトイモ科",
+      "description": "濃い緑の艶葉に繊細な白いピンストライプ斑が入るモダンな大人気観葉植物。まとまりが良く室内インテリアに映える",
+      "care_tips": [
+        "レースカーテン越しの明るい室内で育てると、バーキン特有の美しい白いストライプ斑がくっきり入ります（暗すぎると緑葉に戻りやすい）。",
+        "過湿による根腐れを防ぐため、春〜秋は土の表面がしっかり乾いてから鉢底から流れるまでたっぷり水やりしましょう。",
+        "高めの空中湿度を好むため、乾燥する季節は霧吹きで葉水を与え、葉のホコリを拭くと光沢が保てます。",
+        "寒さにはやや弱いため、冬は10〜12℃以上の暖かい部屋に置き、水やりを控えめにして管理します。"
+      ],
+      "thresholds": {
+        "temperature": {
+          "healthy_min": 18,
+          "healthy_max": 29,
+          "danger_min": 10,
+          "danger_max": 35,
+          "unit": "celsius",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "realtime",
+            "caution_delay_minutes": 30,
+            "needs_care_delay_minutes": 120,
+            "danger_immediate": true,
+            "reminder_after_hours": 6
+          }
+        },
+        "humidity": {
+          "healthy_min": 45,
+          "healthy_max": 75,
+          "needs_care_min": 25,
+          "needs_care_max": 85,
+          "unit": "percent",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "daily",
+            "evaluate_at_jst": "15:00",
+            "window": "24h",
+            "aggregate": "mean",
+            "notify_on": [
+              "needs_care"
+            ]
+          }
+        },
+        "illuminance": {
+          "healthy_min": 1200,
+          "healthy_max": 15000,
+          "caution_min": 500,
+          "unit": "lux",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "daily",
+            "evaluate_at_jst": "15:00",
+            "window": "24h",
+            "daytime_hours_jst": [
+              6,
+              18
+            ],
+            "aggregate": "mean",
+            "notify_on": [
+              "needs_care"
+            ]
+          }
+        },
+        "soil": {
+          "summer": {
+            "healthy": 40,
+            "needs_care": 20
+          },
+          "winter": {
+            "healthy": 22,
+            "needs_care": 10
+          },
+          "default": {
+            "healthy": 34,
+            "needs_care": 16
+          },
+          "unit": "percent",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "realtime",
+            "seasonal": true,
+            "caution_delay_hours": 6,
+            "watering_relief_hours": 2,
+            "reminder_after_hours": 6
+          }
+        }
+      },
+      "season_highlights": {
+        "active_months": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "peak_label": "生長期：4〜10月 ／ 休眠期：12〜2月",
+        "note": "新葉が展開するたびに1枚ごとに異なる白いストライプ模様が現れ、育てる楽しみが尽きない近年定番の観葉植物です。"
+      },
+      "pet_safety": {
+        "status": "toxic",
+        "dogs": "toxic",
+        "cats": "toxic",
+        "note": "不溶性シュウ酸カルシウム結晶を含み、ASPCAではフィロデンドロン属は犬・猫に有毒（強い口内刺激・よだれ・嘔吐・嚥下困難の原因）とされています。"
+      }
+    },
+    {
+      "key": "staghorn_fern",
+      "category": "foliage",
+      "environment": "indoor_or_outdoor",
+      "difficulty": "intermediate",
+      "traits": [
+        "humidity_loving",
+        "shade_tolerant"
+      ],
+      "name": "ビカクシダ（コウモリラン）",
+      "name_en": "Staghorn Fern",
+      "aliases": [
+        "ビカクシダ",
+        "コウモリラン",
+        "プラティセリウム",
+        "ビフルカツム"
+      ],
+      "scientific_name": "Platycerium bifurcatum",
+      "genus": "Platycerium",
+      "family": "Polypodiaceae",
+      "taxonomy_ja": "ウラボシ科ビカクシダ属",
+      "family_name": "ウラボシ科",
+      "description": "鹿の角のように分岐する胞子葉と株元を包む貯水葉が芸術的な着生シダ。鉢植えでも板付けでも育てられ犬・猫にも安全",
+      "care_tips": [
+        "レースカーテン越しの明るい室内や、強い直射日光を避けた風通しの良い半日陰で育てましょう（光不足だと葉が垂れやすくなります）。",
+        "水苔や鉢土の中までしっかり乾いてからたっぷり水やりし、乾湿のメリハリと風通しを保つのが根腐れを防ぐコツです。",
+        "葉の表面を覆う白い星状毛（細かな毛）は水分を守る大切な器官のため、こすり落とさないよう優しく霧吹きで葉水を与えましょう。",
+        "株元の丸い「貯水葉」は茶色くなっても剥がさず残すことで株を守ります。冬は8〜10℃以上の明るい室内で管理すると安心です。"
+      ],
+      "thresholds": {
+        "temperature": {
+          "healthy_min": 15,
+          "healthy_max": 28,
+          "danger_min": 5,
+          "danger_max": 35,
+          "unit": "celsius",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "realtime",
+            "caution_delay_minutes": 30,
+            "needs_care_delay_minutes": 120,
+            "danger_immediate": true,
+            "reminder_after_hours": 6
+          }
+        },
+        "humidity": {
+          "healthy_min": 50,
+          "healthy_max": 80,
+          "needs_care_min": 25,
+          "needs_care_max": 90,
+          "unit": "percent",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "daily",
+            "evaluate_at_jst": "15:00",
+            "window": "24h",
+            "aggregate": "mean",
+            "notify_on": [
+              "needs_care"
+            ]
+          }
+        },
+        "illuminance": {
+          "healthy_min": 1200,
+          "healthy_max": 18000,
+          "caution_min": 500,
+          "unit": "lux",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "daily",
+            "evaluate_at_jst": "15:00",
+            "window": "24h",
+            "daytime_hours_jst": [
+              6,
+              18
+            ],
+            "aggregate": "mean",
+            "notify_on": [
+              "needs_care"
+            ]
+          }
+        },
+        "soil": {
+          "summer": {
+            "healthy": 38,
+            "needs_care": 18
+          },
+          "winter": {
+            "healthy": 22,
+            "needs_care": 10
+          },
+          "default": {
+            "healthy": 32,
+            "needs_care": 16
+          },
+          "unit": "percent",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "realtime",
+            "seasonal": true,
+            "caution_delay_hours": 6,
+            "watering_relief_hours": 2,
+            "reminder_after_hours": 6
+          }
+        }
+      },
+      "season_highlights": {
+        "active_months": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "peak_label": "生長期：4〜10月 ／ 休眠期：12〜2月",
+        "note": "暖かい季節に新しい貯水葉と鹿の角のような胞子葉が交互に展開し、年を重ねるごとに立体的な迫力が増していきます。"
+      },
+      "pet_safety": {
+        "status": "safe",
+        "dogs": "safe",
+        "cats": "safe",
+        "note": "ビカクシダ（Platycerium bifurcatum）はASPCAで犬・猫に対して無毒とされている、ペットと暮らしやすい着生シダです。"
+      }
+    },
+    {
+      "key": "alocasia",
+      "category": "foliage",
+      "environment": "indoor",
+      "difficulty": "beginner",
+      "traits": [
+        "humidity_loving",
+        "shade_tolerant"
+      ],
+      "name": "クワズイモ（アロカシア）",
+      "name_en": "Upright Elephant Ear",
+      "aliases": [
+        "クワズイモ",
+        "アロカシア",
+        "アロカシア・オドラ",
+        "出世芋"
+      ],
+      "scientific_name": "Alocasia odora",
+      "genus": "Alocasia",
+      "family": "Araceae",
+      "taxonomy_ja": "サトイモ科クワズイモ属",
+      "family_name": "サトイモ科",
+      "description": "大きくみずみずしいハート形の葉と力強い茎（芋）が人気の定番観葉植物。強い毒性を持つためペット・誤食対策が重要",
+      "care_tips": [
+        "レースカーテン越しの明るい室内で育てます。強い直射日光は葉焼けの原因になるため柔らかい光を心がけましょう。",
+        "春〜秋の生長期は水をよく吸うため土の表面が乾いたらたっぷり水やりし、こまめに葉水をしてハダニを防ぎます。",
+        "冬は根茎（芋）が寒さと過湿で非常に腐りやすいため、10℃以上の暖かい室内で水やりをぐっと控えて乾かし気味に越冬させます。",
+        "樹液や葉先から垂れる水滴（溢液）にもシュウ酸カルシウムが含まれるため、剪定時は手袋を使い、小さなお子様やペットの届かない場所へ置きましょう。"
+      ],
+      "thresholds": {
+        "temperature": {
+          "healthy_min": 18,
+          "healthy_max": 30,
+          "danger_min": 8,
+          "danger_max": 36,
+          "unit": "celsius",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "realtime",
+            "caution_delay_minutes": 30,
+            "needs_care_delay_minutes": 120,
+            "danger_immediate": true,
+            "reminder_after_hours": 6
+          }
+        },
+        "humidity": {
+          "healthy_min": 50,
+          "healthy_max": 75,
+          "needs_care_min": 25,
+          "needs_care_max": 85,
+          "unit": "percent",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "daily",
+            "evaluate_at_jst": "15:00",
+            "window": "24h",
+            "aggregate": "mean",
+            "notify_on": [
+              "needs_care"
+            ]
+          }
+        },
+        "illuminance": {
+          "healthy_min": 1200,
+          "healthy_max": 18000,
+          "caution_min": 500,
+          "unit": "lux",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "daily",
+            "evaluate_at_jst": "15:00",
+            "window": "24h",
+            "daytime_hours_jst": [
+              6,
+              18
+            ],
+            "aggregate": "mean",
+            "notify_on": [
+              "needs_care"
+            ]
+          }
+        },
+        "soil": {
+          "summer": {
+            "healthy": 44,
+            "needs_care": 22
+          },
+          "winter": {
+            "healthy": 20,
+            "needs_care": 10
+          },
+          "default": {
+            "healthy": 36,
+            "needs_care": 18
+          },
+          "unit": "percent",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "realtime",
+            "seasonal": true,
+            "caution_delay_hours": 6,
+            "watering_relief_hours": 2,
+            "reminder_after_hours": 6
+          }
+        }
+      },
+      "season_highlights": {
+        "active_months": [
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "peak_label": "生長期：5〜10月 ／ 休眠期：12〜2月",
+        "note": "気温が上がる夏に太い茎から次々と大きな新葉が開き、室内に瑞々しいトロピカルな雰囲気をもたらします。"
+      },
+      "pet_safety": {
+        "status": "toxic",
+        "dogs": "toxic",
+        "cats": "toxic",
+        "note": "強い不溶性シュウ酸カルシウム結晶を含み、ASPCAでは犬・猫（および人）に対して有毒（激しい口内痛・よだれ・嘔吐・嚥下困難・皮膚炎の原因）とされています。"
+      }
+    },
+    {
+      "key": "maidenhair_fern",
+      "category": "foliage",
+      "environment": "indoor",
+      "difficulty": "intermediate",
+      "traits": [
+        "shade_tolerant",
+        "humidity_loving"
+      ],
+      "name": "アジアンタム",
+      "name_en": "Delta Maidenhair Fern",
+      "aliases": [
+        "アジアンタム・ラディアヌム",
+        "ホウライシダ",
+        "アジアンタム・フラグランス"
+      ],
+      "scientific_name": "Adiantum raddianum",
+      "genus": "Adiantum",
+      "family": "Pteridaceae",
+      "taxonomy_ja": "ホウライシダ科ホウライシダ属",
+      "family_name": "ホウライシダ科",
+      "description": "黒い細い茎に涼しげな扇形の小葉がふわりと広がる繊細なシダ植物。高い湿度と水切れ防止が重要でセンサー管理と好相性",
+      "care_tips": [
+        "直射日光に当たるとすぐ葉がチリチリに焼けてしまうため、レースカーテン越しの明るい室内や明るい日陰で育てましょう。",
+        "水切れと空気の乾燥に非常に弱いため、春〜秋は土が乾ききる前にたっぷり水やりし、毎日〜こまめに霧吹きで葉水を与えます。",
+        "エアコンの風が直接当たる場所は厳禁です。万一水切れで葉がチリチリになっても、根が生きていれば株元から切り戻して水やりを続けると新芽が再生します。",
+        "冬は8〜10℃以上の暖かい部屋に置き、土の表面が乾いたら常温の水を与えて過乾燥を防ぎましょう。"
+      ],
+      "thresholds": {
+        "temperature": {
+          "healthy_min": 15,
+          "healthy_max": 26,
+          "danger_min": 7,
+          "danger_max": 32,
+          "unit": "celsius",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "realtime",
+            "caution_delay_minutes": 30,
+            "needs_care_delay_minutes": 120,
+            "danger_immediate": true,
+            "reminder_after_hours": 6
+          }
+        },
+        "humidity": {
+          "healthy_min": 60,
+          "healthy_max": 85,
+          "needs_care_min": 40,
+          "needs_care_max": 95,
+          "unit": "percent",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "daily",
+            "evaluate_at_jst": "15:00",
+            "window": "24h",
+            "aggregate": "mean",
+            "notify_on": [
+              "needs_care"
+            ]
+          }
+        },
+        "illuminance": {
+          "healthy_min": 700,
+          "healthy_max": 10000,
+          "caution_min": 300,
+          "unit": "lux",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "daily",
+            "evaluate_at_jst": "15:00",
+            "window": "24h",
+            "daytime_hours_jst": [
+              6,
+              18
+            ],
+            "aggregate": "mean",
+            "notify_on": [
+              "needs_care"
+            ]
+          }
+        },
+        "soil": {
+          "summer": {
+            "healthy": 56,
+            "needs_care": 30
+          },
+          "winter": {
+            "healthy": 38,
+            "needs_care": 20
+          },
+          "default": {
+            "healthy": 50,
+            "needs_care": 26
+          },
+          "unit": "percent",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "realtime",
+            "seasonal": true,
+            "caution_delay_hours": 6,
+            "watering_relief_hours": 2,
+            "reminder_after_hours": 6
+          }
+        }
+      },
+      "season_highlights": {
+        "active_months": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "peak_label": "生長期：4〜10月 ／ 休眠期：12〜2月",
+        "note": "湿度が保たれた春〜秋に柔らかな黄緑色の新芽が次々と展開します。土壌水分と湿度センサーの見守りが最も活きる繊細種です。"
+      },
+      "pet_safety": {
+        "status": "safe",
+        "dogs": "safe",
+        "cats": "safe",
+        "note": "アジアンタム（Adiantum raddianum）はASPCAで犬・猫に対して無毒とされている、ペットと暮らす室内でも安心なシダ植物です。"
+      }
+    },
+    {
+      "key": "zamioculcas",
+      "category": "foliage",
+      "environment": "indoor",
+      "difficulty": "beginner",
+      "traits": [
+        "drought_tolerant",
+        "shade_tolerant"
+      ],
+      "name": "ザミオクルカス（ZZプラント）",
+      "name_en": "ZZ Plant",
+      "aliases": [
+        "ザミオクルカス",
+        "ZZプラント",
+        "ザンジバルジェム",
+        "ザミオクルカス・レイヴン"
+      ],
+      "scientific_name": "Zamioculcas zamiifolia",
+      "genus": "Zamioculcas",
+      "family": "Araceae",
+      "taxonomy_ja": "サトイモ科ザミオクルカス属",
+      "family_name": "サトイモ科",
+      "description": "ワックスを塗ったような鏡面光沢の葉と圧倒的な耐陰性・乾燥耐性で「最も枯らしにくい観葉植物」として世界中で大人気",
+      "care_tips": [
+        "耐陰性が極めて高く、明るい室内はもちろん光の少ないオフィスや部屋の奥でも元気に育ちます（強い直射日光は葉焼けの原因）。",
+        "土の中の大きな塊茎（芋）にたっぷり水分を蓄えているため、過湿は厳禁です。土の中まで完全に乾いてからさらに数日待って水やりしましょう。",
+        "葉の艶を保つため、ときどき柔らかい布でホコリを優しく拭き取ると美しい光沢が引き立ちます。",
+        "寒さにはやや弱いため、冬は10℃以上の暖かい部屋に置き、月1回程度ごく控えめな水やりで乾かし気味に管理します。"
+      ],
+      "thresholds": {
+        "temperature": {
+          "healthy_min": 18,
+          "healthy_max": 30,
+          "danger_min": 8,
+          "danger_max": 36,
+          "unit": "celsius",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "realtime",
+            "caution_delay_minutes": 30,
+            "needs_care_delay_minutes": 120,
+            "danger_immediate": true,
+            "reminder_after_hours": 6
+          }
+        },
+        "humidity": {
+          "healthy_min": 35,
+          "healthy_max": 65,
+          "needs_care_min": 15,
+          "needs_care_max": 80,
+          "unit": "percent",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "daily",
+            "evaluate_at_jst": "15:00",
+            "window": "24h",
+            "aggregate": "mean",
+            "notify_on": [
+              "needs_care"
+            ]
+          }
+        },
+        "illuminance": {
+          "healthy_min": 500,
+          "healthy_max": 15000,
+          "caution_min": 200,
+          "unit": "lux",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "daily",
+            "evaluate_at_jst": "15:00",
+            "window": "24h",
+            "daytime_hours_jst": [
+              6,
+              18
+            ],
+            "aggregate": "mean",
+            "notify_on": [
+              "needs_care"
+            ]
+          }
+        },
+        "soil": {
+          "summer": {
+            "healthy": 26,
+            "needs_care": 12
+          },
+          "winter": {
+            "healthy": 14,
+            "needs_care": 6
+          },
+          "default": {
+            "healthy": 22,
+            "needs_care": 10
+          },
+          "unit": "percent",
+          "basis": "literature_and_tuning",
+          "evaluation": {
+            "mode": "realtime",
+            "seasonal": true,
+            "caution_delay_hours": 6,
+            "watering_relief_hours": 2,
+            "reminder_after_hours": 6
+          }
+        }
+      },
+      "season_highlights": {
+        "active_months": [
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "peak_label": "生長期：5〜10月 ／ 休眠期：12〜2月",
+        "note": "暖かい季節に土の中から鮮やかな黄緑色の新芽がすっと立ち上がり、やがて深い艶緑へと成熟していきます。留守が多い方にも最適です。"
+      },
+      "pet_safety": {
+        "status": "toxic",
+        "dogs": "toxic",
+        "cats": "toxic",
+        "note": "不溶性シュウ酸カルシウム結晶を含み、ASPCAでは犬・猫に有毒（口内刺激・よだれ・嘔吐・下痢の原因）とされています。"
+      }
+    }
+  ]
+}

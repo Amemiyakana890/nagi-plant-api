@@ -1,0 +1,178 @@
+{
+  "$schema": "../schema.json",
+  "api_version": "v1",
+  "name": "Nagi no Niwa Plant Open API",
+  "name_ja": "凪の庭 植物オープンデータ API",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "Data by Nagi no Niwa Plant Open API (CC BY 4.0)",
+  "updated_at": "2026-12-10",
+  "region": {
+    "country": "JP",
+    "area": "Honshu (indoor / balcony)",
+    "timezone": "Asia/Tokyo",
+    "note": "季節の月区分および育成基準は、営農・露地農家向けではなく、日本の本州における室内およびマンションのベランダ（鉢・プランター）での観葉植物・草花・ハーブ・家庭菜園管理を前提としています。各植物の推奨環境は species[].environment を参照してください。"
+  },
+  "seasons": {
+    "summer": [
+      6,
+      7,
+      8,
+      9
+    ],
+    "winter": [
+      12,
+      1,
+      2
+    ],
+    "default": [
+      3,
+      4,
+      5,
+      10,
+      11
+    ]
+  },
+  "basis_definitions": {
+    "measured_in_house": "実測ベース（M5Stack Unit Earth U019＋砂ポケット運用での実測値を基準に設定）",
+    "literature_and_tuning": "園芸資料＋運用調整（一般的な公開園芸情報と室内運用上の通知頻度調整に基づく暫定値）"
+  },
+  "sensor_calibration": {
+    "soil_moisture": {
+      "reference_sensor": "M5Stack Unit Earth (U019, resistive) with sand-pocket placement",
+      "adc_resolution_bits": 12,
+      "formula": "percent = clamp((raw - raw_dry) / (raw_wet - raw_dry) * 100, 0, 100)",
+      "reference_points": {
+        "raw_dry": 3745,
+        "raw_wet": 2020,
+        "note": "上記はESP32(GPIO32接続)＋砂ポケット構成時の参考値です。土壌水分%はセンサー機種・配線・用土に強く依存するため、他のセンサーや培養土で利用する場合は必ず乾燥時(0%)と湿潤時(100%)の2点校正を行ってください。"
+      }
+    }
+  },
+  "species": {
+    "key": "string_of_pearls",
+    "category": "succulent",
+    "environment": "indoor_or_outdoor",
+    "difficulty": "intermediate",
+    "traits": [
+      "drought_tolerant",
+      "bright_light"
+    ],
+    "name": "グリーンネックレス",
+    "name_en": "String of Pearls",
+    "aliases": [
+      "ミドリノスズ",
+      "緑の鈴",
+      "セネシオ・ロウレイアヌス",
+      "Senecio rowleyanus"
+    ],
+    "scientific_name": "Curio rowleyanus",
+    "genus": "Curio",
+    "family": "Asteraceae",
+    "taxonomy_ja": "キク科クリオ属（旧セネシオ属）",
+    "family_name": "キク科",
+    "description": "まん丸の緑の粒がネックレスのように垂れ下がる大人気多肉植物。乾燥と風通しを好み、真夏の蒸れ対策が成功の鍵",
+    "care_tips": [
+      "レースカーテン越しの明るい窓辺や、直射日光を避けた風通しの良い半日陰のベランダで育てましょう。",
+      "春・秋は土が乾き、緑の粒が少ししわっと柔らかくなったタイミングで鉢底から流れるまで水やりします。",
+      "高温多湿の蒸れに非常に弱いため、真夏は風通しの良い涼しい場所へ移し、夕方に鉢土を軽く湿らせる程度に控えます。",
+      "冬は5℃以上の明るい室内で乾かし気味に管理し、伸びすぎた茎は春や秋にカットして土に置くと簡単に増やせます。"
+    ],
+    "thresholds": {
+      "temperature": {
+        "healthy_min": 10,
+        "healthy_max": 25,
+        "danger_min": 3,
+        "danger_max": 32,
+        "unit": "celsius",
+        "basis": "literature_and_tuning",
+        "evaluation": {
+          "mode": "realtime",
+          "caution_delay_minutes": 30,
+          "needs_care_delay_minutes": 120,
+          "danger_immediate": true,
+          "reminder_after_hours": 6
+        }
+      },
+      "humidity": {
+        "healthy_min": 30,
+        "healthy_max": 55,
+        "needs_care_min": 15,
+        "needs_care_max": 75,
+        "unit": "percent",
+        "basis": "literature_and_tuning",
+        "evaluation": {
+          "mode": "daily",
+          "evaluate_at_jst": "15:00",
+          "window": "24h",
+          "aggregate": "mean",
+          "notify_on": [
+            "needs_care"
+          ]
+        }
+      },
+      "illuminance": {
+        "healthy_min": 1500,
+        "healthy_max": 20000,
+        "caution_min": 700,
+        "unit": "lux",
+        "basis": "literature_and_tuning",
+        "evaluation": {
+          "mode": "daily",
+          "evaluate_at_jst": "15:00",
+          "window": "24h",
+          "daytime_hours_jst": [
+            6,
+            18
+          ],
+          "aggregate": "mean",
+          "notify_on": [
+            "needs_care"
+          ]
+        }
+      },
+      "soil": {
+        "summer": {
+          "healthy": 18,
+          "needs_care": 9
+        },
+        "winter": {
+          "healthy": 14,
+          "needs_care": 6
+        },
+        "default": {
+          "healthy": 25,
+          "needs_care": 12
+        },
+        "unit": "percent",
+        "basis": "literature_and_tuning",
+        "evaluation": {
+          "mode": "realtime",
+          "seasonal": true,
+          "caution_delay_hours": 6,
+          "watering_relief_hours": 2,
+          "reminder_after_hours": 6
+        }
+      }
+    },
+    "season_highlights": {
+      "active_months": [
+        3,
+        4,
+        5,
+        6,
+        9,
+        10,
+        11
+      ],
+      "peak_label": "生長期：春（3〜6月）・秋（9〜11月） ／ 真夏の蒸れ注意",
+      "note": "涼しい春と秋にぷっくりとした新芽がどんどん伸び、秋〜冬にはシナモンのような香りの小さな白い花を咲かせることがあります。"
+    },
+    "pet_safety": {
+      "status": "toxic",
+      "dogs": "toxic",
+      "cats": "toxic",
+      "note": "ASPCAではグリーンネックレス（Curio / Senecio rowleyanus）は犬・猫に有毒（嘔吐・下痢・よだれ・元気消失の原因）とされています。垂れ下がる粒にペットが触れない高い位置で管理してください。"
+    }
+  }
+}

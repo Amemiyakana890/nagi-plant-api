@@ -1,0 +1,178 @@
+{
+  "$schema": "../schema.json",
+  "api_version": "v1",
+  "name": "Nagi no Niwa Plant Open API",
+  "name_ja": "凪の庭 植物オープンデータ API",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "Data by Nagi no Niwa Plant Open API (CC BY 4.0)",
+  "updated_at": "2026-12-10",
+  "region": {
+    "country": "JP",
+    "area": "Honshu (indoor / balcony)",
+    "timezone": "Asia/Tokyo",
+    "note": "季節の月区分および育成基準は、営農・露地農家向けではなく、日本の本州における室内およびマンションのベランダ（鉢・プランター）での観葉植物・草花・ハーブ・家庭菜園管理を前提としています。各植物の推奨環境は species[].environment を参照してください。"
+  },
+  "seasons": {
+    "summer": [
+      6,
+      7,
+      8,
+      9
+    ],
+    "winter": [
+      12,
+      1,
+      2
+    ],
+    "default": [
+      3,
+      4,
+      5,
+      10,
+      11
+    ]
+  },
+  "basis_definitions": {
+    "measured_in_house": "実測ベース（M5Stack Unit Earth U019＋砂ポケット運用での実測値を基準に設定）",
+    "literature_and_tuning": "園芸資料＋運用調整（一般的な公開園芸情報と室内運用上の通知頻度調整に基づく暫定値）"
+  },
+  "sensor_calibration": {
+    "soil_moisture": {
+      "reference_sensor": "M5Stack Unit Earth (U019, resistive) with sand-pocket placement",
+      "adc_resolution_bits": 12,
+      "formula": "percent = clamp((raw - raw_dry) / (raw_wet - raw_dry) * 100, 0, 100)",
+      "reference_points": {
+        "raw_dry": 3745,
+        "raw_wet": 2020,
+        "note": "上記はESP32(GPIO32接続)＋砂ポケット構成時の参考値です。土壌水分%はセンサー機種・配線・用土に強く依存するため、他のセンサーや培養土で利用する場合は必ず乾燥時(0%)と湿潤時(100%)の2点校正を行ってください。"
+      }
+    }
+  },
+  "species": {
+    "key": "strelitzia_nicolai",
+    "category": "foliage",
+    "environment": "indoor",
+    "difficulty": "beginner",
+    "traits": [
+      "bright_light",
+      "humidity_loving"
+    ],
+    "name": "オーガスタ",
+    "name_en": "Giant White Bird of Paradise",
+    "aliases": [
+      "ストレリチア・ニコライ",
+      "ストレリチア・オーガスタ",
+      "ニコライ",
+      "天国の白い鳥"
+    ],
+    "scientific_name": "Strelitzia nicolai",
+    "genus": "Strelitzia",
+    "family": "Strelitziaceae",
+    "taxonomy_ja": "バショウ科ストレリチア属",
+    "family_name": "バショウ科",
+    "description": "バナナの葉のように大きく優雅な葉を広げる南国リゾート風の人気観葉植物。明るいリビングのシンボルツリーに最適",
+    "care_tips": [
+      "日当たりの良い明るい窓辺（真夏の強い直射日光はレースカーテン越し）で育てると、茎が間延びせず美しい葉姿になります。",
+      "春〜秋の生長期は大きな葉から蒸散する水分が多いため、土の表面が乾いたら鉢底から流れるまでたっぷり水やりしましょう。",
+      "葉が大きくホコリやハダニがつきやすいため、こまめに霧吹きで葉水をし、柔らかい布で葉を拭くと艶が保てます。",
+      "耐寒性は比較的あり5℃程度まで耐えますが、冬は10℃以上の明るい室内で水やりを控えめに管理すると安心です。"
+    ],
+    "thresholds": {
+      "temperature": {
+        "healthy_min": 15,
+        "healthy_max": 30,
+        "danger_min": 5,
+        "danger_max": 36,
+        "unit": "celsius",
+        "basis": "literature_and_tuning",
+        "evaluation": {
+          "mode": "realtime",
+          "caution_delay_minutes": 30,
+          "needs_care_delay_minutes": 120,
+          "danger_immediate": true,
+          "reminder_after_hours": 6
+        }
+      },
+      "humidity": {
+        "healthy_min": 45,
+        "healthy_max": 75,
+        "needs_care_min": 25,
+        "needs_care_max": 85,
+        "unit": "percent",
+        "basis": "literature_and_tuning",
+        "evaluation": {
+          "mode": "daily",
+          "evaluate_at_jst": "15:00",
+          "window": "24h",
+          "aggregate": "mean",
+          "notify_on": [
+            "needs_care"
+          ]
+        }
+      },
+      "illuminance": {
+        "healthy_min": 2000,
+        "healthy_max": 25000,
+        "caution_min": 800,
+        "unit": "lux",
+        "basis": "literature_and_tuning",
+        "evaluation": {
+          "mode": "daily",
+          "evaluate_at_jst": "15:00",
+          "window": "24h",
+          "daytime_hours_jst": [
+            6,
+            18
+          ],
+          "aggregate": "mean",
+          "notify_on": [
+            "needs_care"
+          ]
+        }
+      },
+      "soil": {
+        "summer": {
+          "healthy": 42,
+          "needs_care": 20
+        },
+        "winter": {
+          "healthy": 22,
+          "needs_care": 10
+        },
+        "default": {
+          "healthy": 36,
+          "needs_care": 18
+        },
+        "unit": "percent",
+        "basis": "literature_and_tuning",
+        "evaluation": {
+          "mode": "realtime",
+          "seasonal": true,
+          "caution_delay_hours": 6,
+          "watering_relief_hours": 2,
+          "reminder_after_hours": 6
+        }
+      }
+    },
+    "season_highlights": {
+      "active_months": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "peak_label": "生長期：4〜10月 ／ 休眠期：12〜2月",
+      "note": "暖かい季節に中心からドリル状の新葉が立ち上がり、ゆっくりと大きく開きます。自然な風で葉に切れ込みが入るのも特徴です。"
+    },
+    "pet_safety": {
+      "status": "toxic",
+      "dogs": "toxic",
+      "cats": "toxic",
+      "note": "ASPCAではストレリチア属（Bird of Paradise）は犬・猫に対して有毒（軽度〜中等度の吐き気・嘔吐・眠気の原因）とされています。"
+    }
+  }
+}

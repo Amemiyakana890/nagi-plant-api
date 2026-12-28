@@ -1,0 +1,179 @@
+{
+  "$schema": "../schema.json",
+  "api_version": "v1",
+  "name": "Nagi no Niwa Plant Open API",
+  "name_ja": "凪の庭 植物オープンデータ API",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "Data by Nagi no Niwa Plant Open API (CC BY 4.0)",
+  "updated_at": "2026-12-10",
+  "region": {
+    "country": "JP",
+    "area": "Honshu (indoor / balcony)",
+    "timezone": "Asia/Tokyo",
+    "note": "季節の月区分および育成基準は、営農・露地農家向けではなく、日本の本州における室内およびマンションのベランダ（鉢・プランター）での観葉植物・草花・ハーブ・家庭菜園管理を前提としています。各植物の推奨環境は species[].environment を参照してください。"
+  },
+  "seasons": {
+    "summer": [
+      6,
+      7,
+      8,
+      9
+    ],
+    "winter": [
+      12,
+      1,
+      2
+    ],
+    "default": [
+      3,
+      4,
+      5,
+      10,
+      11
+    ]
+  },
+  "basis_definitions": {
+    "measured_in_house": "実測ベース（M5Stack Unit Earth U019＋砂ポケット運用での実測値を基準に設定）",
+    "literature_and_tuning": "園芸資料＋運用調整（一般的な公開園芸情報と室内運用上の通知頻度調整に基づく暫定値）"
+  },
+  "sensor_calibration": {
+    "soil_moisture": {
+      "reference_sensor": "M5Stack Unit Earth (U019, resistive) with sand-pocket placement",
+      "adc_resolution_bits": 12,
+      "formula": "percent = clamp((raw - raw_dry) / (raw_wet - raw_dry) * 100, 0, 100)",
+      "reference_points": {
+        "raw_dry": 3745,
+        "raw_wet": 2020,
+        "note": "上記はESP32(GPIO32接続)＋砂ポケット構成時の参考値です。土壌水分%はセンサー機種・配線・用土に強く依存するため、他のセンサーや培養土で利用する場合は必ず乾燥時(0%)と湿潤時(100%)の2点校正を行ってください。"
+      }
+    }
+  },
+  "species": {
+    "key": "marigold",
+    "category": "flowering",
+    "environment": "outdoor",
+    "difficulty": "beginner",
+    "traits": [
+      "bright_light",
+      "drought_tolerant"
+    ],
+    "name": "マリーゴールド",
+    "name_en": "French Marigold",
+    "aliases": [
+      "フレンチマリーゴールド",
+      "万寿菊",
+      "マンジュギク",
+      "紅黄草"
+    ],
+    "scientific_name": "Tagetes patula",
+    "genus": "Tagetes",
+    "family": "Asteraceae",
+    "taxonomy_ja": "キク科マンジュギク属",
+    "family_name": "キク科",
+    "description": "春から晩秋まで鮮やかな花を咲かせ続けるベランダ園芸の定番一年草。丈夫で初心者にも育てやすい",
+    "care_tips": [
+      "日当たりと風通しの良い屋外・ベランダで育てると花つきが良くなり、徒長を防げます。",
+      "土の表面がしっかり乾いてから鉢底から流れ出るまで水やりし、過湿や花への水かけを避けましょう。",
+      "咲き終わった花がらをこまめに摘み取ると、次の蕾が次々と上がって秋まで長く楽しめます。",
+      "真夏の猛暑で花が休んだら株の1/3ほど切り戻すと、涼しくなる秋に再びこんもり咲きます。"
+    ],
+    "thresholds": {
+      "temperature": {
+        "healthy_min": 15,
+        "healthy_max": 28,
+        "danger_min": 5,
+        "danger_max": 35,
+        "unit": "celsius",
+        "basis": "literature_and_tuning",
+        "evaluation": {
+          "mode": "realtime",
+          "caution_delay_minutes": 30,
+          "needs_care_delay_minutes": 120,
+          "danger_immediate": true,
+          "reminder_after_hours": 6
+        }
+      },
+      "humidity": {
+        "healthy_min": 40,
+        "healthy_max": 65,
+        "needs_care_min": 20,
+        "needs_care_max": 80,
+        "unit": "percent",
+        "basis": "literature_and_tuning",
+        "evaluation": {
+          "mode": "daily",
+          "evaluate_at_jst": "15:00",
+          "window": "24h",
+          "aggregate": "mean",
+          "notify_on": [
+            "needs_care"
+          ]
+        }
+      },
+      "illuminance": {
+        "healthy_min": 5000,
+        "healthy_max": 50000,
+        "caution_min": 2000,
+        "unit": "lux",
+        "basis": "literature_and_tuning",
+        "evaluation": {
+          "mode": "daily",
+          "evaluate_at_jst": "15:00",
+          "window": "24h",
+          "daytime_hours_jst": [
+            6,
+            18
+          ],
+          "aggregate": "mean",
+          "notify_on": [
+            "needs_care"
+          ]
+        }
+      },
+      "soil": {
+        "summer": {
+          "healthy": 40,
+          "needs_care": 20
+        },
+        "winter": {
+          "healthy": 20,
+          "needs_care": 10
+        },
+        "default": {
+          "healthy": 35,
+          "needs_care": 18
+        },
+        "unit": "percent",
+        "basis": "literature_and_tuning",
+        "evaluation": {
+          "mode": "realtime",
+          "seasonal": true,
+          "caution_delay_hours": 6,
+          "watering_relief_hours": 2,
+          "reminder_after_hours": 6
+        }
+      }
+    },
+    "season_highlights": {
+      "active_months": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "peak_label": "開花期：5〜11月 ／ 生長期：4〜10月",
+      "note": "春から初冬（霜が降りる頃）まで長く開花します。真夏に一時花が減っても切り戻しと追肥で秋に再び鮮やかに咲きます。"
+    },
+    "pet_safety": {
+      "status": "caution",
+      "dogs": "caution",
+      "cats": "caution",
+      "note": "マンジュギク属（Tagetes）の樹液や葉は犬・猫に軽度の皮膚刺激や胃腸不調を起こす場合があるため、かじらないよう注意が必要です（キンセンカ Calendula とは別種）。"
+    }
+  }
+}

@@ -1,0 +1,177 @@
+{
+  "$schema": "../schema.json",
+  "api_version": "v1",
+  "name": "Nagi no Niwa Plant Open API",
+  "name_ja": "凪の庭 植物オープンデータ API",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "Data by Nagi no Niwa Plant Open API (CC BY 4.0)",
+  "updated_at": "2026-12-10",
+  "region": {
+    "country": "JP",
+    "area": "Honshu (indoor / balcony)",
+    "timezone": "Asia/Tokyo",
+    "note": "季節の月区分および育成基準は、営農・露地農家向けではなく、日本の本州における室内およびマンションのベランダ（鉢・プランター）での観葉植物・草花・ハーブ・家庭菜園管理を前提としています。各植物の推奨環境は species[].environment を参照してください。"
+  },
+  "seasons": {
+    "summer": [
+      6,
+      7,
+      8,
+      9
+    ],
+    "winter": [
+      12,
+      1,
+      2
+    ],
+    "default": [
+      3,
+      4,
+      5,
+      10,
+      11
+    ]
+  },
+  "basis_definitions": {
+    "measured_in_house": "実測ベース（M5Stack Unit Earth U019＋砂ポケット運用での実測値を基準に設定）",
+    "literature_and_tuning": "園芸資料＋運用調整（一般的な公開園芸情報と室内運用上の通知頻度調整に基づく暫定値）"
+  },
+  "sensor_calibration": {
+    "soil_moisture": {
+      "reference_sensor": "M5Stack Unit Earth (U019, resistive) with sand-pocket placement",
+      "adc_resolution_bits": 12,
+      "formula": "percent = clamp((raw - raw_dry) / (raw_wet - raw_dry) * 100, 0, 100)",
+      "reference_points": {
+        "raw_dry": 3745,
+        "raw_wet": 2020,
+        "note": "上記はESP32(GPIO32接続)＋砂ポケット構成時の参考値です。土壌水分%はセンサー機種・配線・用土に強く依存するため、他のセンサーや培養土で利用する場合は必ず乾燥時(0%)と湿潤時(100%)の2点校正を行ってください。"
+      }
+    }
+  },
+  "species": {
+    "key": "eggplant",
+    "category": "vegetable",
+    "environment": "outdoor",
+    "difficulty": "intermediate",
+    "traits": [
+      "bright_light",
+      "humidity_loving"
+    ],
+    "name": "なす（鉢植え・中長ナス）",
+    "name_en": "Japanese Eggplant",
+    "aliases": [
+      "ナス",
+      "茄子",
+      "中長ナス",
+      "ベランダなす"
+    ],
+    "scientific_name": "Solanum melongena",
+    "genus": "Solanum",
+    "family": "Solanaceae",
+    "taxonomy_ja": "ナス科ナス属",
+    "family_name": "ナス科",
+    "description": "「水やりと肥料が命」と言われる人気の夏果菜。深型鉢で土壌水分を切らさず管理すれば、艶やかな秋なすまで長く収穫できる",
+    "care_tips": [
+      "日当たりの非常に良いベランダに置き、容量15〜20L以上（深さ30cm以上）の深型鉢と支柱でしっかり支えましょう。",
+      "野菜の中でも特に水を好むため、夏場は土が乾ききる前に朝夕たっぷり水やりし、ツヤのない「ボケなす」を防ぎます。",
+      "主枝と勢いの良い側枝2本の計3本仕立てにすると風通しが良く、鉢植えでも実が大きく育ちます。",
+      "肥料食いのため2週間に1回追肥し、7月下旬頃に枝を1/3ほど切り戻す「更新剪定」を行うと美味しい秋なすが楽しめます。"
+    ],
+    "thresholds": {
+      "temperature": {
+        "healthy_min": 22,
+        "healthy_max": 30,
+        "danger_min": 12,
+        "danger_max": 36,
+        "unit": "celsius",
+        "basis": "literature_and_tuning",
+        "evaluation": {
+          "mode": "realtime",
+          "caution_delay_minutes": 30,
+          "needs_care_delay_minutes": 120,
+          "danger_immediate": true,
+          "reminder_after_hours": 6
+        }
+      },
+      "humidity": {
+        "healthy_min": 50,
+        "healthy_max": 75,
+        "needs_care_min": 30,
+        "needs_care_max": 85,
+        "unit": "percent",
+        "basis": "literature_and_tuning",
+        "evaluation": {
+          "mode": "daily",
+          "evaluate_at_jst": "15:00",
+          "window": "24h",
+          "aggregate": "mean",
+          "notify_on": [
+            "needs_care"
+          ]
+        }
+      },
+      "illuminance": {
+        "healthy_min": 5000,
+        "healthy_max": 55000,
+        "caution_min": 2000,
+        "unit": "lux",
+        "basis": "literature_and_tuning",
+        "evaluation": {
+          "mode": "daily",
+          "evaluate_at_jst": "15:00",
+          "window": "24h",
+          "daytime_hours_jst": [
+            6,
+            18
+          ],
+          "aggregate": "mean",
+          "notify_on": [
+            "needs_care"
+          ]
+        }
+      },
+      "soil": {
+        "summer": {
+          "healthy": 55,
+          "needs_care": 28
+        },
+        "winter": {
+          "healthy": 22,
+          "needs_care": 11
+        },
+        "default": {
+          "healthy": 48,
+          "needs_care": 24
+        },
+        "unit": "percent",
+        "basis": "literature_and_tuning",
+        "evaluation": {
+          "mode": "realtime",
+          "seasonal": true,
+          "caution_delay_hours": 6,
+          "watering_relief_hours": 2,
+          "reminder_after_hours": 6
+        }
+      }
+    },
+    "season_highlights": {
+      "active_months": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "peak_label": "栽培・収穫期：5〜10月（夏〜秋なすまで長期収穫）",
+      "note": "夏の水切れ対策が収量とツヤを左右します。真夏に一度切り戻して追肥すると、秋に皮が柔らかく甘い秋なすが採れます。"
+    },
+    "pet_safety": {
+      "status": "toxic",
+      "dogs": "toxic",
+      "cats": "toxic",
+      "note": "ナス科の葉・茎・ヘタ・未熟果にはソラニン類が含まれ、犬・猫が誤食すると嘔吐・下痢・元気消失などの中毒症状を起こすおそれがあります。"
+    }
+  }
+}

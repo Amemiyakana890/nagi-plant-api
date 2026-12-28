@@ -1,0 +1,177 @@
+{
+  "$schema": "../schema.json",
+  "api_version": "v1",
+  "name": "Nagi no Niwa Plant Open API",
+  "name_ja": "凪の庭 植物オープンデータ API",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "Data by Nagi no Niwa Plant Open API (CC BY 4.0)",
+  "updated_at": "2026-12-10",
+  "region": {
+    "country": "JP",
+    "area": "Honshu (indoor / balcony)",
+    "timezone": "Asia/Tokyo",
+    "note": "季節の月区分および育成基準は、営農・露地農家向けではなく、日本の本州における室内およびマンションのベランダ（鉢・プランター）での観葉植物・草花・ハーブ・家庭菜園管理を前提としています。各植物の推奨環境は species[].environment を参照してください。"
+  },
+  "seasons": {
+    "summer": [
+      6,
+      7,
+      8,
+      9
+    ],
+    "winter": [
+      12,
+      1,
+      2
+    ],
+    "default": [
+      3,
+      4,
+      5,
+      10,
+      11
+    ]
+  },
+  "basis_definitions": {
+    "measured_in_house": "実測ベース（M5Stack Unit Earth U019＋砂ポケット運用での実測値を基準に設定）",
+    "literature_and_tuning": "園芸資料＋運用調整（一般的な公開園芸情報と室内運用上の通知頻度調整に基づく暫定値）"
+  },
+  "sensor_calibration": {
+    "soil_moisture": {
+      "reference_sensor": "M5Stack Unit Earth (U019, resistive) with sand-pocket placement",
+      "adc_resolution_bits": 12,
+      "formula": "percent = clamp((raw - raw_dry) / (raw_wet - raw_dry) * 100, 0, 100)",
+      "reference_points": {
+        "raw_dry": 3745,
+        "raw_wet": 2020,
+        "note": "上記はESP32(GPIO32接続)＋砂ポケット構成時の参考値です。土壌水分%はセンサー機種・配線・用土に強く依存するため、他のセンサーや培養土で利用する場合は必ず乾燥時(0%)と湿潤時(100%)の2点校正を行ってください。"
+      }
+    }
+  },
+  "species": {
+    "key": "shiso",
+    "category": "vegetable",
+    "environment": "outdoor",
+    "difficulty": "beginner",
+    "traits": [
+      "humidity_loving",
+      "shade_tolerant"
+    ],
+    "name": "大葉（青ジソ）",
+    "name_en": "Green Shiso",
+    "aliases": [
+      "青ジソ",
+      "シソ",
+      "青紫蘇",
+      "大葉"
+    ],
+    "scientific_name": "Perilla frutescens var. crispa",
+    "genus": "Perilla",
+    "family": "Lamiaceae",
+    "taxonomy_ja": "シソ科シソ属",
+    "family_name": "シソ科",
+    "description": "マンションのやや半日陰のベランダでも元気に育つ日本の家庭菜園定番。乾燥に弱く水切れすると葉が硬くなりやすい",
+    "care_tips": [
+      "強い直射日光に当て続けると葉が硬くなるため、午前中だけ日が当たる明るい半日陰のベランダが最適です。",
+      "水切れに弱いため、春〜夏は土の表面が乾いたらたっぷり水やりをして柔らかな葉を保ちましょう。",
+      "草丈が20〜30cmになったら先端を摘心すると脇芽が増えて秋まで長く収穫できます。",
+      "乾燥するとハダニやバッタがつきやすいため、ときどき葉の裏にも水やりついでに霧吹きすると予防になります。"
+    ],
+    "thresholds": {
+      "temperature": {
+        "healthy_min": 18,
+        "healthy_max": 28,
+        "danger_min": 8,
+        "danger_max": 35,
+        "unit": "celsius",
+        "basis": "literature_and_tuning",
+        "evaluation": {
+          "mode": "realtime",
+          "caution_delay_minutes": 30,
+          "needs_care_delay_minutes": 120,
+          "danger_immediate": true,
+          "reminder_after_hours": 6
+        }
+      },
+      "humidity": {
+        "healthy_min": 50,
+        "healthy_max": 75,
+        "needs_care_min": 30,
+        "needs_care_max": 85,
+        "unit": "percent",
+        "basis": "literature_and_tuning",
+        "evaluation": {
+          "mode": "daily",
+          "evaluate_at_jst": "15:00",
+          "window": "24h",
+          "aggregate": "mean",
+          "notify_on": [
+            "needs_care"
+          ]
+        }
+      },
+      "illuminance": {
+        "healthy_min": 2000,
+        "healthy_max": 20000,
+        "caution_min": 1000,
+        "unit": "lux",
+        "basis": "literature_and_tuning",
+        "evaluation": {
+          "mode": "daily",
+          "evaluate_at_jst": "15:00",
+          "window": "24h",
+          "daytime_hours_jst": [
+            6,
+            18
+          ],
+          "aggregate": "mean",
+          "notify_on": [
+            "needs_care"
+          ]
+        }
+      },
+      "soil": {
+        "summer": {
+          "healthy": 50,
+          "needs_care": 25
+        },
+        "winter": {
+          "healthy": 25,
+          "needs_care": 12
+        },
+        "default": {
+          "healthy": 45,
+          "needs_care": 22
+        },
+        "unit": "percent",
+        "basis": "literature_and_tuning",
+        "evaluation": {
+          "mode": "realtime",
+          "seasonal": true,
+          "caution_delay_hours": 6,
+          "watering_relief_hours": 2,
+          "reminder_after_hours": 6
+        }
+      }
+    },
+    "season_highlights": {
+      "active_months": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "peak_label": "収穫期：5〜10月 ／ 花穂：9〜10月",
+      "note": "初夏から秋まで柔らかい葉を次々に収穫でき、秋には穂ジソも楽しめます。暑さが落ち着く晩秋に種をつけて一生を終えます。"
+    },
+    "pet_safety": {
+      "status": "caution",
+      "dogs": "caution",
+      "cats": "caution",
+      "note": "シソ科特有の成分（ペリラケトン等）を含むため、特に猫や犬が葉や種を大量に誤食しないよう注意が必要です。"
+    }
+  }
+}

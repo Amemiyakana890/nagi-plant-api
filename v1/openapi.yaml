@@ -1,0 +1,386 @@
+openapi: 3.1.0
+info:
+  title: Nagi no Niwa Plant Open API（凪の庭 植物オープンデータ API）
+  version: 1.9.1
+  summary: 日本の本州の室内・マンションベランダ向け植物育成基準オープンデータ API
+  description: |
+    日本の本州における室内観葉植物およびマンションベランダ（鉢・プランター）での
+    草花・鉢花・花木・ハーブ・家庭菜園（野菜）・多肉植物/サボテン管理に向けた、無料・認証不要の静的 JSON API です。
+    日本語ケア情報、日本の季節区分（夏・春秋・冬）、評価ロジックメタ情報（`evaluation`）、
+    根拠区分（`basis`）、土壌水分2点校正換算式（`sensor_calibration`）、
+    難易度・季節メモ・犬猫ペット安全性目安（`pet_safety`）を構造化して提供します。
+
+    - ライセンス: CC BY 4.0（クレジット表記のみで商用・非商用・改変利用可）
+    - 互換性ポリシー: 項目や新種の追加は `v1` 互換を維持、フィールド名の変更・削除は `v2` とします。
+  license:
+    name: CC BY 4.0
+    url: https://creativecommons.org/licenses/by/4.0/
+  contact:
+    name: Nagi no Niwa Plant Open API (GitHub)
+    url: https://github.com/Amemiyakana890/nagi-plant-api
+
+servers:
+  - url: https://amemiyakana890.github.io/nagi-plant-api
+    description: GitHub Pages 本番公開サーバー（HTTPS）
+
+tags:
+  - name: Index
+    description: 軽量一覧・メタ情報
+  - name: Categories
+    description: カテゴリ別データ（観葉植物 / 草花・鉢花・花木 / ハーブ / 家庭菜園・野菜 / 多肉植物・サボテン）
+  - name: Species
+    description: 植物種ごとの詳細データおよび全種マスター
+  - name: Schema
+    description: JSON Schema 定義
+
+paths:
+  /v1/index.json:
+    get:
+      tags: [Index]
+      operationId: getLightSpeciesIndex
+      summary: 全種の軽量インデックス一覧を取得
+      description: 検索機能・メニュー表示・IoT端末向けに最適化された軽量サマリー一覧を返します。
+      responses:
+        '200':
+          description: 取得成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LightIndexResponse'
+
+  /v1/categories/{category}.json:
+    get:
+      tags: [Categories]
+      operationId: getSpeciesByCategory
+      summary: カテゴリ別の植物詳細一覧を取得
+      parameters:
+        - name: category
+          in: path
+          required: true
+          description: 植物カテゴリキー
+          schema:
+            type: string
+            enum: [foliage, flowering, herb, vegetable, succulent]
+      responses:
+        '200':
+          description: 取得成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CategoryResponse'
+        '404':
+          description: 指定されたカテゴリが存在しません
+
+  /v1/species/{key}.json:
+    get:
+      tags: [Species]
+      operationId: getSpeciesByKey
+      summary: 指定した1種の詳細データを取得
+      parameters:
+        - name: key
+          in: path
+          required: true
+          description: 植物種キー（例：monstera, coffee_tree, helleborus, lavender, cherry_tomato）
+          schema:
+            type: string
+            pattern: '^[a-z0-9_-]+$'
+          example: monstera
+      responses:
+        '200':
+          description: 取得成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SingleSpeciesResponse'
+        '404':
+          description: 指定された植物種キーが存在しません
+
+  /v1/species.json:
+    get:
+      tags: [Species]
+      operationId: getAllSpecies
+      summary: 全種の完全版マスターJSONを取得
+      description: 収録中の全植物種の育成基準・評価メタ・ケアポイント・ペット安全性・校正換算式を一括取得します。
+      responses:
+        '200':
+          description: 取得成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SpeciesListResponse'
+
+  /v1/schema.json:
+    get:
+      tags: [Schema]
+      operationId: getJsonSchema
+      summary: JSON Schema (Draft 2020-12) を取得
+      responses:
+        '200':
+          description: JSON Schema 本体
+          content:
+            application/json:
+              schema:
+                type: object
+
+components:
+  schemas:
+    RegionInfo:
+      type: object
+      required: [country, area, timezone, note]
+      properties:
+        country:
+          type: string
+          example: JP
+        area:
+          type: string
+          example: Honshu (indoor / balcony)
+        timezone:
+          type: string
+          example: Asia/Tokyo
+        note:
+          type: string
+
+    SeasonDefinition:
+      type: object
+      required: [summer, winter, default]
+      properties:
+        summer:
+          type: array
+          items: { type: integer, minimum: 1, maximum: 12 }
+          example: [6, 7, 8, 9]
+        winter:
+          type: array
+          items: { type: integer, minimum: 1, maximum: 12 }
+          example: [12, 1, 2]
+        default:
+          type: array
+          items: { type: integer, minimum: 1, maximum: 12 }
+          example: [3, 4, 5, 10, 11]
+
+    BasisType:
+      type: string
+      enum: [measured_in_house, literature_and_tuning]
+
+    SoilBand:
+      type: object
+      required: [healthy, needs_care]
+      properties:
+        healthy:
+          type: number
+          description: 適正下限（%以上）
+        needs_care:
+          type: number
+          description: 要ケア境界（%未満で要ケア）
+
+    SeasonHighlights:
+      type: object
+      required: [active_months, peak_label, note]
+      properties:
+        active_months:
+          type: array
+          items: { type: integer, minimum: 1, maximum: 12 }
+        peak_label:
+          type: string
+          example: 生長期：4〜10月 ／ 休眠期：12〜2月
+        note:
+          type: string
+
+    PetSafety:
+      type: object
+      required: [status, dogs, cats, note]
+      properties:
+        status:
+          type: string
+          enum: [safe, caution, toxic]
+        dogs:
+          type: string
+          enum: [safe, caution, toxic]
+        cats:
+          type: string
+          enum: [safe, caution, toxic]
+        note:
+          type: string
+
+    Thresholds:
+      type: object
+      required: [temperature, humidity, illuminance, soil]
+      properties:
+        temperature:
+          type: object
+          required: [healthy_min, healthy_max, danger_min, danger_max, unit, basis, evaluation]
+          properties:
+            healthy_min: { type: number }
+            healthy_max: { type: number }
+            danger_min: { type: number }
+            danger_max: { type: number }
+            unit: { type: string, const: celsius }
+            basis: { $ref: '#/components/schemas/BasisType' }
+            evaluation: { type: object }
+        humidity:
+          type: object
+          required: [healthy_min, healthy_max, needs_care_min, needs_care_max, unit, basis, evaluation]
+          properties:
+            healthy_min: { type: number }
+            healthy_max: { type: number }
+            needs_care_min: { type: number }
+            needs_care_max: { type: number }
+            unit: { type: string, const: percent }
+            basis: { $ref: '#/components/schemas/BasisType' }
+            evaluation: { type: object }
+        illuminance:
+          type: object
+          required: [healthy_min, healthy_max, caution_min, unit, basis, evaluation]
+          properties:
+            healthy_min: { type: number }
+            healthy_max: { type: number }
+            caution_min: { type: number }
+            unit: { type: string, const: lux }
+            basis: { $ref: '#/components/schemas/BasisType' }
+            evaluation: { type: object }
+        soil:
+          type: object
+          required: [summer, winter, default, unit, basis, evaluation]
+          properties:
+            summer: { $ref: '#/components/schemas/SoilBand' }
+            winter: { $ref: '#/components/schemas/SoilBand' }
+            default: { $ref: '#/components/schemas/SoilBand' }
+            unit: { type: string, const: percent }
+            basis: { $ref: '#/components/schemas/BasisType' }
+            evaluation: { type: object }
+
+    SpeciesItem:
+      type: object
+      required:
+        - key
+        - category
+        - environment
+        - difficulty
+        - name
+        - name_en
+        - aliases
+        - scientific_name
+        - genus
+        - family
+        - taxonomy_ja
+        - family_name
+        - description
+        - care_tips
+        - thresholds
+        - season_highlights
+        - pet_safety
+      properties:
+        key: { type: string, example: monstera }
+        category: { type: string, enum: [foliage, flowering, herb, vegetable, succulent] }
+        environment: { type: string, enum: [indoor, outdoor, indoor_or_outdoor] }
+        difficulty: { type: string, enum: [beginner, intermediate, advanced] }
+        traits:
+          type: array
+          items: { type: string }
+        name: { type: string, example: モンステラ }
+        name_en: { type: string, example: Swiss Cheese Plant }
+        aliases:
+          type: array
+          items: { type: string }
+        scientific_name: { type: string, example: Monstera deliciosa }
+        genus: { type: string, example: Monstera }
+        family: { type: string, example: Araceae }
+        taxonomy_ja: { type: string, example: サトイモ科モンステラ属 }
+        family_name: { type: string, example: サトイモ科 }
+        description: { type: string }
+        care_tips:
+          type: array
+          items: { type: string }
+        thresholds: { $ref: '#/components/schemas/Thresholds' }
+        season_highlights: { $ref: '#/components/schemas/SeasonHighlights' }
+        pet_safety: { $ref: '#/components/schemas/PetSafety' }
+
+    LightSpeciesSummary:
+      type: object
+      required: [key, category, environment, difficulty, name, name_en, scientific_name, endpoint, image]
+      properties:
+        key: { type: string }
+        category: { type: string, enum: [foliage, flowering, herb, vegetable, succulent] }
+        environment: { type: string, enum: [indoor, outdoor, indoor_or_outdoor] }
+        difficulty: { type: string, enum: [beginner, intermediate, advanced] }
+        name: { type: string }
+        name_en: { type: string }
+        aliases: { type: array, items: { type: string } }
+        scientific_name: { type: string }
+        family_name: { type: string }
+        traits: { type: array, items: { type: string } }
+        pet_safety_status: { type: string, enum: [safe, caution, toxic] }
+        soil_basis: { $ref: '#/components/schemas/BasisType' }
+        endpoint: { type: string, example: v1/species/monstera.json }
+        image: { type: string, example: assets/images/monstera.jpg }
+
+    LightIndexResponse:
+      type: object
+      required: [api_version, name, license, updated_at, region, count, endpoints, categories, species]
+      properties:
+        api_version: { type: string, const: v1 }
+        name: { type: string }
+        name_ja: { type: string }
+        license: { type: string }
+        license_url: { type: string, format: uri }
+        attribution: { type: string }
+        updated_at: { type: string, format: date }
+        region: { $ref: '#/components/schemas/RegionInfo' }
+        count: { type: integer }
+        endpoints: { type: object }
+        categories:
+          type: array
+          items: { type: object }
+        species:
+          type: array
+          items: { $ref: '#/components/schemas/LightSpeciesSummary' }
+
+    SpeciesListResponse:
+      type: object
+      required: [api_version, name, license, updated_at, region, seasons, species]
+      properties:
+        api_version: { type: string, const: v1 }
+        name: { type: string }
+        name_ja: { type: string }
+        license: { type: string }
+        license_url: { type: string, format: uri }
+        attribution: { type: string }
+        updated_at: { type: string, format: date }
+        region: { $ref: '#/components/schemas/RegionInfo' }
+        seasons: { $ref: '#/components/schemas/SeasonDefinition' }
+        basis_definitions: { type: object }
+        sensor_calibration: { type: object }
+        species:
+          type: array
+          items: { $ref: '#/components/schemas/SpeciesItem' }
+
+    CategoryResponse:
+      allOf:
+        - $ref: '#/components/schemas/SpeciesListResponse'
+        - type: object
+          required: [category]
+          properties:
+            category:
+              type: object
+              required: [key, name, name_en, count]
+              properties:
+                key: { type: string }
+                name: { type: string }
+                name_en: { type: string }
+                count: { type: integer }
+
+    SingleSpeciesResponse:
+      type: object
+      required: [api_version, name, license, updated_at, region, seasons, species]
+      properties:
+        api_version: { type: string, const: v1 }
+        name: { type: string }
+        name_ja: { type: string }
+        license: { type: string }
+        license_url: { type: string, format: uri }
+        attribution: { type: string }
+        updated_at: { type: string, format: date }
+        region: { $ref: '#/components/schemas/RegionInfo' }
+        seasons: { $ref: '#/components/schemas/SeasonDefinition' }
+        basis_definitions: { type: object }
+        sensor_calibration: { type: object }
+        species: { $ref: '#/components/schemas/SpeciesItem' }

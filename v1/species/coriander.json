@@ -1,0 +1,179 @@
+{
+  "$schema": "../schema.json",
+  "api_version": "v1",
+  "name": "Nagi no Niwa Plant Open API",
+  "name_ja": "凪の庭 植物オープンデータ API",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "Data by Nagi no Niwa Plant Open API (CC BY 4.0)",
+  "updated_at": "2026-12-10",
+  "region": {
+    "country": "JP",
+    "area": "Honshu (indoor / balcony)",
+    "timezone": "Asia/Tokyo",
+    "note": "季節の月区分および育成基準は、営農・露地農家向けではなく、日本の本州における室内およびマンションのベランダ（鉢・プランター）での観葉植物・草花・ハーブ・家庭菜園管理を前提としています。各植物の推奨環境は species[].environment を参照してください。"
+  },
+  "seasons": {
+    "summer": [
+      6,
+      7,
+      8,
+      9
+    ],
+    "winter": [
+      12,
+      1,
+      2
+    ],
+    "default": [
+      3,
+      4,
+      5,
+      10,
+      11
+    ]
+  },
+  "basis_definitions": {
+    "measured_in_house": "実測ベース（M5Stack Unit Earth U019＋砂ポケット運用での実測値を基準に設定）",
+    "literature_and_tuning": "園芸資料＋運用調整（一般的な公開園芸情報と室内運用上の通知頻度調整に基づく暫定値）"
+  },
+  "sensor_calibration": {
+    "soil_moisture": {
+      "reference_sensor": "M5Stack Unit Earth (U019, resistive) with sand-pocket placement",
+      "adc_resolution_bits": 12,
+      "formula": "percent = clamp((raw - raw_dry) / (raw_wet - raw_dry) * 100, 0, 100)",
+      "reference_points": {
+        "raw_dry": 3745,
+        "raw_wet": 2020,
+        "note": "上記はESP32(GPIO32接続)＋砂ポケット構成時の参考値です。土壌水分%はセンサー機種・配線・用土に強く依存するため、他のセンサーや培養土で利用する場合は必ず乾燥時(0%)と湿潤時(100%)の2点校正を行ってください。"
+      }
+    }
+  },
+  "species": {
+    "key": "coriander",
+    "category": "herb",
+    "environment": "indoor_or_outdoor",
+    "difficulty": "beginner",
+    "traits": [
+      "cold_tolerant",
+      "humidity_loving"
+    ],
+    "name": "パクチー（コリアンダー）",
+    "name_en": "Coriander",
+    "aliases": [
+      "パクチー",
+      "コリアンダー",
+      "シャンツァイ",
+      "香菜",
+      "コエンドロ"
+    ],
+    "scientific_name": "Coriandrum sativum",
+    "genus": "Coriandrum",
+    "family": "Apiaceae",
+    "taxonomy_ja": "セリ科コエンドロ属",
+    "family_name": "セリ科",
+    "description": "エスニック料理に欠かせない独特の香りの一年草ハーブ。涼しい春・秋が適期で、鉢植えやキッチン窓辺でも手軽に収穫できる",
+    "care_tips": [
+      "春・秋は日当たりの良いベランダや明るい窓辺で育てます。高温に弱く25℃を超えるとトウ立ち（花芽形成）しやすくなります。",
+      "土が極端に乾くとストレスで急にトウ立ちするため、土の表面が乾いたらたっぷり水やりして適湿を保ちましょう。",
+      "直根性で移植を嫌うため、種から育てる場合は最初から鉢やプランターへ直接まくのが成功のコツです。",
+      "草丈が15〜20cmになったら外側の葉からハサミで切り取ると、新しい葉が次々伸びて長く収穫できます。"
+    ],
+    "thresholds": {
+      "temperature": {
+        "healthy_min": 12,
+        "healthy_max": 24,
+        "danger_min": 0,
+        "danger_max": 31,
+        "unit": "celsius",
+        "basis": "literature_and_tuning",
+        "evaluation": {
+          "mode": "realtime",
+          "caution_delay_minutes": 30,
+          "needs_care_delay_minutes": 120,
+          "danger_immediate": true,
+          "reminder_after_hours": 6
+        }
+      },
+      "humidity": {
+        "healthy_min": 45,
+        "healthy_max": 70,
+        "needs_care_min": 25,
+        "needs_care_max": 80,
+        "unit": "percent",
+        "basis": "literature_and_tuning",
+        "evaluation": {
+          "mode": "daily",
+          "evaluate_at_jst": "15:00",
+          "window": "24h",
+          "aggregate": "mean",
+          "notify_on": [
+            "needs_care"
+          ]
+        }
+      },
+      "illuminance": {
+        "healthy_min": 2500,
+        "healthy_max": 30000,
+        "caution_min": 1200,
+        "unit": "lux",
+        "basis": "literature_and_tuning",
+        "evaluation": {
+          "mode": "daily",
+          "evaluate_at_jst": "15:00",
+          "window": "24h",
+          "daytime_hours_jst": [
+            6,
+            18
+          ],
+          "aggregate": "mean",
+          "notify_on": [
+            "needs_care"
+          ]
+        }
+      },
+      "soil": {
+        "summer": {
+          "healthy": 48,
+          "needs_care": 24
+        },
+        "winter": {
+          "healthy": 32,
+          "needs_care": 16
+        },
+        "default": {
+          "healthy": 45,
+          "needs_care": 22
+        },
+        "unit": "percent",
+        "basis": "literature_and_tuning",
+        "evaluation": {
+          "mode": "realtime",
+          "seasonal": true,
+          "caution_delay_hours": 6,
+          "watering_relief_hours": 2,
+          "reminder_after_hours": 6
+        }
+      }
+    },
+    "season_highlights": {
+      "active_months": [
+        3,
+        4,
+        5,
+        6,
+        9,
+        10,
+        11
+      ],
+      "peak_label": "収穫期：春（3〜6月）・秋（9〜11月）※真夏はトウ立ち注意",
+      "note": "涼しい春まき・秋まきが最も柔らかく香り豊かな葉が育ちます。秋まき株は防寒すれば冬越しして早春にも収穫できます。"
+    },
+    "pet_safety": {
+      "status": "safe",
+      "dogs": "safe",
+      "cats": "safe",
+      "note": "パクチー（Coriandrum sativum）はASPCAでは犬・猫に対して無毒とされています（ただし大量摂取による軽度の胃腸不調には注意）。"
+    }
+  }
+}

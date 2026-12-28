@@ -1,0 +1,178 @@
+{
+  "$schema": "../schema.json",
+  "api_version": "v1",
+  "name": "Nagi no Niwa Plant Open API",
+  "name_ja": "凪の庭 植物オープンデータ API",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "Data by Nagi no Niwa Plant Open API (CC BY 4.0)",
+  "updated_at": "2026-12-10",
+  "region": {
+    "country": "JP",
+    "area": "Honshu (indoor / balcony)",
+    "timezone": "Asia/Tokyo",
+    "note": "季節の月区分および育成基準は、営農・露地農家向けではなく、日本の本州における室内およびマンションのベランダ（鉢・プランター）での観葉植物・草花・ハーブ・家庭菜園管理を前提としています。各植物の推奨環境は species[].environment を参照してください。"
+  },
+  "seasons": {
+    "summer": [
+      6,
+      7,
+      8,
+      9
+    ],
+    "winter": [
+      12,
+      1,
+      2
+    ],
+    "default": [
+      3,
+      4,
+      5,
+      10,
+      11
+    ]
+  },
+  "basis_definitions": {
+    "measured_in_house": "実測ベース（M5Stack Unit Earth U019＋砂ポケット運用での実測値を基準に設定）",
+    "literature_and_tuning": "園芸資料＋運用調整（一般的な公開園芸情報と室内運用上の通知頻度調整に基づく暫定値）"
+  },
+  "sensor_calibration": {
+    "soil_moisture": {
+      "reference_sensor": "M5Stack Unit Earth (U019, resistive) with sand-pocket placement",
+      "adc_resolution_bits": 12,
+      "formula": "percent = clamp((raw - raw_dry) / (raw_wet - raw_dry) * 100, 0, 100)",
+      "reference_points": {
+        "raw_dry": 3745,
+        "raw_wet": 2020,
+        "note": "上記はESP32(GPIO32接続)＋砂ポケット構成時の参考値です。土壌水分%はセンサー機種・配線・用土に強く依存するため、他のセンサーや培養土で利用する場合は必ず乾燥時(0%)と湿潤時(100%)の2点校正を行ってください。"
+      }
+    }
+  },
+  "species": {
+    "key": "north_pole",
+    "category": "flowering",
+    "environment": "outdoor",
+    "difficulty": "beginner",
+    "traits": [
+      "cold_tolerant",
+      "bright_light"
+    ],
+    "name": "ノースポール",
+    "name_en": "North Pole Daisy",
+    "aliases": [
+      "クリサンセマム・ノースポール",
+      "カンシロギク",
+      "寒白菊",
+      "Chrysanthemum paludosum"
+    ],
+    "scientific_name": "Leucanthemum paludosum",
+    "genus": "Leucanthemum",
+    "family": "Asteraceae",
+    "taxonomy_ja": "キク科フランスギク属",
+    "family_name": "キク科",
+    "description": "冬から春にかけて白い小花を株いっぱいに咲かせる寒さに強い定番草花。初心者でも鉢植えで育てやすい",
+    "care_tips": [
+      "日当たりの良い屋外・ベランダで管理すると花つきが良く、こんもりとした株姿に育ちます。",
+      "土の表面が乾いたら株元にたっぷり水やりし、過湿や長雨による蒸れを防ぎましょう。",
+      "咲き終わった花がらをこまめに摘むと、春遅くまで次々と新しい花が上がってきます。",
+      "耐寒性は高いですが、強い霜が続く日は軒下へ移すと葉の傷みを抑えられます。"
+    ],
+    "thresholds": {
+      "temperature": {
+        "healthy_min": 5,
+        "healthy_max": 22,
+        "danger_min": -3,
+        "danger_max": 30,
+        "unit": "celsius",
+        "basis": "literature_and_tuning",
+        "evaluation": {
+          "mode": "realtime",
+          "caution_delay_minutes": 30,
+          "needs_care_delay_minutes": 120,
+          "danger_immediate": true,
+          "reminder_after_hours": 6
+        }
+      },
+      "humidity": {
+        "healthy_min": 40,
+        "healthy_max": 65,
+        "needs_care_min": 20,
+        "needs_care_max": 80,
+        "unit": "percent",
+        "basis": "literature_and_tuning",
+        "evaluation": {
+          "mode": "daily",
+          "evaluate_at_jst": "15:00",
+          "window": "24h",
+          "aggregate": "mean",
+          "notify_on": [
+            "needs_care"
+          ]
+        }
+      },
+      "illuminance": {
+        "healthy_min": 4000,
+        "healthy_max": 45000,
+        "caution_min": 1500,
+        "unit": "lux",
+        "basis": "literature_and_tuning",
+        "evaluation": {
+          "mode": "daily",
+          "evaluate_at_jst": "15:00",
+          "window": "24h",
+          "daytime_hours_jst": [
+            6,
+            18
+          ],
+          "aggregate": "mean",
+          "notify_on": [
+            "needs_care"
+          ]
+        }
+      },
+      "soil": {
+        "summer": {
+          "healthy": 35,
+          "needs_care": 18
+        },
+        "winter": {
+          "healthy": 30,
+          "needs_care": 15
+        },
+        "default": {
+          "healthy": 35,
+          "needs_care": 18
+        },
+        "unit": "percent",
+        "basis": "literature_and_tuning",
+        "evaluation": {
+          "mode": "realtime",
+          "seasonal": true,
+          "caution_delay_hours": 6,
+          "watering_relief_hours": 2,
+          "reminder_after_hours": 6
+        }
+      }
+    },
+    "season_highlights": {
+      "active_months": [
+        11,
+        12,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "peak_label": "開花期：12〜5月（冬〜春）",
+      "note": "冬の寒さに耐えながら咲き続け、春に最も花数が増えます。高温多湿の梅雨頃に花期を終える秋まき一年草です。"
+    },
+    "pet_safety": {
+      "status": "toxic",
+      "dogs": "toxic",
+      "cats": "toxic",
+      "note": "キク科植物に含まれるピレトリン類等により、犬・猫が誤食すると嘔吐・下痢・よだれなどを起こすおそれがあります。"
+    }
+  }
+}

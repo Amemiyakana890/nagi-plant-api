@@ -1,0 +1,174 @@
+{
+  "$schema": "../schema.json",
+  "api_version": "v1",
+  "name": "Nagi no Niwa Plant Open API",
+  "name_ja": "凪の庭 植物オープンデータ API",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "Data by Nagi no Niwa Plant Open API (CC BY 4.0)",
+  "updated_at": "2026-12-10",
+  "region": {
+    "country": "JP",
+    "area": "Honshu (indoor / balcony)",
+    "timezone": "Asia/Tokyo",
+    "note": "季節の月区分および育成基準は、営農・露地農家向けではなく、日本の本州における室内およびマンションのベランダ（鉢・プランター）での観葉植物・草花・ハーブ・家庭菜園管理を前提としています。各植物の推奨環境は species[].environment を参照してください。"
+  },
+  "seasons": {
+    "summer": [
+      6,
+      7,
+      8,
+      9
+    ],
+    "winter": [
+      12,
+      1,
+      2
+    ],
+    "default": [
+      3,
+      4,
+      5,
+      10,
+      11
+    ]
+  },
+  "basis_definitions": {
+    "measured_in_house": "実測ベース（M5Stack Unit Earth U019＋砂ポケット運用での実測値を基準に設定）",
+    "literature_and_tuning": "園芸資料＋運用調整（一般的な公開園芸情報と室内運用上の通知頻度調整に基づく暫定値）"
+  },
+  "sensor_calibration": {
+    "soil_moisture": {
+      "reference_sensor": "M5Stack Unit Earth (U019, resistive) with sand-pocket placement",
+      "adc_resolution_bits": 12,
+      "formula": "percent = clamp((raw - raw_dry) / (raw_wet - raw_dry) * 100, 0, 100)",
+      "reference_points": {
+        "raw_dry": 3745,
+        "raw_wet": 2020,
+        "note": "上記はESP32(GPIO32接続)＋砂ポケット構成時の参考値です。土壌水分%はセンサー機種・配線・用土に強く依存するため、他のセンサーや培養土で利用する場合は必ず乾燥時(0%)と湿潤時(100%)の2点校正を行ってください。"
+      }
+    }
+  },
+  "species": {
+    "key": "edamame",
+    "category": "vegetable",
+    "environment": "outdoor",
+    "difficulty": "beginner",
+    "traits": [
+      "bright_light"
+    ],
+    "name": "枝豆（エダマメ）",
+    "name_en": "Edamame",
+    "aliases": [
+      "エダマメ",
+      "大豆（未熟豆）",
+      "ベランダ枝豆"
+    ],
+    "scientific_name": "Glycine max",
+    "genus": "Glycine",
+    "family": "Fabaceae",
+    "taxonomy_ja": "マメ科ダイズ属",
+    "family_name": "マメ科",
+    "description": "標準プランターで種まきから約80日で収穫できる人気夏野菜。採れたてならではの甘みと香りをベランダで楽しめる",
+    "care_tips": [
+      "日当たりの非常に良い屋外・ベランダで育てないと実入りが悪くなるため、最も日照時間の長い場所を選びましょう。",
+      "種まき直後の過湿は種が腐りやすいため控えめにし、花が咲いてさやが膨らみ始めたら水切れしないようたっぷり水やりします。",
+      "窒素肥料を多く与えすぎると葉ばかり茂ってさやがつかない（つるぼけ）ため、肥料は控えめが基本です。",
+      "さやが8割ほどふっくら膨らみ、濃い緑のうちに朝採りすると最も甘みが強く美味しく食べられます。"
+    ],
+    "thresholds": {
+      "temperature": {
+        "healthy_min": 18,
+        "healthy_max": 28,
+        "danger_min": 10,
+        "danger_max": 35,
+        "unit": "celsius",
+        "basis": "literature_and_tuning",
+        "evaluation": {
+          "mode": "realtime",
+          "caution_delay_minutes": 30,
+          "needs_care_delay_minutes": 120,
+          "danger_immediate": true,
+          "reminder_after_hours": 6
+        }
+      },
+      "humidity": {
+        "healthy_min": 45,
+        "healthy_max": 70,
+        "needs_care_min": 25,
+        "needs_care_max": 85,
+        "unit": "percent",
+        "basis": "literature_and_tuning",
+        "evaluation": {
+          "mode": "daily",
+          "evaluate_at_jst": "15:00",
+          "window": "24h",
+          "aggregate": "mean",
+          "notify_on": [
+            "needs_care"
+          ]
+        }
+      },
+      "illuminance": {
+        "healthy_min": 5000,
+        "healthy_max": 50000,
+        "caution_min": 2000,
+        "unit": "lux",
+        "basis": "literature_and_tuning",
+        "evaluation": {
+          "mode": "daily",
+          "evaluate_at_jst": "15:00",
+          "window": "24h",
+          "daytime_hours_jst": [
+            6,
+            18
+          ],
+          "aggregate": "mean",
+          "notify_on": [
+            "needs_care"
+          ]
+        }
+      },
+      "soil": {
+        "summer": {
+          "healthy": 45,
+          "needs_care": 22
+        },
+        "winter": {
+          "healthy": 20,
+          "needs_care": 10
+        },
+        "default": {
+          "healthy": 40,
+          "needs_care": 20
+        },
+        "unit": "percent",
+        "basis": "literature_and_tuning",
+        "evaluation": {
+          "mode": "realtime",
+          "seasonal": true,
+          "caution_delay_hours": 6,
+          "watering_relief_hours": 2,
+          "reminder_after_hours": 6
+        }
+      }
+    },
+    "season_highlights": {
+      "active_months": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "peak_label": "栽培・収穫期：4〜8月（種まきから約80日）",
+      "note": "4〜5月に種をまくと7〜8月に収穫できます。開花からさやが太る時期の水やりが実入りの良さを左右します。"
+    },
+    "pet_safety": {
+      "status": "caution",
+      "dogs": "caution",
+      "cats": "caution",
+      "note": "加熱した枝豆自体は少量なら問題ないとされますが、生豆・硬いさや・茎葉の誤食は犬・猫の消化不良や詰まりの原因になるため注意が必要です。"
+    }
+  }
+}

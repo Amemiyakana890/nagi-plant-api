@@ -1,0 +1,179 @@
+{
+  "$schema": "../schema.json",
+  "api_version": "v1",
+  "name": "Nagi no Niwa Plant Open API",
+  "name_ja": "凪の庭 植物オープンデータ API",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "Data by Nagi no Niwa Plant Open API (CC BY 4.0)",
+  "updated_at": "2026-12-10",
+  "region": {
+    "country": "JP",
+    "area": "Honshu (indoor / balcony)",
+    "timezone": "Asia/Tokyo",
+    "note": "季節の月区分および育成基準は、営農・露地農家向けではなく、日本の本州における室内およびマンションのベランダ（鉢・プランター）での観葉植物・草花・ハーブ・家庭菜園管理を前提としています。各植物の推奨環境は species[].environment を参照してください。"
+  },
+  "seasons": {
+    "summer": [
+      6,
+      7,
+      8,
+      9
+    ],
+    "winter": [
+      12,
+      1,
+      2
+    ],
+    "default": [
+      3,
+      4,
+      5,
+      10,
+      11
+    ]
+  },
+  "basis_definitions": {
+    "measured_in_house": "実測ベース（M5Stack Unit Earth U019＋砂ポケット運用での実測値を基準に設定）",
+    "literature_and_tuning": "園芸資料＋運用調整（一般的な公開園芸情報と室内運用上の通知頻度調整に基づく暫定値）"
+  },
+  "sensor_calibration": {
+    "soil_moisture": {
+      "reference_sensor": "M5Stack Unit Earth (U019, resistive) with sand-pocket placement",
+      "adc_resolution_bits": 12,
+      "formula": "percent = clamp((raw - raw_dry) / (raw_wet - raw_dry) * 100, 0, 100)",
+      "reference_points": {
+        "raw_dry": 3745,
+        "raw_wet": 2020,
+        "note": "上記はESP32(GPIO32接続)＋砂ポケット構成時の参考値です。土壌水分%はセンサー機種・配線・用土に強く依存するため、他のセンサーや培養土で利用する場合は必ず乾燥時(0%)と湿潤時(100%)の2点校正を行ってください。"
+      }
+    }
+  },
+  "species": {
+    "key": "areca_palm",
+    "category": "foliage",
+    "environment": "indoor",
+    "difficulty": "beginner",
+    "traits": [
+      "bright_light",
+      "humidity_loving"
+    ],
+    "name": "アレカヤシ",
+    "name_en": "Areca Palm",
+    "aliases": [
+      "コガネタケヤシ",
+      "黄金竹椰子",
+      "ヤマドリヤシ",
+      "バタフライパーム",
+      "Chrysalidocarpus lutescens"
+    ],
+    "scientific_name": "Dypsis lutescens",
+    "genus": "Dypsis",
+    "family": "Arecaceae",
+    "taxonomy_ja": "ヤシ科ヤマドリヤシ属",
+    "family_name": "ヤシ科",
+    "description": "爽やかな羽状の葉が弧を描いて広がる南国リゾート定番のヤシ。蒸散量が多く室内を軽やかに彩り、犬・猫にも安全",
+    "care_tips": [
+      "レースカーテン越しの明るい室内で育てます。テーブルヤシより光を好むため、暗すぎる場所では葉色が薄くなりやすいです。",
+      "春〜秋の生長期は水をよく吸うため、土の表面が乾いたら鉢底から流れるまでたっぷり水やりしましょう。",
+      "乾燥した室内では葉先が茶色くなったりハダニがつきやすいため、こまめに霧吹きで葉水を与えると瑞々しさを保てます。",
+      "寒さにはやや弱いため、冬は10℃以上の暖かい部屋に置き、水やりは土が乾いてから2〜3日待つ程度に控えめに管理します。"
+    ],
+    "thresholds": {
+      "temperature": {
+        "healthy_min": 18,
+        "healthy_max": 30,
+        "danger_min": 8,
+        "danger_max": 36,
+        "unit": "celsius",
+        "basis": "literature_and_tuning",
+        "evaluation": {
+          "mode": "realtime",
+          "caution_delay_minutes": 30,
+          "needs_care_delay_minutes": 120,
+          "danger_immediate": true,
+          "reminder_after_hours": 6
+        }
+      },
+      "humidity": {
+        "healthy_min": 45,
+        "healthy_max": 75,
+        "needs_care_min": 25,
+        "needs_care_max": 85,
+        "unit": "percent",
+        "basis": "literature_and_tuning",
+        "evaluation": {
+          "mode": "daily",
+          "evaluate_at_jst": "15:00",
+          "window": "24h",
+          "aggregate": "mean",
+          "notify_on": [
+            "needs_care"
+          ]
+        }
+      },
+      "illuminance": {
+        "healthy_min": 1800,
+        "healthy_max": 22000,
+        "caution_min": 700,
+        "unit": "lux",
+        "basis": "literature_and_tuning",
+        "evaluation": {
+          "mode": "daily",
+          "evaluate_at_jst": "15:00",
+          "window": "24h",
+          "daytime_hours_jst": [
+            6,
+            18
+          ],
+          "aggregate": "mean",
+          "notify_on": [
+            "needs_care"
+          ]
+        }
+      },
+      "soil": {
+        "summer": {
+          "healthy": 44,
+          "needs_care": 22
+        },
+        "winter": {
+          "healthy": 24,
+          "needs_care": 12
+        },
+        "default": {
+          "healthy": 38,
+          "needs_care": 18
+        },
+        "unit": "percent",
+        "basis": "literature_and_tuning",
+        "evaluation": {
+          "mode": "realtime",
+          "seasonal": true,
+          "caution_delay_hours": 6,
+          "watering_relief_hours": 2,
+          "reminder_after_hours": 6
+        }
+      }
+    },
+    "season_highlights": {
+      "active_months": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "peak_label": "生長期：4〜10月 ／ 休眠期：12〜2月",
+      "note": "暖かい季節に株元からヤリのような新芽が立ち上がり、涼やかな羽状葉が次々と開きます。自然な加湿効果でも人気の種です。"
+    },
+    "pet_safety": {
+      "status": "safe",
+      "dogs": "safe",
+      "cats": "safe",
+      "note": "アレカヤシ（Dypsis lutescens）はASPCAで犬・猫に対して無毒とされている、ペットと暮らしやすい大型観葉植物です。"
+    }
+  }
+}

@@ -1,0 +1,178 @@
+{
+  "$schema": "../schema.json",
+  "api_version": "v1",
+  "name": "Nagi no Niwa Plant Open API",
+  "name_ja": "凪の庭 植物オープンデータ API",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "Data by Nagi no Niwa Plant Open API (CC BY 4.0)",
+  "updated_at": "2026-12-10",
+  "region": {
+    "country": "JP",
+    "area": "Honshu (indoor / balcony)",
+    "timezone": "Asia/Tokyo",
+    "note": "季節の月区分および育成基準は、営農・露地農家向けではなく、日本の本州における室内およびマンションのベランダ（鉢・プランター）での観葉植物・草花・ハーブ・家庭菜園管理を前提としています。各植物の推奨環境は species[].environment を参照してください。"
+  },
+  "seasons": {
+    "summer": [
+      6,
+      7,
+      8,
+      9
+    ],
+    "winter": [
+      12,
+      1,
+      2
+    ],
+    "default": [
+      3,
+      4,
+      5,
+      10,
+      11
+    ]
+  },
+  "basis_definitions": {
+    "measured_in_house": "実測ベース（M5Stack Unit Earth U019＋砂ポケット運用での実測値を基準に設定）",
+    "literature_and_tuning": "園芸資料＋運用調整（一般的な公開園芸情報と室内運用上の通知頻度調整に基づく暫定値）"
+  },
+  "sensor_calibration": {
+    "soil_moisture": {
+      "reference_sensor": "M5Stack Unit Earth (U019, resistive) with sand-pocket placement",
+      "adc_resolution_bits": 12,
+      "formula": "percent = clamp((raw - raw_dry) / (raw_wet - raw_dry) * 100, 0, 100)",
+      "reference_points": {
+        "raw_dry": 3745,
+        "raw_wet": 2020,
+        "note": "上記はESP32(GPIO32接続)＋砂ポケット構成時の参考値です。土壌水分%はセンサー機種・配線・用土に強く依存するため、他のセンサーや培養土で利用する場合は必ず乾燥時(0%)と湿潤時(100%)の2点校正を行ってください。"
+      }
+    }
+  },
+  "species": {
+    "key": "spinach",
+    "category": "vegetable",
+    "environment": "outdoor",
+    "difficulty": "beginner",
+    "traits": [
+      "cold_tolerant",
+      "bright_light"
+    ],
+    "name": "ほうれん草（ホウレンソウ）",
+    "name_en": "Spinach",
+    "aliases": [
+      "ホウレンソウ",
+      "法蓮草",
+      "サラダほうれん草"
+    ],
+    "scientific_name": "Spinacia oleracea",
+    "genus": "Spinacia",
+    "family": "Amaranthaceae",
+    "taxonomy_ja": "ヒユ科ホウレンソウ属",
+    "family_name": "ヒユ科",
+    "description": "冷涼な気候を好む秋冬ベランダ菜園の主役。耐寒性が非常に高く、冬の寒さに当てると肉厚で甘い葉に育つ",
+    "care_tips": [
+      "日当たりと風通しの良い屋外・ベランダで管理し、酸性土壌を嫌うため市販の野菜用培養土を使いましょう。",
+      "土の表面が乾いたら株元へたっぷり水やりし、過湿による立ち枯れを防ぎます。",
+      "夜間に街灯や室内の明かりが当たり続けるとトウ立ち（花芽形成）しやすいため、夜は暗くなる場所が理想です。",
+      "草丈が20cmほどになったら外葉から摘み取るか株ごと収穫すると、柔らかく美味しく味わえます。"
+    ],
+    "thresholds": {
+      "temperature": {
+        "healthy_min": 10,
+        "healthy_max": 20,
+        "danger_min": -5,
+        "danger_max": 28,
+        "unit": "celsius",
+        "basis": "literature_and_tuning",
+        "evaluation": {
+          "mode": "realtime",
+          "caution_delay_minutes": 30,
+          "needs_care_delay_minutes": 120,
+          "danger_immediate": true,
+          "reminder_after_hours": 6
+        }
+      },
+      "humidity": {
+        "healthy_min": 45,
+        "healthy_max": 70,
+        "needs_care_min": 25,
+        "needs_care_max": 85,
+        "unit": "percent",
+        "basis": "literature_and_tuning",
+        "evaluation": {
+          "mode": "daily",
+          "evaluate_at_jst": "15:00",
+          "window": "24h",
+          "aggregate": "mean",
+          "notify_on": [
+            "needs_care"
+          ]
+        }
+      },
+      "illuminance": {
+        "healthy_min": 3000,
+        "healthy_max": 35000,
+        "caution_min": 1200,
+        "unit": "lux",
+        "basis": "literature_and_tuning",
+        "evaluation": {
+          "mode": "daily",
+          "evaluate_at_jst": "15:00",
+          "window": "24h",
+          "daytime_hours_jst": [
+            6,
+            18
+          ],
+          "aggregate": "mean",
+          "notify_on": [
+            "needs_care"
+          ]
+        }
+      },
+      "soil": {
+        "summer": {
+          "healthy": 45,
+          "needs_care": 22
+        },
+        "winter": {
+          "healthy": 30,
+          "needs_care": 15
+        },
+        "default": {
+          "healthy": 40,
+          "needs_care": 20
+        },
+        "unit": "percent",
+        "basis": "literature_and_tuning",
+        "evaluation": {
+          "mode": "realtime",
+          "seasonal": true,
+          "caution_delay_hours": 6,
+          "watering_relief_hours": 2,
+          "reminder_after_hours": 6
+        }
+      }
+    },
+    "season_highlights": {
+      "active_months": [
+        3,
+        4,
+        9,
+        10,
+        11,
+        12,
+        1,
+        2
+      ],
+      "peak_label": "栽培・収穫期：秋〜冬（9〜2月）・春（3〜5月）",
+      "note": "9〜11月に種をまく秋まき栽培が最も失敗が少なく、冬の寒さに当たるほど葉が厚く甘くなります。"
+    },
+    "pet_safety": {
+      "status": "caution",
+      "dogs": "caution",
+      "cats": "caution",
+      "note": "生のほうれん草にはシュウ酸が多く含まれるため、特に尿路結石リスクのある犬・猫が大量にかじらないよう注意が必要です。"
+    }
+  }
+}

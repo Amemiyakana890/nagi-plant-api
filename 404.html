@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ページが見つかりません (404) — 凪の庭 植物オープンデータ API</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=JetBrains+Mono:wght@600&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg: #f6f8f4;
+      --surface: #ffffff;
+      --border: #dae5d2;
+      --primary: #29492f;
+      --primary-light: #3b6642;
+      --primary-soft: #e5f0e1;
+      --text: #1c281e;
+      --text-muted: #58695b;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      font-family: "Noto Sans JP", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    .card {
+      max-width: 580px;
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 36px 32px;
+      text-align: center;
+      box-shadow: 0 12px 32px rgba(28, 40, 30, 0.08);
+    }
+
+    .code {
+      display: inline-block;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: 24px;
+      color: var(--primary);
+    }
+
+    p {
+      margin: 0 0 24px;
+      font-size: 14.5px;
+      color: var(--text-muted);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-light);
+    }
+
+    .btn-soft {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .btn-soft:hover {
+      background: #d6e9d0;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <span class="code">404 NOT FOUND</span>
+    <h1>お探しのページまたはエンドポイントが見つかりません</h1>
+    <p>
+      URLの綴り間違い、または未収録の植物キー（<code>v1/species/{key}.json</code>）を指定している可能性があります。
+      収録済みの植物キー一覧は <code>v1/index.json</code> または収録植物カタログからご確認いただけます。
+    </p>
+    <div class="actions">
+      <a id="link-home" class="btn btn-primary" href="./index.html">API トップページへ</a>
+      <a id="link-catalog" class="btn btn-soft" href="./species.html">収録植物カタログを見る</a>
+      <a id="link-index" class="btn btn-soft" href="./v1/index.json">v1/index.json を開く</a>
+    </div>
+  </main>
+  <script>
+    (function () {
+      const base = window.location.pathname.startsWith('/nagi-plant-api/')
+        ? '/nagi-plant-api/'
+        : '/';
+      document.getElementById('link-home').href = base;
+      document.getElementById('link-catalog').href = base + 'species.html';
+      document.getElementById('link-index').href = base + 'v1/index.json';
+    })();
+  </script>
+</body>
+</html>

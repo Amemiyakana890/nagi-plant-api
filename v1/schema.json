@@ -1,0 +1,235 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://amemiyakana890.github.io/nagi-plant-api/v1/schema.json",
+  "title": "Nagi no Niwa Plant Open API v1 Schema",
+  "description": "日本の本州の室内観葉植物向け育成閾値・評価メタ情報・ケアポイントのオープンデータJSONスキーマ。",
+  "type": "object",
+  "required": [
+    "api_version",
+    "name",
+    "name_ja",
+    "license",
+    "license_url",
+    "attribution",
+    "updated_at",
+    "region",
+    "seasons",
+    "basis_definitions",
+    "sensor_calibration",
+    "species"
+  ],
+  "properties": {
+    "$schema": { "type": "string" },
+    "api_version": { "const": "v1" },
+    "name": { "type": "string" },
+    "name_ja": { "type": "string" },
+    "license": { "type": "string" },
+    "license_url": { "type": "string", "format": "uri" },
+    "attribution": { "type": "string" },
+    "updated_at": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "region": {
+      "type": "object",
+      "required": ["country", "area", "timezone", "note"],
+      "properties": {
+        "country": { "type": "string" },
+        "area": { "type": "string" },
+        "timezone": { "type": "string" },
+        "note": { "type": "string" }
+      }
+    },
+    "seasons": {
+      "type": "object",
+      "required": ["summer", "winter", "default"],
+      "properties": {
+        "summer": { "type": "array", "items": { "type": "integer", "minimum": 1, "maximum": 12 } },
+        "winter": { "type": "array", "items": { "type": "integer", "minimum": 1, "maximum": 12 } },
+        "default": { "type": "array", "items": { "type": "integer", "minimum": 1, "maximum": 12 } }
+      }
+    },
+    "basis_definitions": {
+      "type": "object",
+      "required": ["measured_in_house", "literature_and_tuning"],
+      "properties": {
+        "measured_in_house": { "type": "string" },
+        "literature_and_tuning": { "type": "string" }
+      }
+    },
+    "sensor_calibration": {
+      "type": "object",
+      "required": ["soil_moisture"],
+      "properties": {
+        "soil_moisture": {
+          "type": "object",
+          "required": ["reference_sensor", "adc_resolution_bits", "formula", "reference_points"],
+          "properties": {
+            "reference_sensor": { "type": "string" },
+            "adc_resolution_bits": { "type": "integer" },
+            "formula": { "type": "string" },
+            "reference_points": {
+              "type": "object",
+              "required": ["raw_dry", "raw_wet", "note"],
+              "properties": {
+                "raw_dry": { "type": "number" },
+                "raw_wet": { "type": "number" },
+                "note": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "species": {
+      "oneOf": [
+        { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/speciesItem" } },
+        { "$ref": "#/$defs/speciesItem" }
+      ]
+    }
+  },
+  "$defs": {
+    "basisType": {
+      "type": "string",
+      "enum": ["measured_in_house", "literature_and_tuning"]
+    },
+    "soilBand": {
+      "type": "object",
+      "required": ["healthy", "needs_care"],
+      "properties": {
+        "healthy": { "type": "number", "minimum": 0, "maximum": 100 },
+        "needs_care": { "type": "number", "minimum": 0, "maximum": 100 }
+      }
+    },
+    "speciesItem": {
+      "type": "object",
+      "required": [
+        "key",
+        "name",
+        "name_en",
+        "aliases",
+        "scientific_name",
+        "genus",
+        "family",
+        "taxonomy_ja",
+        "family_name",
+        "description",
+        "care_tips",
+        "thresholds"
+      ],
+      "properties": {
+        "key": { "type": "string", "pattern": "^[a-z0-9_-]+$" },
+        "category": {
+          "type": "string",
+          "enum": ["foliage", "flowering", "herb", "vegetable", "succulent", "other"]
+        },
+        "environment": {
+          "type": "string",
+          "enum": ["indoor", "outdoor", "indoor_or_outdoor"]
+        },
+        "difficulty": {
+          "type": "string",
+          "enum": ["beginner", "intermediate", "advanced"]
+        },
+        "season_highlights": {
+          "type": "object",
+          "required": ["active_months", "peak_label", "note"],
+          "properties": {
+            "active_months": {
+              "type": "array",
+              "items": { "type": "integer", "minimum": 1, "maximum": 12 }
+            },
+            "peak_label": { "type": "string" },
+            "note": { "type": "string" }
+          }
+        },
+        "pet_safety": {
+          "type": "object",
+          "required": ["status", "dogs", "cats", "note"],
+          "properties": {
+            "status": { "type": "string", "enum": ["safe", "caution", "toxic"] },
+            "dogs": { "type": "string", "enum": ["safe", "caution", "toxic"] },
+            "cats": { "type": "string", "enum": ["safe", "caution", "toxic"] },
+            "note": { "type": "string" }
+          }
+        },
+        "traits": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "drought_tolerant",
+              "shade_tolerant",
+              "cold_tolerant",
+              "humidity_loving",
+              "bright_light"
+            ]
+          }
+        },
+        "name": { "type": "string" },
+        "name_en": { "type": "string" },
+        "aliases": { "type": "array", "items": { "type": "string" } },
+        "scientific_name": { "type": "string" },
+        "genus": { "type": "string" },
+        "family": { "type": "string" },
+        "taxonomy_ja": { "type": "string" },
+        "family_name": { "type": "string" },
+        "description": { "type": "string" },
+        "care_tips": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+        "thresholds": {
+          "type": "object",
+          "required": ["temperature", "humidity", "illuminance", "soil"],
+          "properties": {
+            "temperature": {
+              "type": "object",
+              "required": ["healthy_min", "healthy_max", "danger_min", "danger_max", "unit", "basis", "evaluation"],
+              "properties": {
+                "healthy_min": { "type": "number" },
+                "healthy_max": { "type": "number" },
+                "danger_min": { "type": "number" },
+                "danger_max": { "type": "number" },
+                "unit": { "const": "celsius" },
+                "basis": { "$ref": "#/$defs/basisType" },
+                "evaluation": { "type": "object" }
+              }
+            },
+            "humidity": {
+              "type": "object",
+              "required": ["healthy_min", "healthy_max", "needs_care_min", "needs_care_max", "unit", "basis", "evaluation"],
+              "properties": {
+                "healthy_min": { "type": "number" },
+                "healthy_max": { "type": "number" },
+                "needs_care_min": { "type": "number" },
+                "needs_care_max": { "type": "number" },
+                "unit": { "const": "percent" },
+                "basis": { "$ref": "#/$defs/basisType" },
+                "evaluation": { "type": "object" }
+              }
+            },
+            "illuminance": {
+              "type": "object",
+              "required": ["healthy_min", "healthy_max", "caution_min", "unit", "basis", "evaluation"],
+              "properties": {
+                "healthy_min": { "type": "number" },
+                "healthy_max": { "type": "number" },
+                "caution_min": { "type": "number" },
+                "unit": { "const": "lux" },
+                "basis": { "$ref": "#/$defs/basisType" },
+                "evaluation": { "type": "object" }
+              }
+            },
+            "soil": {
+              "type": "object",
+              "required": ["summer", "winter", "default", "unit", "basis", "evaluation"],
+              "properties": {
+                "summer": { "$ref": "#/$defs/soilBand" },
+                "winter": { "$ref": "#/$defs/soilBand" },
+                "default": { "$ref": "#/$defs/soilBand" },
+                "unit": { "const": "percent" },
+                "basis": { "$ref": "#/$defs/basisType" },
+                "evaluation": { "type": "object" }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
