@@ -95,6 +95,16 @@ Data by Nagi no Niwa Plant Open API (CC BY 4.0)
 https://amemiyakana890.github.io/nagi-plant-api/
 ```
 
+### お願い（ライセンスの条件ではありません）
+
+使っていただいたときは、一声かけていただけると嬉しいです。「使いました」の一言だけで十分です。
+
+- **連絡先**: このリポジトリの [GitHub Issues](https://github.com/Amemiyakana890/nagi-plant-api/issues) に書き込んでいただくか、[GitHub（Amemiyakana890）](https://github.com/Amemiyakana890) までお願いします。
+
+> **A friendly request (not a condition of the license):**  
+> If you use this API or dataset, I'd be happy if you could let me know. A short note like "I used it!" is more than enough.  
+> **Contact:** Please open an [Issue on this repository](https://github.com/Amemiyakana890/nagi-plant-api/issues), or find me on [GitHub](https://github.com/Amemiyakana890).
+
 ## 免責事項・プライバシー
 
 - 本 API が提供する育成基準・ケアポイント・ペット安全性（`pet_safety`）は、日本の本州における室内・ベランダ鉢植え管理を対象とした参考値です。最終的な育成判断およびペットの誤食時の対応（速やかな獣医師への相談）は利用者自身の責任で行ってください。
